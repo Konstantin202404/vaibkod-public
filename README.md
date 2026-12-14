@@ -24,6 +24,9 @@ vaibkod-public/
 - Полный трекер АД: https://Konstantin202404.github.io/vaibkod-public/apps/bp-pulse-tracker/
 - Триал АД: https://Konstantin202404.github.io/vaibkod-public/apps/bp-pulse-tracker-trial/
 - Триал веса: https://Konstantin202404.github.io/vaibkod-public/apps/weight-tracker-trial/
+- Нутрициолог: https://Konstantin202404.github.io/vaibkod-public/apps/personal-nutritionist/
+- Триал нутрициолога: https://Konstantin202404.github.io/vaibkod-public/apps/personal-nutritionist-trial/
+- QR на триалы: папка `qr/`
 
 ## Как публиковать обновления
 

@@ -1,0 +1,211 @@
+:root,
+body.theme-female {
+  --bg: #17140f;
+  --panel: rgba(42, 48, 34, .90);
+  --line: rgba(214, 168, 186, .28);
+  --text: #fff8f4;
+  --muted: #d7c7b8;
+  --accent: #e36aa5;
+  --accent-2: #6f8f4e;
+  --glow-1: rgba(227, 106, 165, .22);
+  --glow-2: rgba(111, 143, 78, .20);
+  --card: rgba(54, 62, 44, .92);
+  --chip: rgba(227, 106, 165, .12);
+  --button: linear-gradient(135deg, rgba(111,143,78,.42), rgba(227,106,165,.28));
+}
+
+body.theme-male {
+  --bg: #0b1220;
+  --panel: rgba(18, 28, 48, .90);
+  --line: rgba(196, 149, 110, .28);
+  --text: #f5f8ff;
+  --muted: #b7c3d8;
+  --accent: #3f6fe0;
+  --accent-2: #b98967;
+  --glow-1: rgba(63, 111, 224, .26);
+  --glow-2: rgba(185, 137, 103, .18);
+  --card: rgba(24, 36, 60, .94);
+  --chip: rgba(63, 111, 224, .12);
+  --button: linear-gradient(135deg, rgba(63,111,224,.42), rgba(185,137,103,.24));
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(900px 500px at 90% 0%, var(--glow-1), transparent 55%),
+    radial-gradient(700px 420px at 0% 100%, var(--glow-2), transparent 55%),
+    var(--bg);
+  transition: background .25s ease, color .25s ease;
+}
+
+body { padding: 24px; }
+.wrap { max-width: 1100px; margin: 0 auto; }
+.hero, .card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.28);
+}
+.hero { padding: 28px 28px 22px; margin-bottom: 18px; }
+.hero h1 { margin: 0 0 10px; font-size: 34px; letter-spacing: -.5px; }
+.hero p, .muted { color: var(--muted); }
+.small { font-size: 13px; }
+.disclaimer {
+  margin: 14px 0 4px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.04);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.disclaimer strong { color: var(--accent); }
+.trial-banner,
+.cta-banner,
+.trial-lock,
+.water-banner,
+.water-note {
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.04);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.trial-banner strong,
+.cta-banner strong,
+.trial-lock h2 { color: var(--accent); margin: 0 0 8px; }
+.cta-banner b,
+.trial-lock b { color: var(--accent-2); }
+.trial-lock[hidden] { display: none !important; }
+.water-banner strong,
+.water-note strong { color: var(--accent-2); }
+.water-note b { color: var(--accent); }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
+input, select, button {
+  font: inherit;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(8, 14, 30, .55);
+  color: var(--text);
+  padding: 11px 12px;
+}
+button {
+  cursor: pointer;
+  background: var(--button);
+  font-weight: 700;
+}
+button.secondary { background: rgba(255,255,255,.04); font-weight: 600; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.status { min-height: 22px; margin-top: 10px; color: var(--accent); }
+
+#result { margin-top: 18px; display: grid; gap: 16px; }
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.grid-4 div, .shop-item {
+  background: var(--chip);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px;
+  padding: 12px;
+}
+.grid-4 span, .shop-item em, .shop-item small { display: block; color: var(--muted); font-size: 13px; }
+.grid-4 strong, .shop-item strong { font-size: 22px; color: var(--accent); }
+.shop-item span { color: var(--accent-2); margin: 4px 0; display: block; }
+
+.day { padding: 18px; background: var(--card); overflow: hidden; }
+.day-head, .meal-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.day-head h3 { margin: 0; }
+.meal-title strong {
+  flex: 1 1 240px;
+  min-width: 0;
+  line-height: 1.35;
+}
+.meal-title span {
+  flex: 0 1 auto;
+  text-align: right;
+  color: var(--accent-2);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.macros { display: flex; gap: 10px; flex-wrap: wrap; color: var(--accent-2); font-size: 14px; }
+.meal { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.08); }
+.meal ul { margin: 8px 0 0; padding-left: 18px; color: var(--text); opacity: .92; }
+.cook {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.cook strong { color: var(--accent-2); }
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+#days { display: grid; gap: 14px; }
+.print-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 900px) {
+  .form-grid, .grid-4, .shop-grid { grid-template-columns: 1fr 1fr; }
+  .meal-title span { text-align: left; }
+}
+@media (max-width: 640px) {
+  body { padding: 12px; }
+  .form-grid, .grid-4, .shop-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 28px; }
+  .actions, .print-actions { flex-direction: column; }
+  .actions button, .print-actions button { width: 100%; }
+  .macros { font-size: 13px; }
+}
+@media print {
+  body { background: #fff; color: #111; padding: 0; }
+  .hero, .card { box-shadow: none; border-color: #ddd; background: #fff; color: #111; }
+  button, .actions, .status, .no-print, .print-actions { display: none !important; }
+  .muted, .meal ul, .shop-item em, .shop-item small, .cook, .water-banner, .water-note, .disclaimer { color: #444; }
+
+  body.print-menu .hero form,
+  body.print-menu .print-shop-block { display: none !important; }
+
+  body.print-shop .hero form,
+  body.print-shop .print-menu-block,
+  body.print-shop .disclaimer,
+  body.print-shop .water-banner { display: none !important; }
+
+  body.print-shop .hero h1::after { content: " · список продуктов"; }
+  body.print-menu .hero h1::after { content: " · меню на 14 дней"; }
+}
