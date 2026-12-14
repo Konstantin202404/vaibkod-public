@@ -17,11 +17,21 @@ vaibkod-public/
   README.md
 ```
 
-## Как публиковать
+## Опубликовано
 
-1. Залейте всю папку `vaibkod-public` на GitHub Pages / Netlify / любой HTTPS-хостинг.
-2. В сообществе ВК давайте ссылку на витрину или на конкретный триал.
-3. Для Android открывайте триал АД в Chrome и ставьте как PWA.
+- Репозиторий: https://github.com/Konstantin202404/vaibkod-public
+- Витрина: https://Konstantin202404.github.io/vaibkod-public/
+- Полный трекер АД: https://Konstantin202404.github.io/vaibkod-public/apps/bp-pulse-tracker/
+- Триал АД: https://Konstantin202404.github.io/vaibkod-public/apps/bp-pulse-tracker-trial/
+- Триал веса: https://Konstantin202404.github.io/vaibkod-public/apps/weight-tracker-trial/
+
+## Как публиковать обновления
+
+1. Обновите приложения в `apps/`.
+2. Сделайте commit и push в этот репозиторий.
+3. GitHub Pages обновится автоматически.
+4. В сообществе ВК давайте ссылку на витрину или на конкретный триал.
+5. Для Android открывайте триал АД в Chrome и ставьте как PWA.
 
 ## Кодовые слова триалов
 
