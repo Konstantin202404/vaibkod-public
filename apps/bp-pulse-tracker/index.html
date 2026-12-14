@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f141b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="АД и пульс">
+  <title>Трекер АД и пульса</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <p class="eyebrow">Мини-приложение</p>
+        <h1>Трекер АД и пульса</h1>
+        <p class="lead">Фиксируйте давление и ЧСС минимум два раза в день — утром и вечером.</p>
+      </div>
+      <div class="top-tools">
+        <div class="theme-switch" role="group" aria-label="Тема оформления">
+          <button type="button" class="theme-btn" data-theme-choice="light">Светлая</button>
+          <button type="button" class="theme-btn" data-theme-choice="dark">Тёмная</button>
+          <button type="button" class="theme-btn active" data-theme-choice="system">Система</button>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="secondary" id="install-btn" hidden>На телефон</button>
+          <button type="button" class="secondary" id="print-btn">Печать отчёта</button>
+          <button type="button" class="secondary" id="reset-btn">Сброс</button>
+        </div>
+      </div>
+    </header>
+    <div id="install-hint" class="install-hint" hidden>
+      <strong>Android.</strong> Откройте приложение по ссылке в Chrome → меню ⋮ → «Установить приложение» или «Добавить на главный экран». После установки работает как обычное приложение и офлайн.
+    </div>
+
+    <section class="howto card">
+      <h2>Как правильно измерить</h2>
+      <ol>
+        <li>Сядьте спокойно на 5 минут. Спина опирается, ноги не скрещены, рука лежит на столе на уровне сердца.</li>
+        <li>Манжету наденьте на обнажённое плечо: нижний край на 2–3 см выше локтевого сгиба, плотно, но без боли.</li>
+        <li>Во время измерения не говорите и не двигайтесь. Сделайте <strong>3 измерения</strong> АД и ЧСС с паузой 1–2 минуты между ними и запишите среднее значение.</li>
+        <li>Пульс (ЧСС) берите с тонометра при каждом из трёх измерений либо посчитайте удары за 60 секунд на запястье или шее.</li>
+        <li>В дневник вносите результат минимум дважды в день: утром до лекарств и завтрака и вечером в спокойном состоянии. Не меряйте сразу после кофе, курения, душа или тренировки.</li>
+      </ol>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Важно.</strong> Это не медицинская рекомендация и не диагноз. Приложение помогает вести дневник АД и ЧСС. При плохом самочувствии, резких скачках давления или устойчиво высоких значениях обратитесь к врачу.
+    </div>
+
+    <div id="trial-banner" class="trial-banner" hidden></div>
+    <div id="trial-lock" class="trial-lock" hidden>
+      <h2>Триал завершён</h2>
+      <p>30 дней бесплатного доступа закончились. Напишите в сообщения «ВайбКод с Улыбкой» слово <b>давление</b>.</p>
+    </div>
+
+    <div class="workspace" id="workspace">
+      <aside class="sidebar">
+        <section class="card">
+          <h2>Новая запись</h2>
+          <div class="form-grid">
+            <label class="field">
+              <span class="field-label">Дата</span>
+              <input id="entry-date" type="date">
+            </label>
+            <label class="field">
+              <span class="field-label">Время</span>
+              <select id="entry-slot">
+                <option value="morning">Утро</option>
+                <option value="evening">Вечер</option>
+                <option value="extra">Дополнительно</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Систолическое</span>
+              <input id="entry-sys" type="number" min="70" max="250" step="1" placeholder="120" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span class="field-label">Диастолическое</span>
+              <input id="entry-dia" type="number" min="40" max="150" step="1" placeholder="80" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span class="field-label">Пульс</span>
+              <input id="entry-hr" type="number" min="30" max="220" step="1" placeholder="72" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span class="field-label">Заметка</span>
+              <input id="entry-note" type="text" placeholder="До лекарств / спокойно">
+            </label>
+          </div>
+          <div class="actions">
+            <button type="button" id="add-btn">Зафиксировать измерение</button>
+          </div>
+          <div class="status" id="entry-status"></div>
+          <div class="hint" id="day-hint"></div>
+        </section>
+
+        <section class="card summary-card">
+          <h2>Сводка периода</h2>
+          <div id="summary" class="summary-list"></div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <section class="card charts-card">
+          <div class="section-head">
+            <h2>График АД и ЧСС</h2>
+            <div class="filters" role="group" aria-label="Период отчёта">
+              <button type="button" class="chip active" data-range="7">Неделя</button>
+              <button type="button" class="chip" data-range="30">Месяц</button>
+              <button type="button" class="chip" data-range="90">Квартал</button>
+              <button type="button" class="chip" data-range="365">Год</button>
+            </div>
+          </div>
+          <div class="legend">
+            <span class="leg sys">Систолическое</span>
+            <span class="leg dia">Диастолическое</span>
+            <span class="leg hr">ЧСС</span>
+          </div>
+          <div class="chart-block">
+            <canvas id="bp-chart" width="980" height="320"></canvas>
+          </div>
+        </section>
+
+        <section class="card history-card">
+          <div class="section-head">
+            <h2>История</h2>
+          </div>
+          <div id="history" class="history-wrap"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

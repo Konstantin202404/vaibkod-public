@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Весовой Трекер · триал 30 дней</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <p class="eyebrow">Триал · 30 дней</p>
+        <h1>Весовой Трекер</h1>
+        <p class="lead">Вес, индекс Кетле и динамика — спокойно и по делу.</p>
+      </div>
+      <div class="top-tools">
+        <div class="theme-switch" role="group" aria-label="Тема оформления">
+          <button type="button" class="theme-btn" data-theme-choice="light">Светлая</button>
+          <button type="button" class="theme-btn" data-theme-choice="dark">Тёмная</button>
+          <button type="button" class="theme-btn active" data-theme-choice="system">Система</button>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="secondary" id="print-btn">Печать</button>
+          <button type="button" class="secondary" id="reset-btn">Сброс</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="disclaimer">
+      <strong>Важно.</strong> Не медицина и не диагноз. Индекс Кетле — ориентир для самонаблюдения.
+    </div>
+
+    <div id="trial-banner" class="trial-banner"></div>
+    <div id="trial-lock" class="trial-lock" hidden>
+      <h2>Триал завершён</h2>
+      <p>30 дней бесплатного доступа закончились. Напишите в сообщения «ВайбКод с Улыбкой» слово <b>трекер</b>.</p>
+    </div>
+
+    <div class="workspace" id="workspace">
+      <aside class="sidebar">
+        <section class="card">
+          <h2>Профиль</h2>
+          <form id="setup-form" novalidate>
+            <div class="form-grid">
+              <label>Имя<input name="name" type="text" placeholder="Анна" value="Анна"></label>
+              <label>Пол
+                <select name="sex">
+                  <option value="female">Женский</option>
+                  <option value="male">Мужской</option>
+                </select>
+              </label>
+              <label>Возраст<input name="age" type="number" min="18" max="90" value="32" required></label>
+              <label>Рост, см<input name="height" type="number" min="120" max="230" value="168" required></label>
+            </div>
+            <div class="actions">
+              <button type="submit">Сохранить профиль</button>
+            </div>
+            <div class="status" id="setup-status"></div>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Новая запись</h2>
+          <div class="form-grid entry-grid">
+            <label>Дата<input id="entry-date" type="date"></label>
+            <label>Вес, кг<input id="entry-weight" type="number" min="30" max="300" step="0.1" placeholder="68.4"></label>
+            <label class="span-2">Заметка<input id="entry-note" type="text" placeholder="Обычный день"></label>
+          </div>
+          <div class="actions">
+            <button type="button" id="add-btn">Зафиксировать вес</button>
+          </div>
+          <div class="status" id="entry-status"></div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <section id="summary" class="summary"></section>
+
+        <section class="card charts-card">
+          <div class="section-head">
+            <h2>Графики</h2>
+            <div class="filters">
+              <button type="button" class="chip active" data-range="all">Все</button>
+              <button type="button" class="chip" data-range="7">7 дн</button>
+              <button type="button" class="chip" data-range="30">30 дн</button>
+            </div>
+          </div>
+          <div class="charts">
+            <div class="chart-block">
+              <h3>Вес</h3>
+              <canvas id="weight-chart" width="640" height="180"></canvas>
+            </div>
+            <div class="chart-block">
+              <h3>Индекс Кетле</h3>
+              <canvas id="bmi-chart" width="640" height="180"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section class="card history-card">
+          <div class="section-head">
+            <h2>История</h2>
+          </div>
+          <div id="history" class="history-wrap"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    window.WT_TRIAL = {
+      days: 30,
+      key: "wt-trial-start-v1",
+      codeword: "трекер"
+    };
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

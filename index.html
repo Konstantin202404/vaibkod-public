@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f141b">
+  <title>ВайбКод с Улыбкой — витрина мини-приложений</title>
+  <style>
+    :root {
+      --bg: #0f141b;
+      --panel: #171e28;
+      --line: #2b3645;
+      --text: #eef3f8;
+      --muted: #9aa8b8;
+      --accent: #6ea8ff;
+      --accent-2: #7bd7c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 420px at 100% -10%, rgba(110,168,255,.16), transparent 55%),
+        radial-gradient(700px 380px at -10% 110%, rgba(123,215,199,.10), transparent 50%),
+        var(--bg);
+      padding: 24px 16px 40px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 18px; }
+    .hero, .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.28);
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--accent-2);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(26px, 5vw, 34px); letter-spacing: -.4px; }
+    p { margin: 0; color: var(--muted); line-height: 1.5; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 20px; }
+    .meta { margin: 0 0 14px; font-size: 13px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    a.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      color: #0b1220;
+      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent-2) 70%, white));
+    }
+    a.btn.secondary {
+      color: var(--text);
+      background: #1b2430;
+      border: 1px solid var(--line);
+      font-weight: 600;
+    }
+    .note {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(110,168,255,.08);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .note strong { color: var(--accent); }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">ВайбКод с Улыбкой</p>
+      <h1>Витрина мини-приложений</h1>
+      <p>Готовые офлайн-инструменты и триалы для раздачи через сообщество. Открываются в браузере; версии АД ставятся на Android как PWA.</p>
+    </header>
+
+    <div class="note">
+      <strong>Для Android.</strong> Откройте нужную версию в Chrome → меню ⋮ → «Установить приложение» или «Добавить на главный экран». После установки работает офлайн.
+    </div>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Весовой Трекер</h2>
+        <p class="meta">Полная версия · вес, индекс Кетле, графики, темы</p>
+        <div class="actions">
+          <a class="btn" href="./apps/weight-tracker/">Открыть</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Весовой Трекер · триал</h2>
+        <p class="meta">30 дней · кодовое слово: <strong>трекер</strong></p>
+        <div class="actions">
+          <a class="btn" href="./apps/weight-tracker-trial/">Открыть триал</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Трекер АД и пульса</h2>
+        <p class="meta">Полная версия · АД, ЧСС, общий график, отчёты, PWA</p>
+        <div class="actions">
+          <a class="btn" href="./apps/bp-pulse-tracker/">Открыть</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Трекер АД и пульса · триал</h2>
+        <p class="meta">30 дней · PWA · кодовое слово: <strong>давление</strong></p>
+        <div class="actions">
+          <a class="btn" href="./apps/bp-pulse-tracker-trial/">Открыть триал</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Как раздавать</h2>
+      <p class="meta">1. Залейте эту папку `vaibkod-public` на GitHub Pages или другой HTTPS-хостинг.<br>
+      2. В сообщениях ВК давайте ссылку на витрину или на конкретный триал.<br>
+      3. Для Android используйте QR или прямую ссылку на триал.</p>
+      <div class="actions">
+        <a class="btn secondary" href="./apps/">Папка apps</a>
+        <a class="btn secondary" href="./qr/">Папка QR</a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
