@@ -12,6 +12,9 @@
   ];
 
   const els = {
+    pSex: document.getElementById("p-sex"),
+    pHeight: document.getElementById("p-height"),
+    indexes: document.getElementById("indexes"),
     entryDate: document.getElementById("entry-date"),
     mWaist: document.getElementById("m-waist"),
     mChest: document.getElementById("m-chest"),
@@ -168,11 +171,23 @@
     return p[2] + "." + p[1] + "." + p[0];
   }
 
+  function emptyProfile() {
+    return { sex: "", height: null };
+  }
+
   function loadState() {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || { entries: [] };
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {};
+      const profile = raw.profile || {};
+      return {
+        entries: Array.isArray(raw.entries) ? raw.entries : [],
+        profile: {
+          sex: profile.sex === "male" || profile.sex === "female" ? profile.sex : "",
+          height: typeof profile.height === "number" ? profile.height : null
+        }
+      };
     } catch (_) {
-      return { entries: [] };
+      return { entries: [], profile: emptyProfile() };
     }
   }
 
@@ -207,6 +222,151 @@
 
   function fmtCm(n) {
     return (Math.round(n * 10) / 10).toString().replace(".", ",");
+  }
+
+  function fmtNum(n, digits) {
+    return Number(n).toFixed(digits).replace(".", ",");
+  }
+
+  function median(values) {
+    const sorted = values.slice().sort(function (a, b) { return a - b; });
+    const mid = Math.floor(sorted.length / 2);
+    return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+  }
+
+  function shiftISO(iso, days) {
+    const p = iso.split("-").map(Number);
+    const d = new Date(p[0], p[1] - 1, p[2] + days);
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+
+  function windowRef(state, key) {
+    const sorted = sortedEntries(state);
+    if (!sorted.length) return null;
+    const lastDate = sorted[sorted.length - 1].date;
+    const fromISO = shiftISO(lastDate, -13);
+    const values = [];
+    let latest = null;
+    sorted.forEach(function (e) {
+      if (typeof e[key] !== "number") return;
+      if (e.date >= fromISO) values.push(e[key]);
+      latest = e[key];
+    });
+    if (values.length >= 3) return { value: median(values), n: values.length, mode: "median" };
+    if (latest != null) return { value: latest, n: values.length, mode: "last" };
+    return null;
+  }
+
+  function renderIndexes(state) {
+    const sex = state.profile.sex;
+    const height = state.profile.height;
+    const waist = windowRef(state, "waist");
+    const hips = windowRef(state, "hips");
+    const cards = [];
+
+    function addCard(label, value, verdict, tone, title) {
+      cards.push(
+        '<div class="index" title="' + title + '">' +
+          '<span>' + label + '</span>' +
+          '<strong>' + value + '</strong>' +
+          '<em class="' + tone + '">' + verdict + '</em>' +
+        '</div>'
+      );
+    }
+
+    if (!height) {
+      addCard("Талия/рост", "—", "укажите рост", "neutral", "WHtR = талия / рост. Норма ниже 0,5.");
+    } else if (!waist) {
+      addCard("Талия/рост", "—", "нужен обхват талии", "neutral", "WHtR = талия / рост. Норма ниже 0,5.");
+    } else {
+      const r = waist.value / height;
+      let verdict = "низкий";
+      let tone = "good";
+      if (r >= 0.6) { verdict = "высокий"; tone = "bad"; }
+      else if (r >= 0.5) { verdict = "повышен"; tone = "warn"; }
+      else if (r >= 0.4) { verdict = "норма"; tone = "good"; }
+      addCard("Талия/рост", fmtNum(r, 2), verdict, tone, "WHtR = талия / рост. Норма 0,40–0,49; 0,50–0,59 повышен; 0,60+ высокий.");
+    }
+
+    if (!waist) {
+      addCard("Талия", "—", "нет данных", "neutral", "Обхват талии. Ж: 80+ повышен, 88+ высокий; М: 94+ повышен, 102+ высокий.");
+    } else if (!sex) {
+      addCard("Талия", fmtCm(waist.value) + " см", "укажите пол", "neutral", "Пороги зависят от пола.");
+    } else {
+      let verdict;
+      let tone;
+      if (sex === "female") {
+        if (waist.value >= 88) { verdict = "высокий"; tone = "bad"; }
+        else if (waist.value >= 80) { verdict = "повышен"; tone = "warn"; }
+        else { verdict = "норма"; tone = "good"; }
+      } else {
+        if (waist.value >= 102) { verdict = "высокий"; tone = "bad"; }
+        else if (waist.value >= 94) { verdict = "повышен"; tone = "warn"; }
+        else { verdict = "норма"; tone = "good"; }
+      }
+      addCard("Талия", fmtCm(waist.value) + " см", verdict, tone, "Обхват талии. Ж: 80+ повышен, 88+ высокий; М: 94+ повышен, 102+ высокий.");
+    }
+
+    if (!waist || !hips) {
+      addCard("Талия/бёдра", "—", "нужны талия и бёдра", "neutral", "WHR = талия / бёдра. Ж: 0,85+ повышен; М: 0,90+ повышен.");
+    } else if (!sex) {
+      addCard("Талия/бёдра", fmtNum(waist.value / hips.value, 2), "укажите пол", "neutral", "Пороги зависят от пола.");
+    } else {
+      const whr = waist.value / hips.value;
+      let verdict;
+      let tone;
+      if (sex === "female") {
+        if (whr >= 0.85) { verdict = "повышен"; tone = "bad"; }
+        else if (whr >= 0.80) { verdict = "умеренный"; tone = "warn"; }
+        else { verdict = "низкий"; tone = "good"; }
+      } else {
+        if (whr >= 0.90) { verdict = "повышен"; tone = "bad"; }
+        else if (whr >= 0.85) { verdict = "умеренный"; tone = "warn"; }
+        else { verdict = "низкий"; tone = "good"; }
+      }
+      addCard("Талия/бёдра", fmtNum(whr, 2), verdict, tone, "WHR = талия / бёдра. Ж: 0,85+ повышен; М: 0,90+ повышен.");
+    }
+
+    if (!height || !waist) {
+      addCard("BRI", "—", "нужны рост и талия", "neutral", "BRI — индекс округлости тела по талии и росту.");
+    } else {
+      const wm = waist.value / 100;
+      const hm = height / 100;
+      const inner = 1 - Math.pow(wm / (2 * Math.PI), 2) / Math.pow(0.5 * hm, 2);
+      const bri = 364.2 - 365.5 * Math.sqrt(Math.max(0, inner));
+      let verdict = "низкий";
+      let tone = "good";
+      if (bri >= 5.5) { verdict = "высокий"; tone = "bad"; }
+      else if (bri >= 4.4) { verdict = "повышен"; tone = "warn"; }
+      else if (bri >= 3.4) { verdict = "обычный"; tone = "good"; }
+      addCard("BRI", fmtNum(bri, 1), verdict, tone, "BRI = 364,2 − 365,5·√(1 − (талия/2π)²/(0,5·рост)²). Ориентир: до 3,4 низкий, 3,4–4,4 обычный, 4,4–5,5 повышен, 5,5+ высокий.");
+    }
+
+    els.indexes.innerHTML = cards.join("");
+  }
+
+  function fillProfile(state) {
+    els.pSex.value = state.profile.sex || "";
+    els.pHeight.value = state.profile.height || "";
+  }
+
+  function saveProfile() {
+    const state = loadState();
+    const sexValue = els.pSex.value;
+    const rawHeight = String(els.pHeight.value || "").trim();
+    const heightNum = Number(rawHeight);
+    let height = null;
+    if (rawHeight !== "" && isFinite(heightNum) && heightNum >= 120 && heightNum <= 230) {
+      height = Math.round(heightNum);
+    }
+    state.profile = {
+      sex: sexValue === "male" || sexValue === "female" ? sexValue : "",
+      height: height
+    };
+    saveState(state);
+    renderIndexes(state);
   }
 
   function renderSummary(state) {
@@ -377,6 +537,7 @@
   function renderAll() {
     if (!ensureTrialActive()) return;
     const state = loadState();
+    renderIndexes(state);
     renderSummary(state);
     renderCharts(state);
     renderHistory(state);
@@ -450,11 +611,15 @@
   }
 
   els.addBtn.addEventListener("click", upsertEntry);
+  els.pSex.addEventListener("change", saveProfile);
+  els.pHeight.addEventListener("change", saveProfile);
   els.printBtn.addEventListener("click", function () { window.print(); });
   els.resetBtn.addEventListener("click", function () {
-    if (!confirm("Сбросить все замеры обхватов?")) return;
-    localStorage.removeItem(STORAGE_KEY);
-    els.entryStatus.textContent = "Данные сброшены.";
+    if (!confirm("Сбросить все замеры? Профиль останется.")) return;
+    const state = loadState();
+    state.entries = [];
+    saveState(state);
+    els.entryStatus.textContent = "Замеры сброшены.";
     renderAll();
   });
   els.history.addEventListener("click", function (e) {
@@ -489,6 +654,7 @@
   initTheme();
   initInstall();
   renderTrial();
+  fillProfile(loadState());
   els.entryDate.value = todayISO();
   renderAll();
   window.addEventListener("resize", function () {

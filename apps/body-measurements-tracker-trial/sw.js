@@ -1,4 +1,4 @@
-const CACHE = "body-measurements-trial-v2";
+const CACHE = "body-measurements-trial-v3";
 const ASSETS = [
   "./",
   "./index.html",

@@ -230,8 +230,8 @@ html, body {
   display: grid;
   gap: 8px;
 }
-.sidebar { grid-template-rows: auto minmax(0, 1fr); }
-.main { grid-template-rows: minmax(0, 1.3fr) minmax(0, .7fr); }
+.sidebar { grid-template-rows: auto auto minmax(0, 1fr); }
+.main { grid-template-rows: auto minmax(0, 1.2fr) minmax(0, .8fr); }
 
 .card {
   background: var(--panel);
@@ -294,6 +294,26 @@ button.secondary {
   min-height: 38px;
 }
 .status { min-height: 16px; color: var(--accent-2); font-size: 11px; }
+
+.indexes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.index {
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  min-width: 0;
+}
+.index span { display: block; color: var(--muted); font-size: 11px; }
+.index strong { display: block; margin-top: 3px; font-size: clamp(16px, 1.8vw, 20px); letter-spacing: -.2px; }
+.index em { display: block; margin-top: 3px; font-style: normal; font-size: 11px; color: var(--muted); }
+.index em.good { color: var(--good); }
+.index em.warn { color: var(--warn); }
+.index em.bad { color: var(--bad); }
+.index-note { color: var(--muted); font-size: 11px; }
 
 .summary-list { display: grid; gap: 6px; align-content: start; }
 .zone-row {
@@ -411,6 +431,7 @@ canvas {
   .sidebar, .main { grid-template-rows: none; }
   .chart-block { min-height: 220px; }
   canvas { min-height: 200px; }
+  .indexes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
   body { padding-bottom: env(safe-area-inset-bottom); }
@@ -421,6 +442,7 @@ canvas {
   .form-grid { grid-template-columns: 1fr; }
   .span-2 { grid-column: auto; }
   .history-wrap { max-height: 320px; }
+  .indexes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media print {
   html, body { overflow: visible; height: auto; background: #fff; color: #111; }
