@@ -26,6 +26,8 @@ vaibkod-public/
 - Триал веса: https://Konstantin202404.github.io/vaibkod-public/apps/weight-tracker-trial/
 - Нутрициолог: https://Konstantin202404.github.io/vaibkod-public/apps/personal-nutritionist/
 - Триал нутрициолога: https://Konstantin202404.github.io/vaibkod-public/apps/personal-nutritionist-trial/
+- Обхваты тела: https://Konstantin202404.github.io/vaibkod-public/apps/body-measurements-tracker/
+- Триал обхватов: https://Konstantin202404.github.io/vaibkod-public/apps/body-measurements-tracker-trial/
 - QR на триалы: папка `qr/`
 
 ## Как публиковать обновления

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f141b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Обхваты">
+  <title>Трекер обхватов тела · триал 30 дней</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <p class="eyebrow">Триал · 30 дней</p>
+        <h1>Трекер обхватов тела</h1>
+        <p class="lead">Талия, грудь, бёдра, рука и бедро — в сантиметрах и по датам.</p>
+      </div>
+      <div class="top-tools">
+        <div class="theme-switch" role="group" aria-label="Тема оформления">
+          <button type="button" class="theme-btn" data-theme-choice="light">Светлая</button>
+          <button type="button" class="theme-btn" data-theme-choice="dark">Тёмная</button>
+          <button type="button" class="theme-btn active" data-theme-choice="system">Система</button>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="secondary" id="install-btn" hidden>На телефон</button>
+          <button type="button" class="secondary" id="print-btn">Печать отчёта</button>
+          <button type="button" class="secondary" id="reset-btn">Сброс</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="disclaimer">
+      <strong>Важно.</strong> Это не медицинская рекомендация. Замеры — ориентир для самонаблюдения. Мерьте утром, по одним и тем же точкам, живот расслаблен, лента не врезается в кожу.
+    </div>
+
+    <div id="trial-banner" class="trial-banner" hidden></div>
+    <div id="trial-lock" class="trial-lock" hidden>
+      <h2>Триал завершён</h2>
+      <p>30 дней бесплатного доступа закончились. Напишите в сообщения «ВайбКод с Улыбкой» слово <b>обхваты</b>.</p>
+    </div>
+
+    <div class="workspace" id="workspace">
+      <aside class="sidebar">
+        <section class="card">
+          <h2>Новый замер, см</h2>
+          <div class="form-grid">
+            <label class="span-2">Дата<input id="entry-date" type="date"></label>
+            <label>Талия<input id="m-waist" type="number" min="10" max="250" step="0.5" placeholder="76" inputmode="decimal"></label>
+            <label>Грудь<input id="m-chest" type="number" min="10" max="250" step="0.5" placeholder="92" inputmode="decimal"></label>
+            <label>Бёдра<input id="m-hips" type="number" min="10" max="250" step="0.5" placeholder="98" inputmode="decimal"></label>
+            <label>Рука<input id="m-arm" type="number" min="5" max="100" step="0.5" placeholder="30" inputmode="decimal"></label>
+            <label>Бедро<input id="m-thigh" type="number" min="10" max="120" step="0.5" placeholder="56" inputmode="decimal"></label>
+            <label>Заметка<input id="m-note" type="text" placeholder="Утро, натощак"></label>
+          </div>
+          <div class="actions">
+            <button type="button" id="add-btn">Зафиксировать замеры</button>
+          </div>
+          <div class="status" id="entry-status"></div>
+        </section>
+
+        <section class="card summary-card">
+          <h2>Динамика</h2>
+          <div id="summary" class="summary-list"></div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <section class="card charts-card">
+          <div class="section-head">
+            <h2>График</h2>
+            <div class="filters" role="group" aria-label="Зона">
+              <button type="button" class="chip active" data-zone="all">Все</button>
+              <button type="button" class="chip" data-zone="waist" style="--dot: var(--z1)">Талия</button>
+              <button type="button" class="chip" data-zone="chest" style="--dot: var(--z3)">Грудь</button>
+              <button type="button" class="chip" data-zone="hips" style="--dot: var(--z2)">Бёдра</button>
+              <button type="button" class="chip" data-zone="arm" style="--dot: var(--z4)">Рука</button>
+              <button type="button" class="chip" data-zone="thigh" style="--dot: var(--z5)">Бедро</button>
+            </div>
+          </div>
+          <div class="chart-block">
+            <canvas id="measure-chart" width="900" height="240"></canvas>
+          </div>
+        </section>
+
+        <section class="card history-card">
+          <div class="section-head">
+            <h2>История</h2>
+            <div class="filters" role="group" aria-label="Период">
+              <button type="button" class="chip active" data-range="all">Все</button>
+              <button type="button" class="chip" data-range="90">3 мес</button>
+              <button type="button" class="chip" data-range="365">Год</button>
+            </div>
+          </div>
+          <div id="history" class="history-wrap"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="install-hint" class="install-hint" hidden>
+    <strong>Android.</strong> Откройте приложение по ссылке в Chrome → меню ⋮ → «Установить приложение» или «Добавить на главный экран». После установки работает офлайн.
+  </div>
+
+  <script>
+    window.BM_TRIAL = {
+      days: 30,
+      key: "bm-trial-start-v1",
+      codeword: "обхваты"
+    };
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

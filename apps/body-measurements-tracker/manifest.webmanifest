@@ -1,0 +1,26 @@
+{
+  "name": "Трекер обхватов тела",
+  "short_name": "Обхваты",
+  "description": "Дневник обхватов тела: талия, грудь, бёдра, рука и бедро.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f141b",
+  "theme_color": "#0f141b",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
