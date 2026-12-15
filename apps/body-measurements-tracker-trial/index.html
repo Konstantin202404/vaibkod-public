@@ -19,7 +19,7 @@
       <div class="brand">
         <p class="eyebrow">Триал · 30 дней</p>
         <h1>Трекер обхватов тела</h1>
-        <p class="lead">Обхваты в сантиметрах и индексы: талия/рост, талия, талия/бёдра, BRI.</p>
+        <p class="lead">Обхваты и вес, индексы: ИМТ, талия/рост, талия, талия/бёдра, BRI.</p>
       </div>
       <div class="top-tools">
         <div class="theme-switch" role="group" aria-label="Тема оформления">
@@ -65,12 +65,13 @@
           <h2>Новый замер, см</h2>
           <div class="form-grid">
             <label class="span-2">Дата<input id="entry-date" type="date"></label>
+            <label>Вес, кг<input id="m-weight" type="number" min="30" max="300" step="0.1" placeholder="68" inputmode="decimal"></label>
             <label>Талия<input id="m-waist" type="number" min="10" max="250" step="0.5" placeholder="76" inputmode="decimal"></label>
             <label>Грудь<input id="m-chest" type="number" min="10" max="250" step="0.5" placeholder="92" inputmode="decimal"></label>
             <label>Бёдра<input id="m-hips" type="number" min="10" max="250" step="0.5" placeholder="98" inputmode="decimal"></label>
             <label>Рука<input id="m-arm" type="number" min="5" max="100" step="0.5" placeholder="30" inputmode="decimal"></label>
             <label>Бедро<input id="m-thigh" type="number" min="10" max="120" step="0.5" placeholder="56" inputmode="decimal"></label>
-            <label>Заметка<input id="m-note" type="text" placeholder="Утро, натощак"></label>
+            <label class="span-2">Заметка<input id="m-note" type="text" placeholder="Утро, натощак"></label>
           </div>
           <div class="actions">
             <button type="button" id="add-btn">Зафиксировать замеры</button>

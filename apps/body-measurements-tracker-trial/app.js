@@ -16,6 +16,7 @@
     pHeight: document.getElementById("p-height"),
     indexes: document.getElementById("indexes"),
     entryDate: document.getElementById("entry-date"),
+    mWeight: document.getElementById("m-weight"),
     mWaist: document.getElementById("m-waist"),
     mChest: document.getElementById("m-chest"),
     mHips: document.getElementById("m-hips"),
@@ -262,6 +263,7 @@
   function renderIndexes(state) {
     const sex = state.profile.sex;
     const height = state.profile.height;
+    const weight = windowRef(state, "weight");
     const waist = windowRef(state, "waist");
     const hips = windowRef(state, "hips");
     const cards = [];
@@ -274,6 +276,21 @@
           '<em class="' + tone + '">' + verdict + '</em>' +
         '</div>'
       );
+    }
+
+    if (!height) {
+      addCard("ИМТ", "—", "укажите рост", "neutral", "ИМТ = вес / рост². Норма 18,5–24,9; 25+ избыточный вес; 30+ ожирение.");
+    } else if (!weight) {
+      addCard("ИМТ", "—", "нужен вес", "neutral", "ИМТ = вес / рост². Норма 18,5–24,9; 25+ избыточный вес; 30+ ожирение.");
+    } else {
+      const hm = height / 100;
+      const bmi = weight.value / (hm * hm);
+      let verdict = "норма";
+      let tone = "good";
+      if (bmi >= 30) { verdict = "ожирение"; tone = "bad"; }
+      else if (bmi >= 25) { verdict = "избыточный"; tone = "warn"; }
+      else if (bmi < 18.5) { verdict = "недостаточный"; tone = "warn"; }
+      addCard("ИМТ", fmtNum(bmi, 1), verdict, tone, "ИМТ = вес / рост². Норма 18,5–24,9; 25–29,9 избыточный вес; 30+ ожирение; ниже 18,5 недостаточный вес.");
     }
 
     if (!height) {
@@ -369,31 +386,36 @@
     renderIndexes(state);
   }
 
+  function summaryRow(label, dotVar, values, unit) {
+    const dot = '<span class="dot" style="--dot: var(' + dotVar + ')"></span>';
+    if (!values.length) {
+      return '<div class="zone-row empty">' + dot + '<span class="name">' + label + '</span><span class="val">—</span></div>';
+    }
+    const first = values[0].value;
+    const last = values[values.length - 1].value;
+    const diff = round(last - first, 1);
+    let delta;
+    if (values.length === 1) {
+      delta = '<span class="delta">один замер</span>';
+    } else if (Math.abs(diff) < 0.05) {
+      delta = '<span class="delta">без изменений</span>';
+    } else {
+      const sign = diff > 0 ? "+" : "−";
+      delta = '<span class="delta">было ' + fmtCm(first) + ' · ' + sign + fmtCm(Math.abs(diff)) + '</span>';
+    }
+    return '<div class="zone-row">' + dot +
+      '<span class="name">' + label + '</span>' +
+      '<span class="val">' + fmtCm(last) + unit + '</span>' +
+      delta +
+      '</div>';
+  }
+
   function renderSummary(state) {
-    els.summary.innerHTML = ZONES.map(function (z) {
-      const values = zoneValues(state, z.key);
-      const dot = '<span class="dot" style="--dot: var(' + z.varName + ')"></span>';
-      if (!values.length) {
-        return '<div class="zone-row empty">' + dot + '<span class="name">' + z.label + '</span><span class="val">—</span></div>';
-      }
-      const first = values[0].value;
-      const last = values[values.length - 1].value;
-      const diff = round(last - first, 1);
-      let delta;
-      if (values.length === 1) {
-        delta = '<span class="delta">один замер</span>';
-      } else if (Math.abs(diff) < 0.05) {
-        delta = '<span class="delta">без изменений</span>';
-      } else {
-        const sign = diff > 0 ? "+" : "−";
-        delta = '<span class="delta">было ' + fmtCm(first) + ' · ' + sign + fmtCm(Math.abs(diff)) + '</span>';
-      }
-      return '<div class="zone-row">' + dot +
-        '<span class="name">' + z.label + '</span>' +
-        '<span class="val">' + fmtCm(last) + ' см</span>' +
-        delta +
-        '</div>';
-    }).join("");
+    const rows = [summaryRow("Вес", "--accent", zoneValues(state, "weight"), " кг")];
+    ZONES.forEach(function (z) {
+      rows.push(summaryRow(z.label, z.varName, zoneValues(state, z.key), " см"));
+    });
+    els.summary.innerHTML = rows.join("");
   }
 
   function drawChart(canvas, entries) {
@@ -521,13 +543,14 @@
       els.history.innerHTML = '<p class="muted">Пока пусто. Добавьте первый замер обхватов.</p>';
       return;
     }
-    const head = '<tr><th>Дата</th>' + ZONES.map(function (z) { return '<th>' + z.label + '</th>'; }).join("") + '<th>Заметка</th><th></th></tr>';
+    const head = '<tr><th>Дата</th><th>Вес</th>' + ZONES.map(function (z) { return '<th>' + z.label + '</th>'; }).join("") + '<th>Заметка</th><th></th></tr>';
     const rows = entries.map(function (e) {
+      const weightCell = typeof e.weight === "number" ? '<td>' + fmtCm(e.weight) + '</td>' : '<td class="dash">—</td>';
       const cells = ZONES.map(function (z) {
         const v = e[z.key];
         return typeof v === "number" ? '<td>' + fmtCm(v) + '</td>' : '<td class="dash">—</td>';
       }).join("");
-      return '<tr><td>' + formatDate(e.date) + '</td>' + cells +
+      return '<tr><td>' + formatDate(e.date) + '</td>' + weightCell + cells +
         '<td class="muted">' + (e.note || "—") + '</td>' +
         '<td><button class="danger" data-del="' + e.id + '">Удалить</button></td></tr>';
     }).join("");
@@ -543,12 +566,12 @@
     renderHistory(state);
   }
 
-  function readZone(input, label) {
+  function readNumber(input, label, min, max, unit) {
     const raw = String(input.value || "").trim().replace(",", ".");
     if (raw === "") return { empty: true };
     const num = Number(raw);
-    if (!isFinite(num) || num < 5 || num > 250) {
-      return { error: "Проверьте значение: «" + label + "» — от 5 до 250 см." };
+    if (!isFinite(num) || num < min || num > max) {
+      return { error: "Проверьте значение: «" + label + "» — от " + min + " до " + max + " " + unit + "." };
     }
     return { value: round(num, 1) };
   }
@@ -562,17 +585,18 @@
     }
 
     const fields = [
-      { el: els.mWaist, key: "waist", label: "Талия" },
-      { el: els.mChest, key: "chest", label: "Грудь" },
-      { el: els.mHips, key: "hips", label: "Бёдра" },
-      { el: els.mArm, key: "arm", label: "Рука" },
-      { el: els.mThigh, key: "thigh", label: "Бедро" }
+      { el: els.mWeight, key: "weight", label: "Вес", min: 30, max: 300, unit: "кг" },
+      { el: els.mWaist, key: "waist", label: "Талия", min: 10, max: 250, unit: "см" },
+      { el: els.mChest, key: "chest", label: "Грудь", min: 10, max: 250, unit: "см" },
+      { el: els.mHips, key: "hips", label: "Бёдра", min: 10, max: 250, unit: "см" },
+      { el: els.mArm, key: "arm", label: "Рука", min: 5, max: 100, unit: "см" },
+      { el: els.mThigh, key: "thigh", label: "Бедро", min: 10, max: 120, unit: "см" }
     ];
 
     const entry = { id: date, date: date, note: String(els.mNote.value || "").trim() };
     let filled = 0;
     for (const f of fields) {
-      const res = readZone(f.el, f.label);
+      const res = readNumber(f.el, f.label, f.min, f.max, f.unit);
       if (res.error) {
         els.entryStatus.textContent = res.error;
         return;
@@ -584,7 +608,7 @@
     }
 
     if (!filled) {
-      els.entryStatus.textContent = "Внесите хотя бы один обхват.";
+      els.entryStatus.textContent = "Внесите хотя бы одно значение.";
       return;
     }
 
@@ -596,6 +620,7 @@
       ZONES.forEach(function (z) {
         if (entry[z.key] == null && typeof prev[z.key] === "number") entry[z.key] = prev[z.key];
       });
+      if (entry.weight == null && typeof prev.weight === "number") entry.weight = prev.weight;
       if (!entry.note) entry.note = prev.note || "";
     }
     map.set(date, entry);
@@ -604,7 +629,7 @@
     });
     saveState(state);
 
-    [els.mWaist, els.mChest, els.mHips, els.mArm, els.mThigh].forEach(function (el) { el.value = ""; });
+    [els.mWeight, els.mWaist, els.mChest, els.mHips, els.mArm, els.mThigh].forEach(function (el) { el.value = ""; });
     els.mNote.value = "";
     els.entryStatus.textContent = "Замеры сохранены: " + formatDate(date) + ".";
     renderAll();
