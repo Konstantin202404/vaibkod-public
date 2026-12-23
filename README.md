@@ -13,6 +13,7 @@
 - Глюкоза: https://konstantin202404.github.io/vaibkod-public/g/
 - Дыхание: https://konstantin202404.github.io/vaibkod-public/rb/
 - Дыши: https://konstantin202404.github.io/vaibkod-public/ds/
+- Поле чудес (мини-игра): https://konstantin202404.github.io/vaibkod-public/pole-chudes/
 - QR: папка `qr/`
 - Слайды карусели для ВК: папка `carousel/`
 
@@ -39,6 +40,7 @@ vaibkod-public/
     glucose-tracker-trial/
     resonance-trial/
     dyshi-trial/
+  pole-chudes/
   carousel/
   qr/
   w/ bp/ pn/ bm/ g/ rb/ ds/ all/
