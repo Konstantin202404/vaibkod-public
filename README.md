@@ -11,6 +11,7 @@
 - Нутрициолог: https://konstantin202404.github.io/vaibkod-public/pn/
 - Обхваты: https://konstantin202404.github.io/vaibkod-public/bm/
 - Глюкоза: https://konstantin202404.github.io/vaibkod-public/g/
+- Дыхание: https://konstantin202404.github.io/vaibkod-public/rb/
 - QR: папка `qr/`
 - Слайды карусели для ВК: папка `carousel/`
 
@@ -21,6 +22,7 @@
 - Нутрициолог → `нутрициолог`
 - Обхваты тела → `обхваты`
 - ГлюкоТрек → `глюкоза`
+- Резонанс → `дыхание`
 
 ## Структура
 
@@ -33,9 +35,10 @@ vaibkod-public/
     personal-nutritionist-trial/
     body-measurements-tracker-trial/
     glucose-tracker-trial/
+    resonance-trial/
   carousel/
   qr/
-  w/ bp/ pn/ bm/ g/ all/
+  w/ bp/ pn/ bm/ g/ rb/ all/
 ```
 
 ## Важно

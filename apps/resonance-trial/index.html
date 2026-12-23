@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+    <title>Резонанс · триал 21 день</title>
+    <meta name="description" content="Резонансное дыхание: настраиваемые фазы вдоха и выдоха, живая визуализация и мягкая озвучка. Триал 21 день.">
+    <style>
+      .rb-trial-banner {
+        padding: 10px 14px;
+        border-bottom: 1px solid #d6e0cf;
+        background: #eaf5e9;
+        color: #2c4a2f;
+        font: 500 13px/1.45 "Segoe UI", Arial, sans-serif;
+        text-align: center;
+      }
+      .rb-trial-banner b { font-weight: 700; }
+      .rb-trial-lock {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(34, 48, 32, 0.55);
+        backdrop-filter: blur(3px);
+      }
+      .rb-trial-lock[hidden] { display: none; }
+      .rb-trial-lock__card {
+        max-width: 420px;
+        padding: 28px;
+        border-radius: 20px;
+        border: 1px solid #d6e0cf;
+        background: #f9fcf6;
+        text-align: center;
+        box-shadow: 0 24px 60px rgba(20, 30, 18, 0.3);
+        font-family: "Segoe UI", Arial, sans-serif;
+      }
+      .rb-trial-lock__card h2 { margin: 0 0 10px; font-size: 20px; color: #233020; }
+      .rb-trial-lock__card p { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: #4d6148; }
+      .rb-trial-lock__card p:last-of-type { margin-bottom: 16px; }
+      .rb-trial-lock__card b { color: #3e8e63; }
+      .rb-trial-lock__card a {
+        display: inline-block;
+        padding: 10px 18px;
+        border-radius: 12px;
+        background: #3e8e63;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 14px;
+        text-decoration: none;
+      }
+    </style>
+    <style>
+  :root {
+    --bg: #0b0d12;
+    --panel: #141822;
+    --panel-2: #171d29;
+    --line: #273040;
+    --text: #eef2f8;
+    --muted: #93a0b4;
+    --accent: #7fd4ff;
+    --accent-2: #8b93ff;
+    --warm: #ffb08a;
+    --radius: 18px;
+    --stage-bg: #090b10;
+    --hud-fade: rgba(9, 11, 16, .8);
+    --finish-bg: rgba(9, 11, 16, .82);
+    --label-shadow: 0 2px 18px rgba(0, 0, 0, .6);
+  }
+  :root[data-theme="light"] {
+    --bg: #eef4ec;
+    --panel: #f9fcf6;
+    --panel-2: #edf3e7;
+    --line: #d6e0cf;
+    --text: #233020;
+    --muted: #4d6148;
+    --accent: #79cdb8;
+    --accent-2: #8dbd85;
+    --warm: #f0b28c;
+    --stage-bg: #e5efe0;
+    --hud-fade: rgba(241, 247, 238, .92);
+    --finish-bg: rgba(244, 249, 241, .88);
+    --label-shadow: 0 2px 14px rgba(255, 255, 255, .45);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(139, 147, 255, .14), transparent 60%),
+      radial-gradient(700px 420px at -10% 110%, rgba(127, 212, 255, .10), transparent 55%),
+      var(--bg);
+    min-height: 100vh;
+  }
+  :root[data-theme="light"] body {
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(122, 199, 178, .16), transparent 60%),
+      radial-gradient(700px 420px at -10% 110%, rgba(240, 178, 140, .10), transparent 55%),
+      var(--bg);
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+
+  .top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .top .spacer { flex: 1; }
+  .theme-btn {
+    width: 42px; height: 42px; border-radius: 14px; border: 1px solid var(--line);
+    background: var(--panel-2); cursor: pointer; display: flex; align-items: center; justify-content: center;
+    color: var(--muted); transition: border-color .15s, color .15s; flex: none;
+  }
+  .theme-btn:hover { border-color: var(--accent-2); color: var(--text); }
+  .theme-btn svg { width: 20px; height: 20px; }
+  .brand-mark {
+    width: 42px; height: 42px; border-radius: 14px; flex: none;
+    background: conic-gradient(from 210deg, var(--accent), var(--accent-2), var(--warm), var(--accent));
+    box-shadow: 0 6px 24px rgba(127, 212, 255, .25);
+    position: relative;
+  }
+  .brand-mark::after { content: ""; position: absolute; inset: 6px; border-radius: 10px; background: var(--bg); }
+  .brand h1 { margin: 0; font-size: 20px; letter-spacing: .2px; }
+  .brand p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: 0 14px 40px rgba(0,0,0,.25);
+  }
+  .card + .card { margin-top: 14px; }
+  h2 { margin: 0 0 12px; font-size: 16px; }
+  .muted { color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .chip {
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+    padding: 8px 13px; border-radius: 999px; font-size: 13px; cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .chip:hover { border-color: var(--accent-2); }
+  .chip.active { background: linear-gradient(135deg, rgba(127,212,255,.18), rgba(139,147,255,.18)); border-color: var(--accent-2); }
+  :root[data-theme="light"] .chip.active {
+    background: linear-gradient(135deg, rgba(121, 205, 184, .22), rgba(141, 189, 133, .22));
+  }
+
+  .row { display: grid; grid-template-columns: 150px 1fr 64px; gap: 12px; align-items: center; padding: 9px 0; }
+  @media (max-width: 560px) { .row { grid-template-columns: 110px 1fr 52px; } }
+  .row label { font-size: 14px; color: var(--muted); }
+  .row output { font-size: 15px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: var(--accent-2); height: 28px; margin: 0; }
+
+  .bpm {
+    display: flex; align-items: baseline; gap: 8px; margin-top: 10px;
+    padding: 12px 14px; border-radius: 14px; border: 1px dashed var(--line);
+  }
+  .bpm b { font-size: 22px; font-variant-numeric: tabular-nums; }
+  .bpm span { color: var(--muted); font-size: 13px; }
+
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  button.btn {
+    min-height: 46px; padding: 0 20px; border-radius: 14px; border: none; cursor: pointer;
+    font: 700 15px "Segoe UI", Arial, sans-serif; color: #0b1220;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    transition: transform .06s, filter .15s;
+  }
+  button.btn:hover { filter: brightness(1.07); }
+  button.btn:active { transform: scale(.98); }
+  button.btn.ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); font-weight: 600; }
+
+  .voice-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .voice-line + .voice-line { margin-top: 14px; }
+  .toggle {
+    position: relative; width: 52px; height: 28px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--panel-2); cursor: pointer; transition: background .15s; flex: none;
+  }
+  .toggle::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--muted); transition: transform .15s, background .15s;
+  }
+  .toggle.on { background: rgba(127, 212, 255, .18); border-color: var(--accent-2); }
+  :root[data-theme="light"] .toggle.on { background: rgba(121, 205, 184, .22); }
+  .toggle.on::after { transform: translateX(24px); background: var(--accent); }
+
+  /* ---------- практика ---------- */
+  #screen-practice[hidden] { display: none; }
+  .stage {
+    position: relative; border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--line); background: #090b10;
+    box-shadow: 0 18px 60px rgba(0,0,0,.35);
+  }
+  #canvas { display: block; width: 100%; height: min(72vh, 560px); }
+  .stage { background: var(--stage-bg); }
+  .overlay {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; pointer-events: none; text-align: center;
+  }
+  .phase-label {
+    font-size: clamp(26px, 6vw, 38px); font-weight: 800; letter-spacing: .04em;
+    text-transform: uppercase; text-shadow: var(--label-shadow);
+  }
+  .phase-sec {
+    margin-top: 6px; font-size: clamp(34px, 8vw, 52px); font-weight: 300;
+    font-variant-numeric: tabular-nums; opacity: .9; text-shadow: var(--label-shadow);
+  }
+  .phase-hint { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .hud {
+    position: absolute; left: 0; right: 0; bottom: 0; display: flex;
+    justify-content: space-between; padding: 12px 16px; font-size: 13px; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(transparent, var(--hud-fade));
+  }
+  :root[data-theme="light"] .hud { color: #48604d; }
+  .practice-actions { display: flex; gap: 10px; justify-content: center; margin-top: 14px; }
+
+  .finish {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px; background: var(--finish-bg); backdrop-filter: blur(6px); text-align: center; padding: 20px;
+  }
+  .finish[hidden] { display: none; }
+  .finish h3 { margin: 0 0 4px; font-size: 24px; }
+  .finish .stats { display: flex; gap: 22px; margin: 10px 0 16px; flex-wrap: wrap; justify-content: center; }
+  .finish .stat b { display: block; font-size: 22px; }
+  .finish .stat span { font-size: 12px; color: var(--muted); }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  footer { margin-top: 18px; }
+</style>
+</head>
+<body>
+<div id="trial-banner" class="rb-trial-banner" hidden></div>
+<div id="trial-lock" class="rb-trial-lock" hidden>
+  <div class="rb-trial-lock__card">
+    <h2>Триал завершён</h2>
+    <p>Бесплатный демо-доступ на 21 день закончился.</p>
+    <p>Хотите продолжить практику «Резонанс» — напишите в сообщения сообщества «ВайбКод с Улыбкой» слово <b>дыхание</b>.</p>
+    <a href="https://vk.ru/club238639880">Написать в сообщество</a>
+  </div>
+</div>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand-mark" aria-hidden="true"></div>
+    <div>
+      <h1>Резонанс</h1>
+      <p>практика дыхания · ВайбКод с Улыбкой</p>
+    </div>
+    <div class="spacer"></div>
+    <button type="button" class="theme-btn" id="btn-theme" aria-label="Переключить тему">
+      <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+      </svg>
+      <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- ============ НАСТРОЙКИ ============ -->
+  <section id="screen-setup">
+    <div class="card">
+      <h2>Готовые ритмы</h2>
+      <div class="presets" id="presets" role="group" aria-label="Готовые ритмы">
+        <button type="button" class="chip" data-p="5.5,0,5.5,0">Резонанс 5,5</button>
+        <button type="button" class="chip" data-p="4,0,6,0">Успокоение 4–6</button>
+        <button type="button" class="chip" data-p="4,7,8,0">4–7–8</button>
+        <button type="button" class="chip" data-p="4,4,4,4">Квадрат</button>
+        <button type="button" class="chip" data-p="6,2,6,2">Ровный 6–2–6–2</button>
+      </div>
+
+      <div class="row">
+        <label for="s-inhale">Вдох</label>
+        <input type="range" id="s-inhale" min="2" max="10" step="0.5" value="5.5">
+        <output id="o-inhale">5,5 с</output>
+      </div>
+      <div class="row">
+        <label for="s-hold-in">Пауза после вдоха</label>
+        <input type="range" id="s-hold-in" min="0" max="10" step="1" value="0">
+        <output id="o-hold-in">0 с</output>
+      </div>
+      <div class="row">
+        <label for="s-exhale">Выдох</label>
+        <input type="range" id="s-exhale" min="2" max="12" step="0.5" value="5.5">
+        <output id="o-exhale">5,5 с</output>
+      </div>
+      <div class="row">
+        <label for="s-hold-out">Пауза после выдоха</label>
+        <input type="range" id="s-hold-out" min="0" max="10" step="1" value="0">
+        <output id="o-hold-out">0 с</output>
+      </div>
+      <div class="row">
+        <label for="s-cycles">Циклов</label>
+        <input type="range" id="s-cycles" min="0" max="30" step="1" value="10">
+        <output id="o-cycles">10</output>
+      </div>
+
+      <div class="bpm">
+        <b id="bpm">5,5</b>
+        <span>дыханий в минуту при этом ритме</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="btn-start">Начать практику</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="voice-line">
+        <div>
+          <h2 style="margin-bottom:4px">Голосовая подсказка</h2>
+          <p class="muted" style="margin:0">Мягкий голос называет фазы. Можно выключить — останется только визуализация.</p>
+        </div>
+        <div class="toggle" id="t-voice" role="switch" aria-checked="true" tabindex="0" aria-label="Голосовая подсказка"></div>
+      </div>
+      <div class="voice-line">
+        <div>
+          <h2 style="margin-bottom:4px">Громкость голоса</h2>
+          <p class="muted" style="margin:0">Тихо и ненавязчиво.</p>
+        </div>
+        <span class="muted" id="o-volume" style="font-variant-numeric:tabular-nums">60%</span>
+      </div>
+      <div class="row" style="grid-template-columns: 1fr">
+        <input type="range" id="s-volume" min="0" max="100" step="5" value="60" aria-label="Громкость голоса">
+      </div>
+    </div>
+
+    <footer>
+      <p class="muted" style="margin:0">
+        Это практика самонаблюдения и расслабления, не медицинская рекомендация.
+        Если стало не по себе — вернитесь к обычному дыханию.
+      </p>
+    </footer>
+  </section>
+
+  <!-- ============ ПРАКТИКА ============ -->
+  <section id="screen-practice" hidden>
+    <div class="stage">
+      <canvas id="canvas"></canvas>
+      <div class="overlay">
+        <div class="phase-label" id="phase-label">Приготовьтесь</div>
+        <div class="phase-sec" id="phase-sec"></div>
+        <div class="phase-hint" id="phase-hint">дышите вместе с кругом</div>
+      </div>
+      <div class="hud">
+        <span id="hud-cycles"></span>
+        <span id="hud-time">00:00</span>
+      </div>
+
+      <div class="finish" id="finish" hidden>
+        <h3>Практика завершена</h3>
+        <p class="muted" style="margin:0">Хорошая работа. Пусть дыхание останется спокойным.</p>
+        <div class="stats">
+          <div class="stat"><b id="f-min">0</b><span>минут</span></div>
+          <div class="stat"><b id="f-cycles">0</b><span>циклов</span></div>
+          <div class="stat"><b id="f-bpm">0</b><span>дыханий/мин</span></div>
+        </div>
+        <div class="actions" style="justify-content:center">
+          <button class="btn" id="btn-again">Ещё раз</button>
+          <button class="btn ghost" id="btn-settings">Настроить</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="practice-actions">
+      <button class="btn ghost" id="btn-pause">Пауза</button>
+      <button class="btn ghost" id="btn-stop">Завершить</button>
+    </div>
+
+    <div class="sr-only" aria-live="polite" id="aria-phase"></div>
+  </section>
+
+</div>
+
+<script>
+  window.RB_TRIAL = { days: 21, key: "rb-trial-start-v1", codeword: "дыхание" };
+</script>
+<script>
+  (function () {
+    var TRIAL = window.RB_TRIAL || null;
+    var banner = document.getElementById("trial-banner");
+    var lock = document.getElementById("trial-lock");
+    function pad(n) { return String(n).length < 2 ? "0" + n : String(n); }
+    function getTrialState() {
+      if (!TRIAL || !TRIAL.days) return null;
+      var key = TRIAL.key || "rb-trial-start-v1";
+      var startedAt = null;
+      try { startedAt = localStorage.getItem(key); } catch (e) { return null; }
+      if (!startedAt) {
+        startedAt = new Date().toISOString();
+        try { localStorage.setItem(key, startedAt); } catch (e) {}
+      }
+      var start = new Date(startedAt);
+      var usedDays = Math.floor((Date.now() - start.getTime()) / 86400000);
+      var left = Math.max(0, TRIAL.days - usedDays);
+      var endsAt = new Date(start.getTime() + TRIAL.days * 86400000);
+      return {
+        left: left,
+        expired: left <= 0,
+        endsAt: pad(endsAt.getDate()) + "." + pad(endsAt.getMonth() + 1) + "." + endsAt.getFullYear(),
+        codeword: TRIAL.codeword || "дыхание"
+      };
+    }
+    function dayWord(n) {
+      return (n % 10 === 1 && n % 100 !== 11) ? "день" : "дней";
+    }
+    function renderTrial() {
+      var trial = getTrialState();
+      if (!trial) return;
+      if (banner) {
+        banner.hidden = false;
+        banner.innerHTML = trial.expired
+          ? "<strong>Триал завершён.</strong> Бесплатный доступ на " + TRIAL.days + " " + dayWord(TRIAL.days) + " закончился. Напишите в сообщения сообщества слово <b>" + trial.codeword + "</b>."
+          : "<strong>Триал " + TRIAL.days + " " + dayWord(TRIAL.days) + ".</strong> Осталось <b>" + trial.left + "</b>, до " + trial.endsAt + ". Напишите в сообщения сообщества слово <b>" + trial.codeword + "</b>.";
+      }
+      if (trial.expired && lock) lock.hidden = false;
+    }
+    renderTrial();
+  })();
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var STORE = "rb-settings-v1";
+  var prefersLight = false;
+  try { prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches; } catch (e) {}
+  var settings = { inhale: 5.5, holdIn: 0, exhale: 5.5, holdOut: 0, cycles: 10, voice: true, volume: 60, theme: prefersLight ? "light" : "dark" };
+  try {
+    var raw = localStorage.getItem(STORE);
+    if (raw) {
+      var saved = JSON.parse(raw);
+      for (var k in settings) if (k in saved) settings[k] = saved[k];
+    }
+  } catch (e) {}
+
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(settings)); } catch (e) {} }
+  function fmtRu(n, digits) { return Number(n).toFixed(digits == null ? 1 : digits).replace(".", ","); }
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- элементы ---------- */
+  var screenSetup = $("screen-setup"), screenPractice = $("screen-practice");
+  var sliders = { inhale: $("s-inhale"), holdIn: $("s-hold-in"), exhale: $("s-exhale"), holdOut: $("s-hold-out"), cycles: $("s-cycles") };
+  var outs = { inhale: $("o-inhale"), holdIn: $("o-hold-in"), exhale: $("o-exhale"), holdOut: $("o-hold-out"), cycles: $("o-cycles") };
+  var bpmEl = $("bpm");
+  var phaseLabel = $("phase-label"), phaseSec = $("phase-sec"), phaseHint = $("phase-hint");
+  var hudCycles = $("hud-cycles"), hudTime = $("hud-time"), ariaPhase = $("aria-phase");
+  var finishEl = $("finish");
+  var voiceToggle = $("t-voice");
+  var canvas = $("canvas"), ctx = canvas.getContext("2d");
+
+  /* ---------- фазы ---------- */
+  function phases() {
+    return [
+      { key: "in",      label: "Вдох",  word: "Вдох",  dur: settings.inhale },
+      { key: "holdIn",  label: "Пауза", word: "Пауза", dur: settings.holdIn },
+      { key: "out",     label: "Выдох", word: "Выдох", dur: settings.exhale },
+      { key: "holdOut", label: "Пауза", word: "Пауза", dur: settings.holdOut }
+    ].filter(function (p) { return p.dur > 0; });
+  }
+  function cycleLen(ps) { var t = 0; for (var i = 0; i < ps.length; i++) t += ps[i].dur; return t; }
+
+  /* ---------- настройки UI ---------- */
+  function syncOutputs() {
+    outs.inhale.textContent = fmtRu(settings.inhale) + " с";
+    outs.holdIn.textContent = settings.holdIn + " с";
+    outs.exhale.textContent = fmtRu(settings.exhale) + " с";
+    outs.holdOut.textContent = settings.holdOut + " с";
+    outs.cycles.textContent = settings.cycles === 0 ? "∞" : settings.cycles;
+    var len = cycleLen(phases());
+    bpmEl.textContent = len > 0 ? fmtRu(60 / len) : "—";
+  }
+  function syncSliders() {
+    sliders.inhale.value = settings.inhale;
+    sliders.holdIn.value = settings.holdIn;
+    sliders.exhale.value = settings.exhale;
+    sliders.holdOut.value = settings.holdOut;
+    sliders.cycles.value = settings.cycles;
+    $("s-volume").value = settings.volume;
+    $("o-volume").textContent = settings.volume + "%";
+    syncToggle();
+    markPreset();
+    syncOutputs();
+  }
+  function bindSlider(id, key, isInt) {
+    sliders[id].addEventListener("input", function () {
+      settings[key] = isInt ? parseInt(this.value, 10) : parseFloat(this.value);
+      markPreset(); syncOutputs(); save();
+    });
+  }
+  bindSlider("inhale", "inhale", false);
+  bindSlider("exhale", "exhale", false);
+  bindSlider("holdIn", "holdIn", true);
+  bindSlider("holdOut", "holdOut", true);
+  bindSlider("cycles", "cycles", true);
+  $("s-volume").addEventListener("input", function () {
+    settings.volume = parseInt(this.value, 10);
+    $("o-volume").textContent = settings.volume + "%";
+    save();
+  });
+
+  var PRESETS = [[5.5,0,5.5,0],[4,0,6,0],[4,7,8,0],[4,4,4,4],[6,2,6,2]];
+  function markPreset() {
+    var chips = document.querySelectorAll("#presets .chip");
+    for (var i = 0; i < chips.length; i++) {
+      var v = PRESETS[i];
+      var same = v[0] === settings.inhale && v[1] === settings.holdIn && v[2] === settings.exhale && v[3] === settings.holdOut;
+      chips[i].classList.toggle("active", same);
+    }
+  }
+  $("presets").addEventListener("click", function (e) {
+    var chip = e.target.closest(".chip");
+    if (!chip) return;
+    var v = chip.getAttribute("data-p").split(",").map(Number);
+    settings.inhale = v[0]; settings.holdIn = v[1]; settings.exhale = v[2]; settings.holdOut = v[3];
+    syncSliders(); save();
+  });
+
+  /* ---------- голос ---------- */
+  function syncToggle() {
+    voiceToggle.classList.toggle("on", settings.voice);
+    voiceToggle.setAttribute("aria-checked", settings.voice ? "true" : "false");
+  }
+  function toggleVoice() {
+    settings.voice = !settings.voice;
+    syncToggle(); save();
+    if (!settings.voice && "speechSynthesis" in window) { try { speechSynthesis.cancel(); } catch (e) {} }
+  }
+  voiceToggle.addEventListener("click", toggleVoice);
+  voiceToggle.addEventListener("keydown", function (e) {
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggleVoice(); }
+  });
+
+  var ruVoice = null;
+  function pickVoice() {
+    if (!("speechSynthesis" in window)) return;
+    try {
+      var voices = speechSynthesis.getVoices();
+      for (var i = 0; i < voices.length; i++) {
+        if (/^ru/i.test(voices[i].lang)) { ruVoice = voices[i]; return; }
+      }
+      ruVoice = voices[0] || null;
+    } catch (e) {}
+  }
+  if ("speechSynthesis" in window) {
+    pickVoice();
+    if (speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", pickVoice);
+  }
+  function speak(word) {
+    if (!settings.voice || !("speechSynthesis" in window)) return;
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(word);
+      u.lang = "ru-RU";
+      if (ruVoice) u.voice = ruVoice;
+      u.volume = Math.min(1, (settings.volume / 100) * 1.17);
+      u.rate = 0.82;
+      u.pitch = 0.95;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  /* ---------- тема ---------- */
+  var themeBtn = $("btn-theme"), iconMoon = $("icon-moon"), iconSun = $("icon-sun");
+  function isLight() { return settings.theme === "light"; }
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", settings.theme);
+    iconMoon.style.display = isLight() ? "" : "none";
+    iconSun.style.display = isLight() ? "none" : "";
+    themeBtn.setAttribute("aria-label", isLight() ? "Включить тёмную тему" : "Включить светлую тему");
+  }
+  themeBtn.addEventListener("click", function () {
+    settings.theme = isLight() ? "dark" : "light";
+    applyTheme(); save();
+    if (!running) { resize(); drawStatic(); }
+  });
+
+  /* ---------- визуализация ---------- */
+  var W = 0, H = 0;
+  function resize() {
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var rect = canvas.getBoundingClientRect();
+    W = rect.width; H = rect.height;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", function () { resize(); drawStatic(); });
+
+  function easeSine(t) { return 0.5 - 0.5 * Math.cos(Math.PI * t); }
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function mix(c1, c2, t) {
+    return [Math.round(lerp(c1[0], c2[0], t)), Math.round(lerp(c1[1], c2[1], t)), Math.round(lerp(c1[2], c2[2], t))];
+  }
+  var C_IN_D = [127, 212, 255], C_MID_D = [139, 147, 255], C_OUT_D = [255, 176, 138];
+  var C_IN_L = [116, 199, 189], C_MID_L = [138, 186, 158], C_OUT_L = [240, 178, 140];
+  function pal() {
+    return isLight()
+      ? { in: C_IN_L, mid: C_MID_L, out: C_OUT_L }
+      : { in: C_IN_D, mid: C_MID_D, out: C_OUT_D };
+  }
+  function breathColor(b) {
+    var p = pal();
+    return b < 0.5 ? mix(p.out, p.mid, b / 0.5) : mix(p.mid, p.in, (b - 0.5) / 0.5);
+  }
+  function rgba(c, a) { return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; }
+  function breathValue(phase, t) {
+    if (phase.key === "in") return easeSine(t);
+    if (phase.key === "holdIn") return 1;
+    if (phase.key === "out") return 1 - easeSine(t);
+    return 0;
+  }
+
+  var stars = [], dust = [];
+  function makeScene() {
+    stars = []; dust = [];
+    for (var i = 0; i < 70; i++) stars.push({
+      x: Math.random(), y: Math.random(), r: Math.random() * 1.4 + 0.4,
+      ph: Math.random() * Math.PI * 2, sp: 0.3 + Math.random() * 0.7
+    });
+    for (var j = 0; j < 80; j++) dust.push({
+      a: Math.random() * Math.PI * 2,
+      base: 0.18 + Math.random() * 0.72,
+      spread: 0.10 + Math.random() * 0.22,
+      size: Math.random() * 2 + 0.8,
+      w: (Math.random() * 0.14 + 0.03) * (Math.random() < 0.5 ? 1 : -1),
+      ph: Math.random() * Math.PI * 2
+    });
+  }
+
+  /* ---------- практика: состояние ---------- */
+  var running = false, paused = false;
+  var sessionMs = 0, lastTs = 0, rafId = 0;
+  var ps = [], totalLen = 1;
+  var lastPhaseIdx = -1, lastCycle = -1;
+  var ripples = [];
+  var curB = 0.5;
+
+  function announcePhase(phase) {
+    speak(phase.word);
+    ariaPhase.textContent = phase.label;
+    try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {}
+  }
+  function updateHud(cyc) {
+    hudCycles.textContent = settings.cycles > 0
+      ? "Цикл " + (cyc + 1) + " / " + settings.cycles
+      : "Цикл " + (cyc + 1);
+  }
+  function fmtTime(ms) {
+    var sec = Math.floor(ms / 1000);
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+  }
+
+  function draw(now) {
+    var cx = W / 2, cy = H / 2;
+    var maxR = Math.min(W, H) * 0.34;
+    var rMin = maxR * 0.52, rMax = maxR;
+
+    var phase = null, t = 0, phaseLeft = 0, cyc = 0, b = 0;
+
+    if (ps.length) {
+      var within = (sessionMs / 1000) % totalLen;
+      cyc = Math.floor(sessionMs / 1000 / totalLen);
+      var acc = 0;
+      for (var i = 0; i < ps.length; i++) {
+        if (within < acc + ps[i].dur || i === ps.length - 1) {
+          phase = ps[i];
+          t = clamp01((within - acc) / ps[i].dur);
+          phaseLeft = ps[i].dur - (within - acc);
+          break;
+        }
+        acc += ps[i].dur;
+      }
+      b = breathValue(phase, t);
+
+      if (i !== lastPhaseIdx) {
+        lastPhaseIdx = i;
+        announcePhase(phase);
+        if (phase.key === "in") ripples.push({ r: rMin, a: 0.5, c: pal().in, inward: false });
+        if (phase.key === "out") ripples.push({ r: rMax, a: 0.35, c: pal().out, inward: true });
+      }
+      if (cyc !== lastCycle) { lastCycle = cyc; updateHud(cyc); }
+    }
+    curB = lerp(curB, b, 0.2);
+
+    ctx.clearRect(0, 0, W, H);
+    var ts = now / 1000;
+
+    /* звёзды */
+    for (var s = 0; s < stars.length; s++) {
+      var st = stars[s];
+      var tw = 0.35 + 0.35 * Math.sin(ts * st.sp + st.ph);
+      ctx.beginPath();
+      ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2);
+      ctx.fillStyle = isLight()
+        ? "rgba(96,126,106," + (tw * 0.55).toFixed(3) + ")"
+        : "rgba(200,215,240," + tw.toFixed(3) + ")";
+      ctx.fill();
+    }
+
+    /* волны */
+    for (var r = ripples.length - 1; r >= 0; r--) {
+      var rp = ripples[r];
+      rp.r += rp.inward ? -1.0 : 1.0;
+      rp.a -= 0.008;
+      if (rp.a <= 0 || rp.r < 4) { ripples.splice(r, 1); continue; }
+      ctx.beginPath();
+      ctx.arc(cx, cy, rp.r, 0, Math.PI * 2);
+      ctx.strokeStyle = rgba(rp.c, rp.a);
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    /* частицы */
+    var col = breathColor(curB);
+    var dustAlpha = isLight() ? 0.10 : 0.16;
+    for (var d = 0; d < dust.length; d++) {
+      var pt = dust[d];
+      pt.a += pt.w / 60;
+      var dist = rMin * 0.35 + pt.base * maxR * 1.25 + curB * pt.spread * maxR;
+      var px = cx + Math.cos(pt.a) * dist;
+      var py = cy + Math.sin(pt.a) * dist * 0.92;
+      var tw2 = 0.25 + 0.25 * Math.sin(ts * 1.4 + pt.ph);
+      ctx.beginPath();
+      ctx.arc(px, py, pt.size, 0, Math.PI * 2);
+      ctx.fillStyle = rgba(col, dustAlpha + curB * 0.30 + tw2 * 0.2);
+      ctx.fill();
+    }
+
+    /* ореол + орб */
+    var orbR = lerp(rMin, rMax, curB);
+    var edge = isLight() ? [238, 244, 233] : [5, 8, 14];
+    var glow = ctx.createRadialGradient(cx, cy, orbR * 0.1, cx, cy, orbR * 1.9);
+    glow.addColorStop(0, rgba(col, (isLight() ? 0.16 : 0.10) + curB * 0.10));
+    glow.addColorStop(1, rgba(col, 0));
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    var grad = ctx.createRadialGradient(cx - orbR * 0.25, cy - orbR * 0.3, orbR * 0.1, cx, cy, orbR);
+    grad.addColorStop(0, rgba(mix(col, [255, 255, 255], 0.55), 0.95));
+    grad.addColorStop(0.55, rgba(col, 0.55));
+    grad.addColorStop(1, rgba(mix(col, edge, 0.55), 0.14));
+    ctx.beginPath();
+    ctx.arc(cx, cy, orbR, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.strokeStyle = rgba(mix(col, isLight() ? [62, 92, 70] : [255, 255, 255], 0.35), 0.5);
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    /* прогресс фазы */
+    if (phase) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, orbR + 14, -Math.PI / 2, -Math.PI / 2 + t * Math.PI * 2);
+      ctx.strokeStyle = rgba(mix(col, [255, 255, 255], 0.4), 0.85);
+      ctx.lineWidth = 3;
+      ctx.lineCap = "round";
+      ctx.stroke();
+    }
+
+    /* DOM-подписи */
+    phaseLabel.textContent = phase ? phase.label : "Приготовьтесь";
+    phaseSec.textContent = phase ? Math.ceil(phaseLeft) : "";
+    if (phase) {
+      phaseLabel.style.color = isLight()
+        ? rgba(mix(col, [25, 32, 46], 0.55), 1)
+        : rgba(mix(col, [255, 255, 255], 0.65), 1);
+    }
+    hudTime.textContent = fmtTime(sessionMs);
+  }
+
+  function drawStatic() {
+    ctx.clearRect(0, 0, W, H);
+    var cx = W / 2, cy = H / 2;
+    var maxR = Math.min(W, H) * 0.34;
+    var r0 = maxR * 0.72;
+    for (var s = 0; s < stars.length; s++) {
+      var st = stars[s];
+      ctx.beginPath();
+      ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2);
+      ctx.fillStyle = isLight() ? "rgba(96,126,106,.30)" : "rgba(200,215,240,.3)";
+      ctx.fill();
+    }
+    var col = breathColor(0.5);
+    var edge = isLight() ? [238, 244, 233] : [5, 8, 14];
+    var glow = ctx.createRadialGradient(cx, cy, r0 * 0.2, cx, cy, r0 * 1.8);
+    glow.addColorStop(0, rgba(col, isLight() ? 0.18 : 0.12));
+    glow.addColorStop(1, rgba(col, 0));
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+    var grad = ctx.createRadialGradient(cx - r0 * 0.2, cy - r0 * 0.25, r0 * 0.1, cx, cy, r0);
+    grad.addColorStop(0, rgba(mix(col, [255, 255, 255], 0.55), 0.8));
+    grad.addColorStop(1, rgba(mix(col, edge, 0.55), 0.08));
+    ctx.beginPath();
+    ctx.arc(cx, cy, r0, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+  }
+
+  /* ---------- главный цикл ---------- */
+  function tick(now) {
+    var dt = Math.min(now - lastTs, 100);
+    lastTs = now;
+    if (running && !paused) {
+      sessionMs += dt;
+      if (settings.cycles > 0 && sessionMs / 1000 >= settings.cycles * totalLen) {
+        draw(now);
+        finishPractice();
+        return;
+      }
+    }
+    draw(now);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function startPractice() {
+    ps = phases();
+    if (!ps.length) return;
+    totalLen = cycleLen(ps);
+    running = true; paused = false;
+    sessionMs = 0; lastPhaseIdx = -1; lastCycle = -1;
+    ripples = [];
+    curB = 0;
+    finishEl.hidden = true;
+    screenSetup.hidden = true;
+    screenPractice.hidden = false;
+    $("btn-pause").textContent = "Пауза";
+    phaseHint.textContent = "дышите вместе с кругом";
+    resize(); makeScene();
+    cancelAnimationFrame(rafId);
+    lastTs = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function finishPractice() {
+    running = false;
+    cancelAnimationFrame(rafId);
+    try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {}
+    var minutes = sessionMs / 60000;
+    var cyc = totalLen > 0 ? Math.floor(sessionMs / 1000 / totalLen) : 0;
+    $("f-min").textContent = fmtRu(minutes, minutes < 1 ? 1 : 0);
+    $("f-cycles").textContent = cyc;
+    $("f-bpm").textContent = fmtRu(60 / totalLen);
+    phaseLabel.textContent = "Готово";
+    phaseSec.textContent = "";
+    phaseHint.textContent = "";
+    finishEl.hidden = false;
+    speak("Практика завершена. Отдохните");
+  }
+
+  function toSetup() {
+    running = false;
+    cancelAnimationFrame(rafId);
+    try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {}
+    screenPractice.hidden = true;
+    finishEl.hidden = true;
+    screenSetup.hidden = false;
+    resize(); drawStatic();
+  }
+
+  $("btn-start").addEventListener("click", startPractice);
+  $("btn-again").addEventListener("click", startPractice);
+  $("btn-settings").addEventListener("click", toSetup);
+  $("btn-stop").addEventListener("click", toSetup);
+  $("btn-pause").addEventListener("click", function () {
+    if (!running) return;
+    paused = !paused;
+    this.textContent = paused ? "Продолжить" : "Пауза";
+    if (paused && "speechSynthesis" in window) { try { speechSynthesis.cancel(); } catch (e) {} }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (screenPractice.hidden) return;
+    if (e.key === " ") { e.preventDefault(); $("btn-pause").click(); }
+    if (e.key === "Escape") toSetup();
+  });
+
+  /* ---------- init ---------- */
+  applyTheme();
+  syncSliders();
+  resize();
+  makeScene();
+  drawStatic();
+
+  window.RB_DEBUG = {
+    get state() {
+      return {
+        running: running, paused: paused,
+        sessionMs: Math.round(sessionMs),
+        cycle: lastCycle + 1,
+        phase: phaseLabel.textContent,
+        phases: ps.map(function (p) { return p.key + ":" + p.dur; }).join(" "),
+        total: totalLen,
+        voice: settings.voice,
+        theme: settings.theme
+      };
+    }
+  };
+})();
+</script>
+</body>
+</html>
