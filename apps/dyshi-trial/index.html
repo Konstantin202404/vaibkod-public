@@ -1,0 +1,1437 @@
+<!doctype html>
+<html lang="ru" data-theme="garden">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10141f">
+<title>Дыши · триал 21 день</title>
+<meta name="description" content="Дыхательный тренажёр: цветущий круг ведёт вдох и выдох. Замер состояния до и после, мягкий сад настроения. Триал 21 день.">
+<style>
+  :root {
+    --bg: #10141f;
+    --panel: rgba(18, 23, 35, .78);
+    --panel-solid: #151b29;
+    --line: rgba(255, 255, 255, .10);
+    --text: #eef2f8;
+    --muted: #9aa6bb;
+    --accent: #8b93ff;
+    --accent-2: #7fc3ea;
+    --warm: #ffb08a;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    min-height: 100vh;
+  }
+  #bg {
+    position: fixed; inset: 0; z-index: 0;
+    background: url("assets/bg-garden.png") center / cover no-repeat, var(--bg);
+    transition: opacity .6s;
+  }
+  #bg::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(rgba(13, 17, 27, .38), rgba(13, 17, 27, .55));
+  }
+  .app {
+    position: relative; z-index: 1;
+    max-width: 520px; margin: 0 auto;
+    padding: 16px 16px 40px;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+  }
+  .screen[hidden] { display: none; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .25);
+  }
+  .card + .card { margin-top: 12px; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  h2 { font-size: 16px; margin: 0 0 10px; }
+  .muted { color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+  .muted-lg { color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+  button.btn {
+    min-height: 50px; padding: 0 20px; border: none; border-radius: 16px; cursor: pointer;
+    font: 700 15.5px "Segoe UI", Arial, sans-serif; color: #0b1220;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    transition: transform .06s, filter .15s;
+  }
+  button.btn:hover { filter: brightness(1.08); }
+  button.btn:active { transform: scale(.98); }
+  button.btn.ghost {
+    background: var(--panel-solid); color: var(--text);
+    border: 1px solid var(--line); font-weight: 600;
+  }
+  button.btn.block { width: 100%; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .actions.center { justify-content: center; }
+
+  .brandline {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+    color: var(--muted); font-size: 13px;
+  }
+  .brandmark {
+    width: 34px; height: 34px; border-radius: 12px; flex: none;
+    background: conic-gradient(from 200deg, var(--accent-2), var(--accent), var(--warm), var(--accent-2));
+    position: relative; box-shadow: 0 4px 18px rgba(0,0,0,.3);
+  }
+  .brandmark::after { content: ""; position: absolute; inset: 5px; border-radius: 9px; background: var(--bg); }
+
+  /* ---------- disclaimer / onboarding ---------- */
+  .center-screen { justify-content: center; }
+  .center-screen .card { text-align: center; padding: 26px 22px; }
+  .ob-circle {
+    width: 120px; height: 120px; margin: 14px auto; border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #dfe9ff 0%, var(--accent-2) 40%, var(--accent) 78%, rgba(139,147,255,.15));
+    box-shadow: 0 0 60px rgba(139, 147, 255, .35);
+    animation: obBreathe 5s ease-in-out infinite;
+  }
+  @keyframes obBreathe {
+    0%, 100% { transform: scale(.72); opacity: .85; }
+    50% { transform: scale(1); opacity: 1; }
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .chip {
+    border: 1px solid var(--line); background: var(--panel-solid); color: var(--text);
+    padding: 9px 15px; border-radius: 999px; font-size: 14px; cursor: pointer;
+  }
+  .chip.on { border-color: var(--accent-2); background: linear-gradient(135deg, rgba(127,195,234,.20), rgba(139,147,255,.20)); }
+
+  /* ---------- home ---------- */
+  .greet { margin: 4px 0 12px; }
+  .greet h1 { margin-bottom: 2px; }
+  .daycard {
+    display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: linear-gradient(135deg, rgba(139,147,255,.14), rgba(127,195,234,.10));
+  }
+  .daycard .dc-title { font-weight: 700; }
+  .daycard .dc-sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .modes { display: grid; gap: 10px; margin-top: 12px; }
+  .mode-btn {
+    display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+    padding: 14px 16px; border-radius: var(--radius); cursor: pointer;
+    background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    transition: border-color .15s, background .15s;
+  }
+  .mode-btn:hover { border-color: var(--accent-2); }
+  .mode-ic {
+    width: 42px; height: 42px; border-radius: 13px; flex: none;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--panel-solid); border: 1px solid var(--line); color: var(--accent-2);
+  }
+  .mode-ic svg { width: 22px; height: 22px; }
+  .mode-t b { display: block; font-size: 15.5px; }
+  .mode-t span { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .mini-row { display: flex; gap: 12px; margin-top: 12px; }
+  .mini-card {
+    flex: 1; padding: 14px; border-radius: var(--radius);
+    background: var(--panel); border: 1px solid var(--line);
+    display: flex; align-items: center; gap: 10px; cursor: pointer;
+  }
+  .mini-card b { display: block; font-size: 15px; }
+  .mini-card span { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+  /* ---------- mood ---------- */
+  .faces { display: flex; gap: 10px; justify-content: center; margin: 18px 0 6px; }
+  .face {
+    width: 56px; height: 56px; border-radius: 50%; cursor: pointer;
+    background: var(--panel-solid); border: 2px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .12s, border-color .12s, box-shadow .12s;
+  }
+  .face svg { width: 42px; height: 42px; }
+  .face:hover { transform: translateY(-3px); }
+  .face.sel { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(127,195,234,.25); transform: translateY(-3px); }
+
+  /* ---------- session ---------- */
+  .stage { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: rgba(10, 13, 20, .55); }
+  #cv { display: block; width: 100%; height: min(74vh, 640px); }
+  .s-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+  .ph-label {
+    font-size: clamp(26px, 7vw, 40px); font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+    text-shadow: 0 2px 20px rgba(0,0,0,.55); transition: color .6s;
+  }
+  .ph-sec { margin-top: 4px; font-size: clamp(30px, 7vw, 44px); font-weight: 300; font-variant-numeric: tabular-nums; opacity: .92; }
+  .s-hint { margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .prog { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.10); }
+  .prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent-2), var(--accent)); border-radius: 2px; }
+  .s-actions { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+
+  /* ---------- results ---------- */
+  .result-big { font-size: 34px; font-weight: 800; text-align: center; margin: 8px 0; }
+  .result-sub { text-align: center; }
+  .delta-chip {
+    display: inline-block; margin: 4px auto; padding: 10px 20px; border-radius: 999px;
+    background: linear-gradient(135deg, rgba(127,195,234,.2), rgba(139,147,255,.2));
+    border: 1px solid var(--line); font-weight: 700;
+  }
+
+  /* ---------- garden ---------- */
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .cal .dow { text-align: center; font-size: 11px; color: var(--muted); padding: 2px 0; }
+  .cal .day {
+    aspect-ratio: 1; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--panel-solid); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 2px; min-height: 0;
+  }
+  .cal .day .n { font-size: 11px; color: var(--muted); }
+  .cal .day .f svg { width: 30px; height: 30px; display: block; }
+  .cal .day.today { border-color: var(--accent-2); }
+  .flowers-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .flower-card {
+    width: 64px; padding: 8px 4px; border-radius: 14px; text-align: center;
+    background: var(--panel-solid); border: 1px solid var(--line);
+  }
+  .flower-card svg { width: 40px; height: 40px; }
+  .flower-card span { display: block; font-size: 10px; color: var(--muted); }
+  .flower-card.dim { opacity: .28; }
+  #chart { width: 100%; height: 110px; display: block; }
+
+  /* ---------- settings ---------- */
+  .set-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
+  .set-row + .set-row { border-top: 1px solid var(--line); }
+  .toggle {
+    position: relative; width: 52px; height: 28px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel-solid); cursor: pointer; flex: none;
+  }
+  .toggle::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+    border-radius: 50%; background: var(--muted); transition: transform .15s, background .15s;
+  }
+  .toggle.on { background: rgba(127,195,234,.2); border-color: var(--accent-2); }
+  .toggle.on::after { transform: translateX(24px); background: var(--accent-2); }
+  .themes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .theme-card {
+    position: relative; border-radius: 16px; overflow: hidden; cursor: pointer;
+    border: 2px solid var(--line); aspect-ratio: 16/10;
+    background-size: cover; background-position: center;
+  }
+  .theme-card.on { border-color: var(--accent-2); }
+  .theme-card .tc-name {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 10px;
+    font-size: 13px; font-weight: 700; color: #fff;
+    background: linear-gradient(transparent, rgba(8, 10, 16, .85));
+  }
+  .sl { display: grid; grid-template-columns: 120px 1fr 56px; gap: 10px; align-items: center; padding: 7px 0; }
+  .sl label { font-size: 13.5px; color: var(--muted); }
+  .sl output { font-size: 14px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: var(--accent-2); height: 26px; margin: 0; }
+  #custom-preview { width: 110px; height: 110px; margin: 8px auto; }
+
+  /* ---------- modal ---------- */
+  .modal-back {
+    position: fixed; inset: 0; z-index: 60; background: rgba(8, 11, 17, .6);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    backdrop-filter: blur(4px);
+  }
+  .modal-back[hidden] { display: none; }
+  .modal {
+    max-width: 400px; width: 100%; border-radius: var(--radius);
+    background: var(--panel-solid); border: 1px solid var(--line); padding: 22px;
+  }
+  .modal h3 { margin: 0 0 8px; }
+  .modal p.muted-lg { margin: 0 0 14px; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  footer { margin-top: 16px; }
+
+  .dy-trial-banner {
+    position: relative; z-index: 2;
+    padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.10);
+    background: rgba(20, 26, 40, .88);
+    color: #cdd8ee; font: 500 13px/1.45 "Segoe UI", Arial, sans-serif; text-align: center;
+    backdrop-filter: blur(8px);
+  }
+  .dy-trial-banner b { font-weight: 700; color: #aee0f5; }
+  .dy-trial-lock {
+    position: fixed; inset: 0; z-index: 9999;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: rgba(8, 11, 18, .78); backdrop-filter: blur(5px);
+  }
+  .dy-trial-lock[hidden] { display: none; }
+  .dy-trial-lock__card {
+    max-width: 420px; padding: 28px; border-radius: 20px;
+    border: 1px solid rgba(255,255,255,.12); background: #151b29; text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,.4); font-family: "Segoe UI", Arial, sans-serif;
+  }
+  .dy-trial-lock__card h2 { margin: 0 0 10px; font-size: 20px; color: #eef2f8; }
+  .dy-trial-lock__card p { margin: 0 0 10px; font-size: 14px; line-height: 1.5; color: #9aa6bb; }
+  .dy-trial-lock__card p:last-of-type { margin-bottom: 16px; }
+  .dy-trial-lock__card b { color: #aee0f5; }
+  .dy-trial-lock__card a {
+    display: inline-block; padding: 10px 18px; border-radius: 12px;
+    background: linear-gradient(135deg, #7fc3ea, #8b93ff);
+    color: #0b1220; font-weight: 700; font-size: 14px; text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<div id="trial-banner" class="dy-trial-banner" hidden></div>
+<div id="trial-lock" class="dy-trial-lock" hidden>
+  <div class="dy-trial-lock__card">
+    <h2>Триал завершён</h2>
+    <p>Бесплатный демо-доступ на 21 день закончился.</p>
+    <p>Хотите продолжить практику «Дыши» — напишите в сообщения сообщества «ВайбКод с Улыбкой» слово <b>дыши</b>.</p>
+    <a href="https://vk.ru/club238639880">Написать в сообщество</a>
+  </div>
+</div>
+<div id="bg"></div>
+<div class="app">
+
+  <!-- ============ DISCLAIMER ============ -->
+  <section class="screen center-screen" id="scr-disclaimer" hidden>
+    <div class="card">
+      <h1>Дыши</h1>
+      <p class="muted-lg">Дыши — практика самопомощи. Это не медицинское приложение и не заменяет психотерапию или помощь врача. Если тревога мешает жить, обратитесь к специалисту.</p>
+      <div class="actions center"><button class="btn" id="btn-disclaimer-ok">Понятно</button></div>
+    </div>
+  </section>
+
+  <!-- ============ ONBOARDING ============ -->
+  <section class="screen center-screen" id="scr-onboarding" hidden>
+    <div class="card">
+      <div id="ob-body"></div>
+      <div class="actions center">
+        <button class="btn ghost" id="btn-ob-back" hidden>Назад</button>
+        <button class="btn" id="btn-ob-next">Дальше</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOME ============ -->
+  <section class="screen" id="scr-home" hidden>
+    <div class="brandline"><div class="brandmark"></div><span>Дыши · минутка для себя</span></div>
+    <div class="greet"><h1 id="greet-title">Добрый день</h1><p class="muted" id="greet-sub">Выбери, как тебе помочь</p></div>
+    <div class="card" id="card-night" hidden>
+      <div class="daycard" id="btn-night">
+        <div class="dc-title">Ночь</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Режимы</h2>
+      <div class="modes" id="modes"></div>
+    </div>
+    <div class="mini-row">
+      <div class="mini-card" id="btn-open-garden">
+        <div id="home-flower" style="width:40px;height:40px;flex:none"></div>
+        <div><b id="home-flowers-count">0</b><span>цветков в саду</span></div>
+      </div>
+      <div class="mini-card">
+        <div><b id="home-minutes">0</b><span>минут практики</span></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" id="btn-open-settings">Настройки</button>
+    </div>
+    <footer><p class="muted" style="margin:0">Дыши — практика самопомощи. Это не медицинское приложение.</p></footer>
+  </section>
+
+  <!-- ============ MOOD ============ -->
+  <section class="screen" id="scr-mood" hidden>
+    <div class="card">
+      <h1 id="mood-q">Как ты сейчас?</h1>
+      <p class="muted">Выбери лицо — один раз, честно.</p>
+      <div class="faces" id="faces"></div>
+      <div class="actions center"><button class="btn ghost" id="btn-mood-cancel">Отмена</button></div>
+    </div>
+  </section>
+
+  <!-- ============ SESSION ============ -->
+  <section class="screen" id="scr-session" hidden>
+    <div class="stage">
+      <canvas id="cv"></canvas>
+      <div class="s-overlay">
+        <div class="ph-label" id="ph-label">Приготовьтесь</div>
+        <div class="ph-sec" id="ph-sec"></div>
+        <div class="s-hint" id="s-hint"></div>
+      </div>
+      <div class="prog"><i id="prog-fill"></i></div>
+    </div>
+    <div class="s-actions">
+      <button class="btn ghost" id="btn-session-stop">Остановить</button>
+    </div>
+    <div class="sr-only" aria-live="polite" id="aria-phase"></div>
+  </section>
+
+  <!-- ============ INTERRUPTED ============ -->
+  <section class="screen center-screen" id="scr-interrupted" hidden>
+    <div class="card">
+      <h1>Ничего страшного</h1>
+      <p class="muted-lg">Приходи, когда будешь готов. Сад тебя ждёт — ничего не сгорело.</p>
+      <div class="actions center"><button class="btn" id="btn-interrupted-home">На главную</button></div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="screen center-screen" id="scr-results" hidden>
+    <div class="card">
+      <h2 style="text-align:center">Сессия завершена</h2>
+      <div class="result-big" id="res-big"></div>
+      <div class="result-sub" id="res-delta"></div>
+      <p class="muted-lg" id="res-phrase" style="text-align:center"></p>
+      <div class="actions center">
+        <button class="btn" id="btn-again">Ещё раз</button>
+        <button class="btn ghost" id="btn-to-garden">В сад</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GARDEN ============ -->
+  <section class="screen" id="scr-garden" hidden>
+    <div class="brandline"><div class="brandmark"></div><span>Дыши · сад настроения</span></div>
+    <div class="card">
+      <h2 id="garden-month">Сад</h2>
+      <p class="muted" id="last-practice"></p>
+      <div class="cal" id="cal"></div>
+    </div>
+    <div class="card">
+      <h2>Коллекция сада</h2>
+      <p class="muted">За каждые 7 дней подряд распускается новый цветок.</p>
+      <div class="flowers-row" id="flowers-row"></div>
+    </div>
+    <div class="card">
+      <h2>Настроение за 30 дней</h2>
+      <canvas id="chart" width="480" height="220"></canvas>
+    </div>
+    <div class="card">
+      <h2>Если тяжело</h2>
+      <p class="muted-lg">Бывают дни, когда практика не идёт. Это нормально — круг никуда не торопит. Подойди, когда почувствуешь что готов: даже один вдох — уже забота о себе.</p>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btn-garden-home">На главную</button>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="screen" id="scr-settings" hidden>
+    <div class="brandline"><div class="brandmark"></div><span>Дыши · настройки</span></div>
+    <div class="card">
+      <h2>Тема</h2>
+      <div class="themes" id="themes"></div>
+    </div>
+    <div class="card">
+      <div class="set-row">
+        <div><b>Звук</b><p class="muted" style="margin:2px 0 0">Тон фаз и тихий эмбиент</p></div>
+        <div class="toggle on" id="t-sound" role="switch" aria-checked="true" tabindex="0"></div>
+      </div>
+      <div class="set-row">
+        <div><b>Громкость</b></div>
+      </div>
+      <div class="sl" style="grid-template-columns:1fr 56px">
+        <input type="range" id="s-volume" min="0" max="100" step="5" value="40" aria-label="Громкость звука">
+        <output id="o-volume">40%</output>
+      </div>
+      <div class="set-row">
+        <div><b>Вибрация</b><p class="muted" style="margin:2px 0 0">Лёгкий импульс на смене фазы</p></div>
+        <div class="toggle on" id="t-vibro" role="switch" aria-checked="true" tabindex="0"></div>
+      </div>
+      <div class="set-row">
+        <div><b>Напоминания</b><p class="muted" style="margin:2px 0 0">Одно мягкое в день (позже, на Android)</p></div>
+        <div class="toggle" id="t-notif" role="switch" aria-checked="false" tabindex="0"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Свой ритм</h2>
+      <div class="sl">
+        <label for="c-in">Вдох</label><input type="range" id="c-in" min="2" max="10" step="0.5" value="5"><output id="co-in">5 с</output>
+      </div>
+      <div class="sl">
+        <label for="c-hold">Задержка</label><input type="range" id="c-hold" min="0" max="10" step="1" value="0"><output id="co-hold">0 с</output>
+      </div>
+      <div class="sl">
+        <label for="c-out">Выдох</label><input type="range" id="c-out" min="2" max="10" step="0.5" value="5"><output id="co-out">5 с</output>
+      </div>
+      <div class="sl">
+        <label for="c-pause">Пауза</label><input type="range" id="c-pause" min="0" max="5" step="1" value="0"><output id="co-pause">0 с</output>
+      </div>
+      <div class="sl">
+        <label for="c-dur">Длительность</label><input type="range" id="c-dur" min="1" max="10" step="1" value="3"><output id="co-dur">3 мин</output>
+      </div>
+      <canvas id="custom-preview" width="220" height="220"></canvas>
+      <p class="muted" style="text-align:center" id="custom-bpm"></p>
+      <div class="actions"><button class="btn" id="btn-custom-start">Начать свой ритм</button></div>
+    </div>
+    <div class="card">
+      <h2>Прогресс</h2>
+      <p class="muted">Сброс удалит сад, историю настроения и настройки ритма. Темы останутся открытыми.</p>
+      <div class="actions"><button class="btn ghost" id="btn-reset">Сбросить прогресс</button></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btn-settings-home">На главную</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- modal -->
+<div class="modal-back" id="modal-back" hidden>
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+(function () {
+  var TRIAL = { days: 21, key: "dyshi-trial-start-v1", codeword: "дыши" };
+  var banner = document.getElementById("trial-banner");
+  var lock = document.getElementById("trial-lock");
+  function pad(n) { return String(n).length < 2 ? "0" + n : String(n); }
+  function dayWord(n) { return (n % 10 === 1 && n % 100 !== 11) ? "день" : "дней"; }
+  var startedAt = null;
+  try { startedAt = localStorage.getItem(TRIAL.key); } catch (e) {}
+  if (!startedAt) {
+    startedAt = new Date().toISOString();
+    try { localStorage.setItem(TRIAL.key, startedAt); } catch (e) {}
+  }
+  var start = new Date(startedAt);
+  var usedDays = Math.floor((Date.now() - start.getTime()) / 86400000);
+  var left = Math.max(0, TRIAL.days - usedDays);
+  var endsAt = new Date(start.getTime() + TRIAL.days * 86400000);
+  var ends = pad(endsAt.getDate()) + "." + pad(endsAt.getMonth() + 1) + "." + endsAt.getFullYear();
+  if (banner) {
+    banner.hidden = false;
+    banner.innerHTML = left > 0
+      ? "<strong>Триал " + TRIAL.days + " " + dayWord(TRIAL.days) + ".</strong> Осталось <b>" + left + "</b>, до " + ends + ". Напишите в сообщения сообщества слово <b>" + TRIAL.codeword + "</b>."
+      : "<strong>Триал завершён.</strong> Напишите в сообщения сообщества слово <b>" + TRIAL.codeword + "</b>.";
+  }
+  if (left <= 0 && lock) lock.hidden = false;
+})();
+</script>
+<script>
+(function () {
+"use strict";
+
+/* ================= SAVE ================= */
+var STORE = "dyshi-v1";
+var DEFAULTS = {
+  seenDisclaimer: false, onboardingDone: false, remindTime: "",
+  sessions: 0, totalMinutes: 0,
+  moodHistory: [],          // {date: 'YYYY-MM-DD', before, after, pattern}
+  gardenTiles: [],          // ['YYYY-MM-DD']
+  flowers: [],              // varieties earned by 7-day streaks [0..4]
+  unlockedThemes: ["garden"],
+  theme: "garden",
+  settings: { sound: true, volume: 40, vibrate: true, notif: false, custom: { inhale: 5, hold: 0, exhale: 5, pause: 0, dur: 3 } }
+};
+var S = load();
+function load() {
+  try {
+    var raw = localStorage.getItem(STORE);
+    if (!raw) return JSON.parse(JSON.stringify(DEFAULTS));
+    var d = JSON.parse(raw);
+    for (var k in DEFAULTS) if (!(k in d)) d[k] = DEFAULTS[k];
+    for (var k2 in DEFAULTS.settings) if (!(k2 in d.settings)) d.settings[k2] = DEFAULTS.settings[k2];
+    for (var k3 in DEFAULTS.settings.custom) if (!(k3 in d.settings.custom)) d.settings.custom[k3] = DEFAULTS.settings.custom[k3];
+    if (!d.settings.custom.dur) d.settings.custom.dur = 3;
+    return d;
+  } catch (e) { return JSON.parse(JSON.stringify(DEFAULTS)); }
+}
+function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
+function $(id) { return document.getElementById(id); }
+function fmtRu(n, d) { return Number(n).toFixed(d == null ? 1 : d).replace(".", ","); }
+
+/* ================= THEMES ================= */
+var THEMES = {
+  garden: { name: "Ночной сад", img: "assets/bg-garden.png", locked: false, pal: { in: [127, 190, 255], mid: [167, 150, 255], out: [255, 176, 138] } },
+  ocean:  { name: "Океан", img: "assets/bg-ocean.png", locked: true,  pal: { in: [110, 220, 230], mid: [94, 180, 200], out: [255, 200, 150] } },
+  sakura: { name: "Сакура", img: "assets/bg-sakura.png", locked: true, pal: { in: [255, 170, 200], mid: [230, 150, 210], out: [255, 205, 165] } },
+  space:  { name: "Космос", img: "assets/bg-space.png", locked: true, pal: { in: [150, 140, 255], mid: [205, 120, 230], out: [255, 160, 170] } }
+};
+function pal() { return THEMES[S.theme] && THEMES[S.theme].pal || THEMES.garden.pal; }
+function applyTheme() {
+  var t = THEMES[S.theme] || THEMES.garden;
+  document.documentElement.setAttribute("data-theme", S.theme);
+  $("bg").style.backgroundImage = 'url("' + t.img + '")';
+}
+
+/* ================= BREATH ENGINE ================= */
+var Engine = (function () {
+  var running = false, paused = false, elapsed = 0, lastTs = 0, raf = 0;
+  var phases = [], cycleLen = 1, durationMs = 0, cbPhase = null, cbTick = null, cbEnd = null;
+  var lastPhaseIdx = -1;
+
+  function easeSine(t) { return 0.5 - 0.5 * Math.cos(Math.PI * t); }
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+  function mk(key, label, dur, opts) {
+    opts = opts || {};
+    return { key: key, label: label, dur: dur, from: opts.from, to: opts.to };
+  }
+
+  var PATTERNS = {
+    quick:   { name: "Мне тревожно", hint: "двойной вдох носом · длинный выдох ртом", minutes: 1,
+      phases: [mk("in", "Вдох", 3, { from: 220, to: 330 }), mk("in", "Довдох", 1, { from: 330, to: 370 }), mk("out", "Выдох", 6, { from: 330, to: 180 })] },
+    sleep:   { name: "Перед сном", hint: "4–7–8 · длинный выдох", minutes: 3,
+      phases: [mk("in", "Вдох", 4, { from: 220, to: 330 }), mk("hold", "Задержка", 7), mk("out", "Выдох", 8, { from: 330, to: 180 })] },
+    focus:   { name: "Фокус", hint: "квадрат 4–4–4–4", minutes: 2,
+      phases: [mk("in", "Вдох", 4, { from: 220, to: 330 }), mk("hold", "Задержка", 4), mk("out", "Выдох", 4, { from: 330, to: 180 }), mk("holdLow", "Пауза", 4)] },
+    balance: { name: "Баланс", hint: "резонанс 5–5", minutes: 3,
+      phases: [mk("in", "Вдох", 5, { from: 220, to: 330 }), mk("out", "Выдох", 5, { from: 330, to: 180 })] },
+    custom:  { name: "Свой ритм", hint: "твой конструктор", minutes: 1, dynamic: true }
+  };
+
+  function buildCustom(c) {
+    var ph = [];
+    ph.push(mk("in", "Вдох", c.inhale, { from: 220, to: 330 }));
+    if (c.hold > 0) ph.push(mk("hold", "Задержка", c.hold));
+    ph.push(mk("out", "Выдох", c.exhale, { from: 330, to: 180 }));
+    if (c.pause > 0) ph.push(mk("holdLow", "Пауза", c.pause));
+    return ph;
+  }
+
+  function resolve(key, minutesOverride) {
+    var p = PATTERNS[key] || PATTERNS.balance;
+    var ph = p.dynamic ? buildCustom(S.settings.custom) : p.phases;
+    var minutes = minutesOverride != null ? minutesOverride : (p.dynamic ? (S.settings.custom.dur || 1) : p.minutes);
+    return { key: key, name: p.name, hint: p.hint, phases: ph, minutes: minutes };
+  }
+
+  function tick(now) {
+    var dt = Math.min(now - lastTs, 250);
+    lastTs = now;
+    if (running && !paused) {
+      elapsed += dt;
+      var within = (elapsed / 1000) % cycleLen;
+      var acc = 0, idx = 0, t = 0;
+      for (var i = 0; i < phases.length; i++) {
+        if (within < acc + phases[i].dur || i === phases.length - 1) { idx = i; t = clamp01((within - acc) / phases[i].dur); break; }
+        acc += phases[i].dur;
+      }
+      if (idx !== lastPhaseIdx) { lastPhaseIdx = idx; if (cbPhase) cbPhase(phases[idx], idx); }
+      if (cbTick) cbTick(phases[idx], t, clamp01(elapsed / durationMs));
+      if (elapsed >= durationMs) { end(); return; }
+    }
+    raf = requestAnimationFrame(tick);
+  }
+
+  function end() {
+    running = false;
+    cancelAnimationFrame(raf);
+    if (cbEnd) cbEnd();
+  }
+
+  return {
+    PATTERNS: PATTERNS,
+    resolve: resolve,
+    start: function (resolved) {
+      phases = resolved.phases;
+      cycleLen = 0; for (var i = 0; i < phases.length; i++) cycleLen += phases[i].dur;
+      var fast = /#fast/.test(location.hash) ? 0.1 : 1;
+      durationMs = Math.max(6000, resolved.minutes * 60000 * fast);
+      running = true; paused = false; elapsed = 0; lastPhaseIdx = -1;
+      cancelAnimationFrame(raf);
+      lastTs = performance.now();
+      raf = requestAnimationFrame(tick);
+    },
+    setPaused: function (p) { paused = p; },
+    stop: function () { running = false; cancelAnimationFrame(raf); },
+    get running() { return running; },
+    onPhaseChange: function (cb) { cbPhase = cb; },
+    onTick: function (cb) { cbTick = cb; },
+    onEnd: function (cb) { cbEnd = cb; }
+  };
+})();
+
+/* ================= AUDIO ================= */
+var Audio2 = (function () {
+  var ctx = null, master = null, padGain = null, padOscs = [], padLfo = null, toneOsc = null, toneGain = null, tremolo = null;
+  function ensure() {
+    if (ctx) return true;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    try {
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = vol();
+      master.connect(ctx.destination);
+    } catch (e) { ctx = null; return false; }
+    return true;
+  }
+  function vol() { return S.settings.sound ? (S.settings.volume / 100) : 0; }
+  function refreshVolume() { if (master) master.gain.setTargetAtTime(vol(), ctx.currentTime, 0.1); }
+
+  function startPad() {
+    if (!ensure() || !S.settings.sound) return;
+    stopPad();
+    padGain = ctx.createGain();
+    padGain.gain.value = 0;
+    var lp = ctx.createBiquadFilter();
+    lp.type = "lowpass"; lp.frequency.value = 520; lp.Q.value = 0.4;
+    padGain.connect(lp); lp.connect(master);
+    var spec = [[110, "sine", 0.5], [165.2, "sine", 0.32], [220.5, "triangle", 0.16]];
+    padOscs = spec.map(function (s) {
+      var o = ctx.createOscillator(); o.type = s[1]; o.frequency.value = s[0];
+      var g = ctx.createGain(); g.gain.value = s[2];
+      o.connect(g); g.connect(padGain); o.start();
+      return o;
+    });
+    padLfo = ctx.createOscillator(); padLfo.frequency.value = 0.05;
+    var lfoGain = ctx.createGain(); lfoGain.gain.value = 0.14;
+    padLfo.connect(lfoGain); lfoGain.connect(padGain.gain); padLfo.start();
+    padGain.gain.setTargetAtTime(0.22, ctx.currentTime, 2.5); // медленный fade-in
+  }
+  function stopPad() {
+    if (padGain) {
+      try { padGain.gain.setTargetAtTime(0, ctx.currentTime, 0.7); } catch (e) {}
+      var g = padGain, os = padOscs, lf = padLfo;
+      setTimeout(function () {
+        os.forEach(function (o) { try { o.stop(); } catch (e) {} });
+        try { lf.stop(); } catch (e) {}
+        try { g.disconnect(); } catch (e) {}
+      }, 2500);
+    }
+    padGain = null; padOscs = []; padLfo = null;
+  }
+
+  function startTone() {
+    if (!ensure() || !S.settings.sound) return;
+    stopTone();
+    toneOsc = ctx.createOscillator(); toneOsc.type = "sine";
+    toneGain = ctx.createGain(); toneGain.gain.value = 0;
+    tremolo = ctx.createOscillator(); tremolo.frequency.value = 5;
+    var tg = ctx.createGain(); tg.gain.value = 0;
+    tremolo.connect(tg); tg.connect(toneGain.gain);
+    toneOsc.connect(toneGain); toneGain.connect(master);
+    toneOsc.start(); tremolo.start();
+  }
+  function stopTone() {
+    [toneOsc, tremolo].forEach(function (o) { if (o) { try { o.stop(); } catch (e) {} } });
+    if (toneGain) { try { toneGain.disconnect(); } catch (e) {} }
+    toneOsc = null; toneGain = null; tremolo = null;
+  }
+
+  function phase(p, dur) {
+    if (!ctx || !toneOsc || !toneGain) return;
+    var now = ctx.currentTime;
+    try { toneOsc.frequency.cancelScheduledValues(now); } catch (e) {}
+    try { toneGain.gain.cancelScheduledValues(now); } catch (e) {}
+    try {
+      if (p.key === "in") {
+        toneOsc.frequency.setValueAtTime(p.from || 220, now);
+        toneOsc.frequency.linearRampToValueAtTime(p.to || 330, now + dur);
+        toneGain.gain.setValueAtTime(toneGain.gain.value, now);
+        toneGain.gain.linearRampToValueAtTime(0.055, now + Math.min(2, dur * 0.6));
+      } else if (p.key === "out") {
+        toneOsc.frequency.setValueAtTime(p.from || 330, now);
+        toneOsc.frequency.linearRampToValueAtTime(p.to || 180, now + dur);
+        toneGain.gain.setValueAtTime(toneGain.gain.value, now);
+        toneGain.gain.linearRampToValueAtTime(0.012, now + dur * 0.8);
+      } else if (p.key === "hold") {
+        toneOsc.frequency.setValueAtTime(660, now);
+        toneGain.gain.setValueAtTime(toneGain.gain.value, now);
+        toneGain.gain.linearRampToValueAtTime(0.018, now + 1);
+        if (tremolo) tremolo.frequency.setValueAtTime(4.5, now);
+      } else { // holdLow
+        toneOsc.frequency.setValueAtTime(440, now);
+        toneGain.gain.setValueAtTime(toneGain.gain.value, now);
+        toneGain.gain.linearRampToValueAtTime(0.010, now + 1);
+        if (tremolo) tremolo.frequency.setValueAtTime(2.5, now);
+      }
+    } catch (e) {}
+  }
+  function phaseEnd() {
+    if (!ctx || !toneGain) return;
+    try { toneGain.gain.setTargetAtTime(0, ctx.currentTime, 0.3); } catch (e) {}
+  }
+  function stopAll() { stopPad(); stopTone(); }
+  return { startPad: startPad, stopPad: stopPad, startTone: startTone, stopTone: stopTone, phase: phase, phaseEnd: phaseEnd, stopAll: stopAll, refreshVolume: refreshVolume };
+})();
+
+function vibrate() {
+  if (!S.settings.vibrate) return;
+  try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) {}
+}
+
+/* ================= ROUTER ================= */
+var screens = ["disclaimer", "onboarding", "home", "mood", "session", "interrupted", "results", "garden", "settings"];
+function show(name) {
+  screens.forEach(function (s) { $("scr-" + s).hidden = s !== name; });
+  window.scrollTo(0, 0);
+}
+
+/* ================= SVG helpers ================= */
+function faceSvg(i) { // i: 1..5
+  var mouth = ["M16 34 Q24 28 32 34", "M16 33 Q24 31 32 33", "M16 32 L32 32", "M16 29 Q24 33 32 29", "M15 28 Q24 36 33 28"][i - 1];
+  var color = ["#e98989", "#e2a17c", "#e3c07b", "#a8c98a", "#7fc49a"][i - 1];
+  var eyes = i <= 2
+    ? '<circle cx="17" cy="22" r="1.9" fill="' + color + '"/><circle cx="31" cy="22" r="1.9" fill="' + color + '"/>'
+    : i <= 4
+      ? '<circle cx="17" cy="21" r="1.9" fill="' + color + '"/><circle cx="31" cy="21" r="1.9" fill="' + color + '"/>'
+      : '<path d="M14 21 Q17 18 20 21" stroke="' + color + '" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M28 21 Q31 18 34 21" stroke="' + color + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  return '<svg viewBox="0 0 48 48" fill="none">' +
+    '<circle cx="24" cy="24" r="19" stroke="' + color + '" stroke-width="2.4" opacity=".9"/>' +
+    eyes +
+    '<path d="' + mouth + '" stroke="' + color + '" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
+}
+function modeIconSvg(kind) {
+  var s = 'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+  var inner = {
+    wave:  '<path d="M3 12c2.5-4 5-4 7.5 0s5 4 7.5 0 3-2.5 3-2.5"/><path d="M3 17c2.5-3 5-3 7.5 0s5 3 7.5 0" opacity=".55"/>',
+    moon:  '<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>',
+    pend:  '<path d="M12 3v4"/><circle cx="12" cy="3.6" r="1.4"/><path d="M12 7l5 10"/><circle cx="17.6" cy="18" r="2.2"/><path d="M12 7l-5 10" opacity=".45"/><circle cx="6.4" cy="18" r="2.2" opacity=".45"/>',
+    sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.4"/><circle cx="9" cy="17" r="2.4"/>'
+  }[kind];
+  return '<svg viewBox="0 0 24 24" ' + s + '>' + inner + '</svg>';
+}
+var FLOWERS = [
+  { petals: 6, c1: "#f2a6c2", c2: "#c98bd6", core: "#ffe1a8" },
+  { petals: 8, c1: "#a8d8f0", c2: "#8f9ff0", core: "#fff0c9" },
+  { petals: 5, c1: "#f4d98c", c2: "#f0a86e", core: "#fff6d8" },
+  { petals: 7, c1: "#9fe0c8", c2: "#79cdb8", core: "#eafff2" },
+  { petals: 10, c1: "#f2b2a0", c2: "#e2859a", core: "#ffe9d8" }
+];
+function flowerSvg(v, size) {
+  var f = FLOWERS[v % FLOWERS.length];
+  var petals = "";
+  for (var i = 0; i < f.petals; i++) {
+    var a = (360 / f.petals) * i;
+    petals += '<ellipse cx="32" cy="17" rx="8.5" ry="14" fill="' + (i % 2 ? f.c2 : f.c1) + '" opacity=".82" transform="rotate(' + a + ' 32 32)"/>';
+  }
+  return '<svg viewBox="0 0 64 64">' + petals + '<circle cx="32" cy="32" r="7.5" fill="' + f.core + '"/></svg>';
+}
+function moodColor(after) {
+  return ["#e98989", "#e2a17c", "#e3c07b", "#a8c98a", "#7fc49a"][Math.max(0, Math.min(4, after - 1))];
+}
+function dayKey(d) {
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+/* ================= DISCLAIMER / ONBOARDING ================= */
+$("btn-disclaimer-ok").addEventListener("click", function () {
+  S.seenDisclaimer = true; save();
+  startOnboarding();
+});
+
+var obStep = 0, obChips = { };
+function startOnboarding() {
+  obStep = 0;
+  renderOb();
+  show("onboarding");
+}
+function renderOb() {
+  var body = $("ob-body");
+  $("btn-ob-back").hidden = obStep === 0;
+  $("btn-ob-next").textContent = obStep === 2 ? "Готово" : "Дальше";
+  if (obStep === 0) {
+    body.innerHTML = '<h1>Дыши</h1><div class="ob-circle"></div>' +
+      '<p class="muted-lg">Цветок ведёт твоё дыхание: раскрывается на вдохе, мягко живёт на задержке и складывается на выдохе. Просто следи за кругом.</p>';
+  } else if (obStep === 1) {
+    body.innerHTML = '<h1>Когда будешь приходить?</h1>' +
+      '<p class="muted-lg">Подскажи время — я подготовлю мягкое приглашение. Максимум одно в день.</p>' +
+      '<div class="chips" id="ob-chips">' +
+      ["Утро", "День", "Вечер", "Перед сном"].map(function (c) {
+        return '<button type="button" class="chip' + (S.remindTime === c ? " on" : "") + '" data-c="' + c + '">' + c + "</button>";
+      }).join("") + "</div>";
+    $("ob-chips").addEventListener("click", function (e) {
+      var chip = e.target.closest(".chip");
+      if (!chip) return;
+      S.remindTime = chip.getAttribute("data-c");
+      save();
+      this.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("on", c.getAttribute("data-c") === S.remindTime); });
+    });
+  } else {
+    body.innerHTML = '<div class="ob-circle"></div><h1>Готово</h1>' +
+      '<p class="muted-lg">Начнём с одного вдоха. Дальше круг сам подскажет.</p>';
+  }
+}
+$("btn-ob-next").addEventListener("click", function () {
+  if (obStep < 2) { obStep++; renderOb(); }
+  else { S.onboardingDone = true; save(); goHome(); }
+});
+$("btn-ob-back").addEventListener("click", function () { if (obStep > 0) { obStep--; renderOb(); } });
+
+/* ================= HOME ================= */
+function goHome() {
+  var h = new Date().getHours();
+  var greet = h < 5 ? "Спокойной ночи" : h < 11 ? "Доброе утро" : h < 17 ? "Добрый день" : "Добрый вечер";
+  $("greet-title").textContent = greet;
+  $("greet-sub").textContent = h >= 21 || h < 5 ? "Время замедлиться" : "Выбери, как тебе помочь";
+
+  var showNight = h >= 21 || h < 5;
+  $("card-night").hidden = !showNight;
+  $("btn-night").innerHTML = '<div class="dc-title">Ночь</div><div class="dc-sub">Мягкий ритм 4–7–8 для засыпания</div>';
+
+  var modes = $("modes");
+  modes.innerHTML = "";
+  ["quick", "sleep", "focus", "balance", "custom"].forEach(function (k) {
+    var p = Engine.PATTERNS[k];
+    var icon = { quick: "wave", sleep: "moon", focus: "target", balance: "pend", custom: "sliders" }[k];
+    var sub = k === "custom"
+      ? "вдох " + fmtRu(S.settings.custom.inhale) + " · выдох " + fmtRu(S.settings.custom.exhale) + " · " + (S.settings.custom.dur || 1) + " мин"
+      : p.hint + " · " + p.minutes + " мин";
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "mode-btn";
+    b.innerHTML = '<div class="mode-ic">' + modeIconSvg(icon) + '</div><div class="mode-t"><b>' + p.name + "</b><span>" + sub + "</span></div>";
+    b.addEventListener("click", function () { startMood(k, null); });
+    modes.appendChild(b);
+  });
+
+  $("home-flower").innerHTML = S.flowers.length
+    ? flowerSvg(S.flowers[S.flowers.length - 1])
+    : flowerSvg(0);
+  $("home-flower").style.opacity = S.flowers.length ? "1" : ".35";
+  $("home-flowers-count").textContent = S.flowers.length;
+  $("home-minutes").textContent = S.totalMinutes;
+  applyTheme();
+  show("home");
+}
+$("btn-night").addEventListener("click", function () { startMood("sleep", null); });
+$("btn-open-garden").addEventListener("click", function () { renderGarden(); show("garden"); });
+$("btn-open-settings").addEventListener("click", function () { renderSettings(); show("settings"); });
+$("btn-garden-home").addEventListener("click", goHome);
+$("btn-settings-home").addEventListener("click", goHome);
+
+/* ================= MOOD ================= */
+var flow = null; // {patternKey, minutesOverride, stage:'before'|'after', before}
+function startMood(patternKey, minutesOverride) {
+  flow = { patternKey: patternKey, minutesOverride: minutesOverride, stage: "before", before: 0, after: 0 };
+  $("mood-q").textContent = "Как ты сейчас?";
+  renderFaces();
+  show("mood");
+}
+function renderFaces() {
+  var el = $("faces");
+  el.innerHTML = "";
+  for (var i = 1; i <= 5; i++) {
+    (function (i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "face";
+      b.setAttribute("aria-label", "Самочувствие " + i + " из 5");
+      b.innerHTML = faceSvg(i);
+      b.addEventListener("click", function () {
+        el.querySelectorAll(".face").forEach(function (f) { f.classList.remove("sel"); });
+        b.classList.add("sel");
+        setTimeout(function () {
+          if (flow.stage === "before") { flow.before = i; flow.stage = "session"; startSession(); }
+          else if (flow.stage === "after") { flow.after = i; finishFlow(); }
+        }, 380);
+      });
+      el.appendChild(b);
+    })(i);
+  }
+}
+$("btn-mood-cancel").addEventListener("click", function () { flow = null; goHome(); });
+
+/* ================= SESSION ================= */
+var sessionActive = false;
+function startSession() {
+  var resolved = Engine.resolve(flow.patternKey, flow.minutesOverride);
+  var isAfterMood = !!flow.after; // не используется, для читаемости
+  flow.hint = resolved.hint; flow.name = resolved.name; flow.minutes = resolved.minutes;
+  show("session");
+  sessionActive = true;
+
+  var cv = $("cv"), ctx = cv.getContext("2d");
+  var W = 0, H = 0;
+  function resize() {
+    var dpr = 1; // мягкие градиенты — 1x достаточно и сильно экономит кадр
+    var rect = cv.getBoundingClientRect();
+    W = rect.width; H = rect.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  var dust = [];
+  for (var i = 0; i < 20; i++) dust.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + 0.5, vx: (Math.random() * 0.02 + 0.004) * (Math.random() < 0.5 ? -1 : 1), vy: (Math.random() * 0.015 + 0.003) * (Math.random() < 0.5 ? -1 : 1), ph: Math.random() * 6.28 });
+
+  var heartB = 0, petalB = 0, labelAlpha = 1;
+  var countdown = 3, countdownT0 = performance.now();
+  var pal_ = pal();
+  function mix(c1, c2, t) { return [Math.round(c1[0] + (c2[0] - c1[0]) * t), Math.round(c1[1] + (c2[1] - c1[1]) * t), Math.round(c1[2] + (c2[2] - c1[2]) * t)]; }
+  function rgba(c, a) { return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; }
+  function easeSine(t) { return 0.5 - 0.5 * Math.cos(Math.PI * t); }
+
+  var phaseStartB = 0, curLabel = "", ts0 = performance.now();
+
+  function breathValue(p, t, ts) {
+    if (p.key === "in") return phaseStartB + (1 - phaseStartB) * easeSine(t);
+    if (p.key === "out") return phaseStartB * (1 - easeSine(t));
+    if (p.key === "hold") return Math.min(1, phaseStartB) + 0.05 * Math.sin(ts / 450);
+    return 0.02 * Math.sin(ts / 700); // holdLow: лёгкая рябь у нуля
+  }
+
+  Engine.onPhaseChange(function (p, idx) {
+    phaseStartB = heartB;
+    curLabel = p.label;
+    labelAlpha = 0;
+    $("aria-phase").textContent = p.label;
+    Audio2.phase(p, p.dur);
+    vibrate();
+  });
+  Engine.onTick(function (p, t, sessionT) {
+    lastPhaseRef = p; lastT = t;
+    $("ph-sec").textContent = Math.max(1, Math.ceil(p.dur * (1 - t)));
+    $("prog-fill").style.width = (sessionT * 100).toFixed(2) + "%";
+  });
+  Engine.onEnd(function () { finishSession(); });
+  var lastPhaseRef = null, lastT = 0;
+
+  // движок стартует после мягкого отсчёта «Приготовьтесь»
+  var startTimer = setTimeout(function () {
+    startTimer = null;
+    if (!sessionActive) return;
+    Engine.start(Engine.resolve(flow.patternKey, flow.minutesOverride));
+    Audio2.startPad();
+    Audio2.startTone();
+  }, 3100);
+
+  var raf = 0, stopped = false;
+  function frame(now) {
+    if (stopped) return;
+    draw(now);
+    raf = requestAnimationFrame(frame);
+  }
+
+  function draw(now) {
+    var rect = { w: W, h: H };
+    ctx.clearRect(0, 0, W, H);
+    var cx = W / 2, cy = H / 2;
+    var maxR = Math.min(W, H) * 0.30, rMin = maxR * 0.5, rMax = maxR;
+    var ts = now;
+
+    var cd = 3 - Math.floor((now - countdownT0) / 1000);
+    if (cd > 0) {
+      heartB += (0.25 - heartB) * 0.04;
+      petalB += (0.15 - petalB) * 0.03;
+      labelAlpha = 0.8;
+      $("ph-label").textContent = "Приготовьтесь";
+      $("ph-sec").textContent = String(cd);
+      $("s-hint").textContent = flow.hint || "";
+      $("ph-label").style.color = "var(--text)";
+    } else if (lastPhaseRef) {
+      var target = breathValue(lastPhaseRef, lastT, ts);
+      heartB += (target - heartB) * 0.18;
+      petalB += (heartB - petalB) * 0.05; // отставание 10–15% — эффект цветения
+      labelAlpha += (1 - labelAlpha) * 0.06;
+      var pl = $("ph-label");
+      pl.textContent = lastPhaseRef.label;
+      pl.style.opacity = labelAlpha.toFixed(2);
+      var col = lastPhaseRef.key === "in" ? mix(pal_.mid, pal_.in, 0.6) : lastPhaseRef.key === "out" ? mix(pal_.mid, pal_.out, 0.6) : mix(pal_.mid, pal_.in, 0.35);
+      pl.style.color = rgba(mix(col, [255, 255, 255], 0.35), 0.95);
+      $("s-hint").textContent = "";
+    }
+
+    // пылинки
+    for (var i = 0; i < dust.length; i++) {
+      var d = dust[i];
+      d.x += d.vx / 60; d.y += d.vy / 60;
+      if (d.x < 0 || d.x > 1) d.vx *= -1;
+      if (d.y < 0 || d.y > 1) d.vy *= -1;
+      var tw = 0.18 + 0.16 * Math.sin(ts / 900 + d.ph);
+      ctx.beginPath();
+      ctx.arc(d.x * W, d.y * H, d.r, 0, 6.283);
+      ctx.fillStyle = "rgba(214,226,255," + tw.toFixed(3) + ")";
+      ctx.fill();
+    }
+
+    var heartR = rMin + (rMax - rMin) * heartB;
+    var col2 = mix(pal_.out, pal_.in, heartB);
+
+    // лепестки (отставание)
+    var P = 8;
+    for (var k = 0; k < P; k++) {
+      var a = (Math.PI * 2 * k) / P + ts / 24000;
+      var dist = heartR * (0.72 + petalB * 0.55);
+      var px = cx + Math.cos(a) * dist, py = cy + Math.sin(a) * dist;
+      var pr = heartR * (0.55 + petalB * 0.45);
+      var g = ctx.createRadialGradient(px, py, pr * 0.1, px, py, pr);
+      var pc = k % 2 ? pal_.mid : pal_.in;
+      g.addColorStop(0, rgba(mix(pc, [255, 255, 255], 0.25), 0.30 + petalB * 0.25));
+      g.addColorStop(1, rgba(pc, 0));
+      ctx.beginPath();
+      ctx.arc(px, py, pr, 0, 6.283);
+      ctx.fillStyle = g;
+      ctx.fill();
+    }
+
+    // ореол (ограничен областью круга)
+    var glowR = heartR * 1.9;
+    var glow = ctx.createRadialGradient(cx, cy, heartR * 0.2, cx, cy, glowR);
+    glow.addColorStop(0, rgba(col2, 0.16 + heartB * 0.12));
+    glow.addColorStop(1, rgba(col2, 0));
+    ctx.fillStyle = glow;
+    ctx.fillRect(cx - glowR, cy - glowR, glowR * 2, glowR * 2);
+    var g2 = ctx.createRadialGradient(cx - heartR * 0.25, cy - heartR * 0.3, heartR * 0.1, cx, cy, heartR);
+    g2.addColorStop(0, rgba(mix(col2, [255, 255, 255], 0.6), 0.95));
+    g2.addColorStop(0.55, rgba(col2, 0.55));
+    g2.addColorStop(1, rgba(mix(col2, [8, 11, 18], 0.6), 0.12));
+    ctx.beginPath(); ctx.arc(cx, cy, heartR, 0, 6.283);
+    ctx.fillStyle = g2; ctx.fill();
+    ctx.strokeStyle = rgba(mix(col2, [255, 255, 255], 0.4), 0.5);
+    ctx.lineWidth = 1.5; ctx.stroke();
+  }
+  raf = requestAnimationFrame(frame);
+
+  function cleanup() {
+    stopped = true;
+    if (startTimer) { clearTimeout(startTimer); startTimer = null; }
+    cancelAnimationFrame(raf);
+    window.removeEventListener("resize", resize);
+  }
+
+  $("btn-session-stop").onclick = function () {
+    cleanup();
+    Engine.stop();
+    Audio2.stopAll();
+    sessionActive = false;
+    show("interrupted");
+  };
+
+  function finishSession() {
+    cleanup();
+    Audio2.stopAll();
+    sessionActive = false;
+    // записываем сессию
+    var minutes = flow.minutes;
+    S.sessions += 1;
+    S.totalMinutes += minutes;
+    save();
+    // второй замер
+    flow.stage = "after";
+    $("mood-q").textContent = "А теперь?";
+    renderFaces();
+    show("mood");
+  }
+}
+
+/* ================= RESULTS ================= */
+function finishFlow() {
+  var before = flow.before, after = flow.after;
+  var delta = before - after;
+  var date = dayKey(new Date());
+  S.moodHistory.push({ date: date, before: before, after: after, pattern: flow.patternKey });
+  if (S.gardenTiles.indexOf(date) === -1) S.gardenTiles.push(date);
+  // серия: 7 дней подряд → новый цветок
+  var streak = streakDays();
+  var need = Math.floor(streak / 7);
+  while (S.flowers.length < Math.min(5, need)) S.flowers.push(S.flowers.length);
+  save();
+
+  var big = $("res-big"), deltaEl = $("res-delta"), phr = $("res-phrase");
+  if (delta > 0) {
+    big.textContent = "Стало спокойнее";
+    deltaEl.innerHTML = '<span class="delta-chip">' + before + " → " + after + " · −" + delta + " к тревоге</span>";
+    phr.textContent = "Ты только что сам помог себе. Запомни это чувство.";
+  } else if (delta === 0) {
+    big.textContent = "Ты сделал паузу";
+    deltaEl.innerHTML = '<span class="delta-chip">' + before + " → " + after + "</span>";
+    phr.textContent = "Иногда ценность не в сдвиге, а в том, что ты пришёл.";
+  } else {
+    big.textContent = "Практика — не экзамен";
+    deltaEl.innerHTML = '<span class="delta-chip">' + before + " → " + after + "</span>";
+    phr.textContent = "Бывают такие дни. Круг никуда не денется — приходи ещё.";
+  }
+  show("results");
+}
+function streakDays() {
+  if (!S.gardenTiles.length) return 0;
+  var set = {};
+  S.gardenTiles.forEach(function (d) { set[d] = true; });
+  var n = 0, d = new Date();
+  if (!set[dayKey(d)]) d.setDate(d.getDate() - 1); // серия может начинаться со вчера
+  while (set[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+$("btn-again").addEventListener("click", function () {
+  var k = flow.patternKey, m = flow.minutesOverride;
+  flow = null;
+  startMood(k, m);
+});
+$("btn-to-garden").addEventListener("click", function () { flow = null; renderGarden(); show("garden"); });
+$("btn-interrupted-home").addEventListener("click", function () { flow = null; goHome(); });
+
+/* ================= GARDEN ================= */
+function renderGarden() {
+  var now = new Date();
+  var y = now.getFullYear(), m = now.getMonth();
+  var monthNames = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+  $("garden-month").textContent = monthNames[m] + " " + y;
+
+  var tiles = {};
+  S.gardenTiles.forEach(function (d) { tiles[d] = true; });
+  var moodByDay = {};
+  S.moodHistory.forEach(function (h) { moodByDay[h.date] = h.after; });
+
+  var first = new Date(y, m, 1);
+  var startDow = (first.getDay() + 6) % 7; // Пн = 0
+  var days = new Date(y, m + 1, 0).getDate();
+
+  var cal = $("cal");
+  var html = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map(function (d) { return '<div class="dow">' + d + "</div>"; }).join("");
+  for (var i = 0; i < startDow; i++) html += "<div></div>";
+  var todayKey = dayKey(now);
+  for (var dNum = 1; dNum <= days; dNum++) {
+    var key = y + "-" + String(m + 1).padStart(2, "0") + "-" + String(dNum).padStart(2, "0");
+    var cls = "day" + (key === todayKey ? " today" : "");
+    var inner = '<span class="n">' + dNum + "</span>";
+    if (tiles[key]) {
+      var v = S.moodHistory.filter(function (h) { return h.date === key; }).length;
+      inner = '<span class="n">' + dNum + '</span><span class="f" style="height:30px">' + flowerSvg((moodByDay[key] || 3) + Math.floor(v / 3), 30) + "</span>";
+    }
+    html += '<div class="' + cls + '">' + inner + "</div>";
+  }
+  cal.innerHTML = html;
+
+  // последняя практика
+  var last = S.gardenTiles.map(function (d) { return d; }).sort().pop();
+  var lp = "Первая практика ждёт тебя";
+  if (last) {
+    var diff = Math.round((new Date(todayKey) - new Date(last)) / 86400000);
+    lp = diff === 0 ? "Последняя практика: сегодня" : diff === 1 ? "Последняя практика: вчера" : "Последняя практика: " + diff + " дн. назад";
+  }
+  $("last-practice").textContent = lp;
+
+  // коллекция
+  var row = $("flowers-row");
+  row.innerHTML = "";
+  for (var fi = 0; fi < 5; fi++) {
+    var owned = S.flowers.indexOf(fi) !== -1;
+    var card = document.createElement("div");
+    card.className = "flower-card" + (owned ? "" : " dim");
+    card.innerHTML = flowerSvg(fi) + "<span>" + (owned ? "распустился" : "ждёт серии") + "</span>";
+    row.appendChild(card);
+  }
+
+  drawChart();
+  applyTheme();
+}
+function drawChart() {
+  var cv = $("chart"), ctx = cv.getContext("2d");
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  var rect = cv.getBoundingClientRect();
+  cv.width = rect.width * dpr; cv.height = 220 * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var w = rect.width, h = 220, pad = 16;
+  ctx.clearRect(0, 0, w, h);
+
+  var byDay = {};
+  S.moodHistory.forEach(function (mh) { byDay[mh.date] = mh.after; });
+  var pts = [];
+  for (var i = 29; i >= 0; i--) {
+    var d = new Date(); d.setDate(d.getDate() - i);
+    var key = dayKey(d);
+    if (byDay[key]) pts.push({ x: pad + (w - pad * 2) * (1 - i / 29), v: byDay[key] });
+  }
+  // мягкая сетка
+  ctx.strokeStyle = "rgba(255,255,255,.08)";
+  ctx.lineWidth = 1;
+  for (var lv = 1; lv <= 5; lv++) {
+    var yy = h - pad - (h - pad * 2) * ((lv - 1) / 4);
+    ctx.beginPath(); ctx.moveTo(pad, yy); ctx.lineTo(w - pad, yy); ctx.stroke();
+  }
+  if (pts.length === 0) {
+    ctx.fillStyle = "rgba(154,166,187,.8)";
+    ctx.font = "13px Segoe UI";
+    ctx.textAlign = "center";
+    ctx.fillText("Пока нет данных — они появятся после практики", w / 2, h / 2);
+    return;
+  }
+  var line = "rgba(127,195,234,.9)";
+  ctx.beginPath();
+  pts.forEach(function (p, idx) {
+    var x = p.x, y = h - pad - (h - pad * 2) * ((p.v - 1) / 4);
+    if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = line; ctx.lineWidth = 2.4; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke();
+  pts.forEach(function (p) {
+    var y = h - pad - (h - pad * 2) * ((p.v - 1) / 4);
+    ctx.beginPath(); ctx.arc(p.x, y, 3.4, 0, 6.283);
+    ctx.fillStyle = moodColor(p.v); ctx.fill();
+  });
+}
+/* ================= SETTINGS ================= */
+function renderSettings() {
+  var th = $("themes");
+  th.innerHTML = "";
+  Object.keys(THEMES).forEach(function (k) {
+    var t = THEMES[k];
+    var card = document.createElement("div");
+    card.className = "theme-card" + (S.theme === k ? " on" : "");
+    card.style.backgroundImage = 'url("' + t.img + '")';
+    card.innerHTML = '<div class="tc-name">' + t.name + "</div>";
+    card.addEventListener("click", function () {
+      S.theme = k; save(); applyTheme(); renderSettings();
+    });
+    th.appendChild(card);
+  });
+  syncToggles();
+  $("s-volume").value = S.settings.volume;
+  $("o-volume").textContent = S.settings.volume + "%";
+  syncCustom();
+  applyTheme();
+}
+function syncToggles() {
+  [["t-sound", "sound"], ["t-vibro", "vibrate"], ["t-notif", "notif"]].forEach(function (pair) {
+    var el = $(pair[0]);
+    el.classList.toggle("on", !!S.settings[pair[1]]);
+    el.setAttribute("aria-checked", S.settings[pair[1]] ? "true" : "false");
+  });
+}
+function bindToggle(id, key, after) {
+  $(id).addEventListener("click", function () {
+    S.settings[key] = !S.settings[key];
+    save(); syncToggles();
+    if (after) after();
+  });
+  $(id).addEventListener("keydown", function (e) {
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); this.click(); }
+  });
+}
+bindToggle("t-sound", "sound", function () { Audio2.refreshVolume(); });
+bindToggle("t-vibro", "vibrate");
+bindToggle("t-notif", "notif", function () {
+  if (S.settings.notif) modal("Напоминания", "На веб-версии — заглушка. На Android придёт одно мягкое уведомление в выбранное время: " + (S.remindTime || "время не выбрано") + ".");
+});
+$("s-volume").addEventListener("input", function () {
+  S.settings.volume = parseInt(this.value, 10);
+  $("o-volume").textContent = S.settings.volume + "%";
+  save(); Audio2.refreshVolume();
+});
+
+function syncCustom() {
+  var c = S.settings.custom;
+  $("c-in").value = c.inhale; $("co-in").textContent = fmtRu(c.inhale) + " с";
+  $("c-hold").value = c.hold; $("co-hold").textContent = c.hold + " с";
+  $("c-out").value = c.exhale; $("co-out").textContent = fmtRu(c.exhale) + " с";
+  $("c-pause").value = c.pause; $("co-pause").textContent = c.pause + " с";
+  drawCustomPreview();
+  var len = c.inhale + c.hold + c.exhale + c.pause;
+  $("custom-bpm").textContent = len > 0 ? fmtRu(60 / len) + " дыханий в минуту" : "";
+}
+function bindCustom(id, key, outId, int, suffix) {
+  $(outId).textContent = (int ? S.settings.custom[key] : fmtRu(S.settings.custom[key])) + (suffix || " с");
+  $(id).addEventListener("input", function () {
+    S.settings.custom[key] = int ? parseInt(this.value, 10) : parseFloat(this.value);
+    $(outId).textContent = (int ? S.settings.custom[key] : fmtRu(S.settings.custom[key])) + (suffix || " с");
+    save(); drawCustomPreview();
+    var len = S.settings.custom.inhale + S.settings.custom.hold + S.settings.custom.exhale + S.settings.custom.pause;
+    $("custom-bpm").textContent = len > 0 ? fmtRu(60 / len) + " дыханий в минуту" : "";
+  });
+}
+bindCustom("c-in", "inhale", "co-in", false);
+bindCustom("c-hold", "hold", "co-hold", true);
+bindCustom("c-out", "exhale", "co-out", false);
+bindCustom("c-pause", "pause", "co-pause", true);
+bindCustom("c-dur", "dur", "co-dur", true, " мин");
+$("c-dur").value = S.settings.custom.dur;
+$("btn-custom-start").addEventListener("click", function () {
+  var len = S.settings.custom.inhale + S.settings.custom.hold + S.settings.custom.exhale + S.settings.custom.pause;
+  if (len <= 0) return;
+  startMood("custom", null);
+});
+
+var previewAnim = 0;
+function drawCustomPreview() {
+  var cv = $("custom-preview"), ctx = cv.getContext("2d");
+  cancelAnimationFrame(previewAnim);
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = 220 * dpr; cv.height = 220 * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var c = S.settings.custom;
+  var palG = pal();
+  var phases = [];
+  phases.push({ key: "in", label: "Вдох", dur: c.inhale });
+  if (c.hold) phases.push({ key: "hold", label: "Задержка", dur: c.hold });
+  phases.push({ key: "out", label: "Выдох", dur: c.exhale });
+  if (c.pause) phases.push({ key: "holdLow", label: "Пауза", dur: c.pause });
+  var total = 0; phases.forEach(function (p) { total += p.dur; });
+  var t0 = performance.now();
+  function easeSine(t) { return 0.5 - 0.5 * Math.cos(Math.PI * t); }
+  function mix(c1, c2, t) { return [c1[0] + (c2[0] - c1[0]) * t, c1[1] + (c2[1] - c1[1]) * t, c1[2] + (c2[2] - c1[2]) * t]; }
+  function rgba(cc, a) { return "rgba(" + cc[0] + "," + cc[1] + "," + cc[2] + "," + a + ")"; }
+  function frame(now) {
+    if (location.hash.indexOf("settings") === -1 && !$("scr-settings").hidden) { /* keep drawing */ }
+    var el = ((now - t0) / 1000) % total;
+    var acc = 0, ph = phases[0], t = 0;
+    for (var i = 0; i < phases.length; i++) {
+      if (el < acc + phases[i].dur) { ph = phases[i]; t = (el - acc) / phases[i].dur; break; }
+      acc += phases[i].dur;
+    }
+    var b = ph.key === "in" ? easeSine(t) : ph.key === "out" ? 1 - easeSine(t) : ph.key === "hold" ? 1 : 0.05;
+    ctx.clearRect(0, 0, 220, 220);
+    var cx = 110, cy = 110, rMax = 78, rMin = rMax * 0.5;
+    var col = mix(palG.out, palG.in, b);
+    var r = rMin + (rMax - rMin) * b;
+    var g = ctx.createRadialGradient(cx, cy, r * 0.15, cx, cy, r * 1.7);
+    g.addColorStop(0, rgba(col, 0.35));
+    g.addColorStop(1, rgba(col, 0));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 220, 220);
+    var g2 = ctx.createRadialGradient(cx - r * 0.2, cy - r * 0.25, r * 0.1, cx, cy, r);
+    g2.addColorStop(0, rgba(mix(col, [255, 255, 255], 0.6), 0.95));
+    g2.addColorStop(1, rgba(col, 0.2));
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.283);
+    ctx.fillStyle = g2; ctx.fill();
+    previewAnim = requestAnimationFrame(frame);
+  }
+  previewAnim = requestAnimationFrame(frame);
+}
+$("btn-custom-start").addEventListener("click", function () {
+  cancelAnimationFrame(previewAnim);
+});
+
+/* reset */
+$("btn-reset").addEventListener("click", function () {
+  modal("Сбросить прогресс?", "Сад, история настроения и свой ритм будут удалены. Это нельзя отменить.",
+    [
+      { text: "Да, сбросить", cls: "btn ghost", fn: function () {
+          var themes = S.unlockedThemes;
+          S = JSON.parse(JSON.stringify(DEFAULTS));
+          S.seenDisclaimer = true; S.onboardingDone = true; S.unlockedThemes = themes;
+          save(); closeModal(); goHome();
+        } },
+      { text: "Отмена", cls: "btn", fn: closeModal }
+    ]);
+});
+
+/* ================= modal ================= */
+function modal(title, text, buttons) {
+  var m = $("modal");
+  m.innerHTML = "<h3>" + title + "</h3><p class='muted-lg'>" + text + "</p>";
+  var row = document.createElement("div");
+  row.className = "actions";
+  (buttons || [{ text: "Понятно", cls: "btn", fn: closeModal }]).forEach(function (b) {
+    var el = document.createElement("button");
+    el.type = "button"; el.className = b.cls; el.textContent = b.text;
+    el.addEventListener("click", b.fn);
+    row.appendChild(el);
+  });
+  m.appendChild(row);
+  $("modal-back").hidden = false;
+}
+function closeModal() { $("modal-back").hidden = true; }
+$("modal-back").addEventListener("click", function (e) { if (e.target === this) closeModal(); });
+
+/* ================= BOOT ================= */
+applyTheme();
+if (!S.seenDisclaimer) show("disclaimer");
+else if (!S.onboardingDone) startOnboarding();
+else goHome();
+
+window.DYSHI_DEBUG = {
+  save: S,
+  goHome: goHome,
+  startMood: startMood,
+  get state() {
+    return {
+      screen: screens.filter(function (s) { return !$("scr-" + s).hidden; })[0] || "?",
+      sessions: S.sessions, minutes: S.totalMinutes, tiles: S.gardenTiles.length, flowers: S.flowers.length,
+      theme: S.theme, history: S.moodHistory.length, engineRunning: Engine.running
+    };
+  }
+};
+})();
+</script>
+</body>
+</html>

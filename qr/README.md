@@ -13,9 +13,10 @@
 | `body-measurements-trial.png` | `.../vaibkod-public/bm/` | триал «Обхваты тела» |
 | `glucose-tracker-trial.png` | `.../vaibkod-public/g/` | триал «ГлюкоТрек» |
 | `resonance-trial.png` | `.../vaibkod-public/rb/` | триал «Резонанс» |
+| `dyshi-trial.png` | `.../vaibkod-public/ds/` | триал «Дыши» |
 | `showcase.png` | `.../vaibkod-public/all/` | витрина |
 
-Короткие адреса — это страницы-редиректы в репозитории (`/w/`, `/bp/`, `/pn/`, `/bm/`, `/g/`, `/rb/`, `/all/`).
+Короткие адреса — это страницы-редиректы в репозитории (`/w/`, `/bp/`, `/pn/`, `/bm/`, `/g/`, `/rb/`, `/ds/`, `/all/`).
 Они нужны, чтобы в QR было меньше символов: крупнее модуль, легче сканировать.
 
 ## Как публиковать

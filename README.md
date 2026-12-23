@@ -12,6 +12,7 @@
 - Обхваты: https://konstantin202404.github.io/vaibkod-public/bm/
 - Глюкоза: https://konstantin202404.github.io/vaibkod-public/g/
 - Дыхание: https://konstantin202404.github.io/vaibkod-public/rb/
+- Дыши: https://konstantin202404.github.io/vaibkod-public/ds/
 - QR: папка `qr/`
 - Слайды карусели для ВК: папка `carousel/`
 
@@ -23,6 +24,7 @@
 - Обхваты тела → `обхваты`
 - ГлюкоТрек → `глюкоза`
 - Резонанс → `дыхание`
+- Дыши → `дыши`
 
 ## Структура
 
@@ -36,9 +38,10 @@ vaibkod-public/
     body-measurements-tracker-trial/
     glucose-tracker-trial/
     resonance-trial/
+    dyshi-trial/
   carousel/
   qr/
-  w/ bp/ pn/ bm/ g/ rb/ all/
+  w/ bp/ pn/ bm/ g/ rb/ ds/ all/
 ```
 
 ## Важно
