@@ -13,10 +13,10 @@
 - Глюкоза: https://konstantin202404.github.io/vaibkod-public/g/
 - Дыхание: https://konstantin202404.github.io/vaibkod-public/rb/
 - Дыши: https://konstantin202404.github.io/vaibkod-public/ds/
-- Мини-игры (15 штук): https://konstantin202404.github.io/vaibkod-public/igry/
+- Мини-игры (12 штук): https://konstantin202404.github.io/vaibkod-public/igry/
   - Поле чудес: https://konstantin202404.github.io/vaibkod-public/igry/pole-chudes/
   - Наведи порядок: https://konstantin202404.github.io/vaibkod-public/igry/poryadok/
-  - и ещё 13 игр в папке `igry/`
+  - и ещё 10 игр в папке `igry/`
 - Наведи порядок (отдельная мини-игра): https://konstantin202404.github.io/vaibkod-public/navedi-poryadok/
 - Сайты под ключ (живые демо лендингов): https://konstantin202404.github.io/vaibkod-public/sayty/
 - Портфолио кейсов: https://konstantin202404.github.io/vaibkod-public/sayty/portfolio/
@@ -47,10 +47,10 @@ vaibkod-public/
     resonance-trial/
     dyshi-trial/
   igry/
-    index.html          ← каталог 15 мини-игр
-    akvarium/ billiard/ gavan/ kosmos/ newyear-puzzle/ pole-chudes/
-    poryadok/ pryaniki/ pups/ sea-battle/ sklad/ slovodel/ snezhki/
-    tamagotchi/ yaitsa/ ← сами игры (index.html + game.js + style.css)
+    index.html          ← каталог 12 мини-игр
+    billiard/ kosmos/ newyear-puzzle/ pole-chudes/ poryadok/ pups/
+    sea-battle/ sklad/ slovodel/ snezhki/ tamagotchi/ yaitsa/
+                        ← сами игры (index.html + game.js + style.css)
   pole-chudes/          ← редирект на igry/pole-chudes/
   navedi-poryadok/
   sayty/
