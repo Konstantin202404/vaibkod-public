@@ -45,7 +45,7 @@ vaibkod-public/
   pole-chudes/
   navedi-poryadok/
   portfolio/
-    volna/ glyanets/ topor/
+    volna/ glyanets/ topor/ pion/
   carousel/
   qr/
   w/ bp/ pn/ bm/ g/ rb/ ds/ all/

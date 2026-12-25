@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<title>ПИОН — салон красоты под ключ · портфолио-кейс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  :root {
+    --cream: #fdfaf7; --cream2: #faf4ef;
+    --blush: #f8d9e2; --rose: #e79cb3; --rose-deep: #c26682;
+    --plum: #3a2230; --plum-mid: #5e3a4f; --muted: #8f6780; --soft: #a9889d;
+    --gold: #ecd3b5; --lav: #d9c9ef; --line: rgba(58,34,48,.12);
+  }
+  html, body { margin: 0; padding: 0; background: var(--cream); }
+  body { font-family: Manrope, Arial, sans-serif; color: var(--plum); }
+  .page {
+    width: 297mm; height: 210mm; position: relative; overflow: hidden;
+    background: var(--cream); color: var(--plum);
+    padding: 11mm 13mm 9mm; display: flex; flex-direction: column;
+    page-break-after: always; break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .page::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(58% 58% at 100% 0%, rgba(248,217,226,.7), transparent 62%),
+      radial-gradient(48% 48% at 0% 100%, rgba(236,211,181,.45), transparent 62%),
+      radial-gradient(38% 38% at 88% 100%, rgba(217,201,239,.38), transparent 60%);
+  }
+
+  .topbar { position: relative; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4mm; }
+  .brand { display: flex; align-items: center; gap: 2.4mm; }
+  .flower { width: 7mm; height: 7mm; flex-shrink: 0; }
+  .brand-name { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: 14pt; letter-spacing: .16em; text-transform: uppercase; color: var(--plum); }
+  .brand-sub { font-size: 6.2pt; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
+  .sec { font-size: 6.8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--rose-deep); }
+
+  h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 24pt; line-height: 1.02; margin: 0 0 5mm; color: var(--plum); }
+  .it { font-style: italic; color: var(--rose-deep); font-weight: 500; }
+  p { margin: 0; font-size: 8.8pt; line-height: 1.55; color: var(--plum-mid); }
+
+  .footer { position: relative; display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 3mm; border-top: 1px solid var(--line); font-size: 6.4pt; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+  .content { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+  ul.dash { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2.4mm; }
+  ul.dash li { position: relative; padding-left: 5mm; font-size: 8.5pt; line-height: 1.45; color: var(--plum-mid); }
+  ul.dash li::before { content: ""; position: absolute; left: 0; top: 1.55mm; width: 1.5mm; height: 1.5mm; background: var(--rose); transform: rotate(45deg); }
+  ul.dash li b { color: var(--plum); font-weight: 700; }
+
+  .shot { border-radius: 3.2mm; border: 1.4mm solid #ffffff; overflow: hidden; background: var(--cream2); box-shadow: 0 6mm 16mm -8mm rgba(194,102,130,.4); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .arch { border-radius: 999px 999px 3.6mm 3.6mm; }
+  .cap { margin-top: 1.8mm; font-size: 6.6pt; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+
+  .card { background: #ffffff; border: 1px solid var(--blush); border-radius: 4mm; padding: 4.6mm 5mm; box-shadow: 0 6mm 16mm -10mm rgba(194,102,130,.35); }
+  .num { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; font-size: 17pt; color: var(--rose-deep); line-height: 1; }
+  .card h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 16pt; margin: 1.6mm 0 1.2mm; color: var(--plum); }
+  .card p { font-size: 8.3pt; line-height: 1.5; color: var(--plum-mid); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 2mm; }
+  .chip { display: inline-block; border: 1px solid var(--blush); background: rgba(255,255,255,.7); border-radius: 99mm; padding: 1.3mm 3.4mm; font-size: 7.4pt; font-weight: 600; color: var(--plum-mid); }
+  .chip.solid { background: linear-gradient(120deg, var(--rose), var(--rose-deep)); border-color: transparent; color: #fff; font-weight: 700; }
+  .chip.gold { background: var(--gold); border-color: var(--gold); color: var(--plum); font-weight: 700; }
+
+  /* cover */
+  .cover { padding: 13mm 0 0 14mm; flex-direction: row; }
+  .cover-left { position: relative; width: 116mm; display: flex; flex-direction: column; padding-bottom: 12mm; }
+  .cover-left .brand { margin-bottom: 13mm; }
+  .eyebrow { font-size: 7.2pt; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--rose-deep); margin-bottom: 4mm; }
+  .cover h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 36pt; line-height: 1.0; margin: 0 0 5mm; color: var(--plum); }
+  .cover .lead { font-size: 10pt; line-height: 1.55; color: var(--plum-mid); max-width: 100mm; margin-bottom: 6mm; }
+  .cover .chips { margin-bottom: auto; }
+  .cover-meta { display: flex; gap: 9mm; padding-top: 4mm; border-top: 1px solid var(--line); }
+  .cover-meta .k { display: block; font-size: 6.4pt; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); margin-bottom: 1mm; }
+  .cover-meta .v { font-family: "Cormorant Garamond", Georgia, serif; font-size: 13pt; font-weight: 600; color: var(--plum); }
+  .cover-right { position: relative; flex: 1; padding: 13mm 13mm 13mm 8mm; display: flex; align-items: center; justify-content: center; }
+  .cover-halo { position: absolute; width: 86mm; height: 120mm; border-radius: 999px 999px 8mm 8mm; background: linear-gradient(160deg, var(--blush), var(--gold) 55%, var(--lav)); filter: blur(1.2mm); opacity: .85; transform: rotate(-2.5deg); }
+  .cover-shot { position: relative; width: 86mm; border-radius: 999px 999px 4mm 4mm; border: 1.6mm solid #fff; overflow: hidden; box-shadow: 0 10mm 24mm -10mm rgba(194,102,130,.55); transform: rotate(-1.2deg); }
+  .cover-shot img { display: block; width: 100%; height: 128mm; object-fit: cover; object-position: center top; }
+  .sticker { position: absolute; z-index: 2; background: rgba(255,255,255,.9); border: 1px solid var(--blush); border-radius: 3mm; padding: 2mm 3.4mm; font-size: 7.6pt; font-weight: 700; color: var(--plum); box-shadow: 0 4mm 10mm -5mm rgba(194,102,130,.5); }
+  .sticker.one { left: 8mm; top: 24mm; transform: rotate(-6deg); }
+  .sticker.two { right: 6mm; bottom: 26mm; transform: rotate(5deg); background: var(--rose); border-color: transparent; color: #fff; }
+  .stamp { position: absolute; right: 4mm; top: 16mm; width: 26mm; height: 26mm; z-index: 2; }
+
+  /* page 2 */
+  .p2-grid { display: flex; gap: 9mm; align-items: stretch; }
+  .p2-left { width: 82mm; flex-shrink: 0; }
+  .p2-left .k { font-size: 6.8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--rose-deep); margin-bottom: 2mm; }
+  .p2-left p { margin-bottom: 4mm; }
+  .p2-cards { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .metrics { margin-top: auto; display: flex; flex-wrap: wrap; gap: 2.4mm 0; border-top: 1px solid var(--line); padding-top: 4mm; font-size: 8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--plum-mid); }
+  .metrics span { white-space: nowrap; }
+  .metrics span + span::before { content: "✦"; color: var(--rose); margin: 0 3mm; }
+
+  /* page 3 design */
+  .p3-top { display: flex; gap: 5mm; }
+  .p3-palette { width: 156mm; flex-shrink: 0; }
+  .p3-palette h3, .p3-feats h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 14pt; margin: 0 0 2.2mm; color: var(--plum); }
+  .swatches { display: flex; gap: 2.2mm; }
+  .sw { flex: 1; min-width: 0; }
+  .sw i { display: block; height: 12mm; border-radius: 2.6mm; border: 1px solid var(--line); }
+  .sw b { display: block; margin-top: 1.2mm; font-size: 6.4pt; font-weight: 700; color: var(--plum); }
+  .sw span { display: block; font-size: 5.8pt; color: var(--soft); }
+  .type-row { display: flex; gap: 6mm; margin-top: 3.4mm; align-items: center; }
+  .type-row .t1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 21pt; line-height: 1; color: var(--plum); white-space: nowrap; }
+  .type-row .t1 em { font-style: italic; color: var(--rose-deep); font-weight: 500; }
+  .type-row .t2 { font-size: 8pt; line-height: 1.45; color: var(--plum-mid); }
+  .type-row .tk { font-size: 6.2pt; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); display: block; margin-bottom: 1mm; }
+  .p3-feats { flex: 1; min-width: 0; }
+  .p3-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 4mm; }
+  .p3-thumbs .shot { height: 43mm; }
+  .p3-thumbs .shot img { height: 100%; object-fit: cover; object-position: top; }
+
+  /* page 4 landing */
+  .p4-top { display: flex; gap: 7mm; }
+  .p4-shot { width: 148mm; flex-shrink: 0; }
+  .p4-side { flex: 1; min-width: 0; }
+  .p4-side .k { font-size: 6.8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--rose-deep); margin-bottom: 2.4mm; }
+  .p4-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 4mm; }
+  .p4-thumbs .shot { height: 30mm; }
+  .p4-thumbs .shot img { height: 100%; object-fit: cover; object-position: top; }
+
+  /* page 5 booking */
+  .p5-top { display: flex; gap: 7mm; }
+  .p5-shot { width: 127mm; flex-shrink: 0; }
+  .p5-side { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .p5-side .k { font-size: 6.8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--rose-deep); margin-bottom: 2.4mm; }
+  .p5-steps { display: flex; align-items: center; gap: 1.4mm; margin-bottom: 4mm; flex-wrap: wrap; }
+  .p5-steps .st { display: inline-flex; align-items: center; gap: 1.4mm; border: 1px solid var(--blush); background: rgba(255,255,255,.75); border-radius: 99mm; padding: 1.2mm 2.6mm; font-size: 6.4pt; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--plum-mid); }
+  .p5-steps .st i { font-style: normal; color: var(--rose-deep); }
+  .p5-steps .arr { color: var(--soft); font-size: 8pt; }
+  .p5-bottom { display: flex; gap: 6mm; margin-top: 4.5mm; align-items: stretch; }
+  .p5-success { width: 86mm; flex-shrink: 0; }
+  .p5-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .p5-mine { width: 114mm; }
+  .p5-phone { width: 36mm; flex-shrink: 0; text-align: center; }
+  .p5-phone .shot { height: 70mm; width: 33mm; margin: 0 auto; border-radius: 4mm; }
+  .p5-phone .shot img { height: 100%; object-fit: cover; object-position: top; }
+
+  /* page 6 admin (dark screens на светлом) */
+  .p6-row { display: flex; gap: 5mm; }
+  .p6-row .shot { height: 88mm; flex: 1; min-width: 0; }
+  .p6-row .shot img { height: 100%; object-fit: cover; object-position: top; }
+  .p6-feats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 4.5mm; }
+  .p6-feats .card { padding: 3.8mm 4mm; }
+  .p6-feats .card h3 { font-size: 13.5pt; margin: 1.2mm 0 .8mm; }
+  .p6-feats .card p { font-size: 7.8pt; }
+
+  /* page 7 schedule */
+  .p7-row { display: flex; gap: 7mm; }
+  .p7-left { width: 124mm; flex-shrink: 0; display: flex; flex-direction: column; gap: 4mm; }
+  .p7-right { flex: 1; min-width: 0; }
+  .p7-right .k { font-size: 6.8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--rose-deep); margin-bottom: 2.6mm; }
+  .p7-feat { display: flex; gap: 3.4mm; padding: 2.6mm 0; border-bottom: 1px solid var(--line); }
+  .p7-feat:first-of-type { border-top: 1px solid var(--line); }
+  .p7-feat .fi { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; font-size: 14pt; color: var(--rose-deep); width: 8mm; flex-shrink: 0; line-height: 1.1; }
+  .p7-feat h4 { margin: 0 0 .8mm; font-family: "Cormorant Garamond", Georgia, serif; font-size: 13pt; font-weight: 600; color: var(--plum); }
+  .p7-feat p { font-size: 8pt; line-height: 1.45; color: var(--plum-mid); }
+  .p7-note { margin-top: 3mm; border: 1px solid var(--rose); background: rgba(248,217,226,.5); border-radius: 3.4mm; padding: 2.8mm 3.4mm; font-size: 8pt; line-height: 1.45; color: var(--plum-mid); }
+  .p7-note b { color: var(--rose-deep); }
+
+  /* page 8 tech */
+  .p8-cols { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 5mm; }
+  .p8-cols .card { padding: 4.4mm 4.8mm; }
+  .p8-cols .card h3 { margin-top: 0; font-size: 15pt; }
+  .p8-cols ul.dash { gap: 1.9mm; }
+  .p8-cols ul.dash li { font-size: 8pt; padding-left: 4.4mm; }
+  .p8-stack { display: flex; flex-wrap: wrap; gap: 1.8mm; }
+  .p8-demo { margin-top: auto; display: flex; gap: 5mm; align-items: center; border-radius: 4mm; padding: 4.2mm 5mm; background: linear-gradient(120deg, var(--blush), var(--gold)); border: 1px solid var(--rose); }
+  .p8-demo .flower { width: 11mm; height: 11mm; }
+  .p8-demo .k { font-size: 6.6pt; letter-spacing: .2em; text-transform: uppercase; color: var(--rose-deep); margin-bottom: 1mm; font-weight: 700; }
+  .p8-demo .big { font-family: "Cormorant Garamond", Georgia, serif; font-size: 19pt; font-weight: 600; color: var(--plum); line-height: 1; }
+  .p8-demo .txt { font-size: 8.2pt; line-height: 1.45; color: var(--plum-mid); }
+  .p8-demo .sep { width: 1px; align-self: stretch; background: rgba(58,34,48,.18); }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="page cover">
+  <div class="cover-left">
+    <div class="brand">
+      <svg class="flower" viewBox="0 0 100 100" aria-hidden="true"><g fill="#e79cb3"><circle cx="50" cy="30" r="17"/><circle cx="69" cy="43" r="17"/><circle cx="62" cy="66" r="17"/><circle cx="38" cy="66" r="17"/><circle cx="31" cy="43" r="17"/></g><circle cx="50" cy="51" r="13" fill="#fdfaf7"/></svg>
+      <span class="brand-name">Пион</span>
+      <span class="brand-sub">· портфолио</span>
+    </div>
+    <div class="eyebrow">Дизайн + разработка · 2027</div>
+    <h1>Салон красоты<br><span class="it">под ключ</span></h1>
+    <p class="lead">Нежный женственный лендинг: крем, blush-розовый и шампань-золото, сериф Cormorant Garamond, арочные рамки. Онлайн-самозапись с выбором мастера и админка.</p>
+    <div class="chips">
+      <span class="chip solid">Лендинг</span>
+      <span class="chip">Онлайн-самозапись</span>
+      <span class="chip">Админка</span>
+      <span class="chip gold">Нежная эстетика</span>
+    </div>
+    <div class="cover-meta">
+      <div><span class="k">Демо-доступ</span><span class="v">admin / pion</span></div>
+      <div><span class="k">Стек</span><span class="v">React 19 · Vite · Tailwind</span></div>
+    </div>
+  </div>
+  <div class="cover-right">
+    <div class="cover-halo"></div>
+    <div class="sticker one">★ 4.9 · 1500+ гостей</div>
+    <div class="cover-shot"><img src="screens/hero.jpg" alt="Лендинг салона красоты ПИОН" /></div>
+    <div class="sticker two">beauty · 2027</div>
+    <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true">
+      <defs><path id="st" d="M50,50 m-34,0 a34,34 0 1,1 68,0 a34,34 0 1,1 -68,0"/></defs>
+      <circle cx="50" cy="50" r="47" fill="rgba(255,255,255,.86)" stroke="#f8d9e2"/>
+      <text fontSize="9.2" letterSpacing="2.4" fill="#c26682" fontWeight="700" fontFamily="Manrope, sans-serif"><textPath href="#st">ПИОН · САЛОН КРАСОТЫ · 2027 ·</textPath></text>
+      <circle cx="50" cy="50" r="9" fill="#e79cb3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 2. ЗАДАЧА -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand"><svg class="flower" viewBox="0 0 100 100"><g fill="#e79cb3"><circle cx="50" cy="30" r="17"/><circle cx="69" cy="43" r="17"/><circle cx="62" cy="66" r="17"/><circle cx="38" cy="66" r="17"/><circle cx="31" cy="43" r="17"/></g><circle cx="50" cy="51" r="13" fill="#fdfaf7"/></svg><span class="brand-name">Пион</span><span class="brand-sub">· кейс</span></div>
+    <span class="sec">01 · Задача и решение</span>
+  </div>
+  <div class="content">
+    <h2>Красиво — чтобы влюбляться.<br><span class="it">Удобно</span> — чтобы записываться</h2>
+    <div class="p2-grid">
+      <div class="p2-left">
+        <div class="k">Задача</div>
+        <p>Салону красоты нужна страница, которая передаёт атмосферу заботы и превращает её в записи. Гостье — записаться за полминуты с телефона, без звонков. Мастерам — видеть заявки и своё расписание.</p>
+        <ul class="dash">
+          <li><b>Гостье</b> — выбрать услугу, мастера и время за 30 секунд</li>
+          <li><b>Мастерам</b> — заявки, статусы и личные выходные</li>
+          <li><b>Салону</b> — нежный узнаваемый образ и меньше пропущенных записей</li>
+        </ul>
+      </div>
+      <div class="p2-cards">
+        <div class="card">
+          <div class="num">01</div>
+          <h3>Лендинг</h3>
+          <p>Нежная эстетика: крем и blush, сериф Cormorant, арочные рамки, вращающаяся печать, лепестки, стекло, ленты и bento.</p>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h3>Самозапись</h3>
+          <p>4 шага: услуга → мастер → время → контакты. Календарь на 14 дней и живые слоты с учётом длительности и занятости.</p>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h3>Админка</h3>
+          <p>Дашборд, журнал заявок со статусами, ручная запись, расписание: выходные мастеров, блокировки, санитарные дни.</p>
+        </div>
+      </div>
+    </div>
+    <div class="metrics">
+      <span>6 услуг</span><span>4 шага записи</span><span>3 мастера</span><span>14 дней календаря</span><span>слоты по 30 минут</span><span>4 раздела админки</span>
+    </div>
+  </div>
+  <div class="footer"><span>ПИОН · салон красоты под ключ</span><span>02 / 08</span></div>
+</section>
+
+<!-- 3. ЭСТЕТИКА -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand"><svg class="flower" viewBox="0 0 100 100"><g fill="#e79cb3"><circle cx="50" cy="30" r="17"/><circle cx="69" cy="43" r="17"/><circle cx="62" cy="66" r="17"/><circle cx="38" cy="66" r="17"/><circle cx="31" cy="43" r="17"/></g><circle cx="50" cy="51" r="13" fill="#fdfaf7"/></svg><span class="brand-name">Пион</span><span class="brand-sub">· дизайн-концепт</span></div>
+    <span class="sec">02 · Нежная эстетика</span>
+  </div>
+  <div class="content">
+    <h2>Крем, blush и <span class="it">шампань-золото</span></h2>
+    <div class="p3-top">
+      <div class="card p3-palette">
+        <h3>Палитра</h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#fdfaf7"></i><b>Cream</b><span>#FDFAF7</span></div>
+          <div class="sw"><i style="background:#f8d9e2"></i><b>Blush</b><span>#F8D9E2</span></div>
+          <div class="sw"><i style="background:#e79cb3"></i><b>Rose</b><span>#E79CB3</span></div>
+          <div class="sw"><i style="background:#c26682"></i><b>Rose deep</b><span>#C26682</span></div>
+          <div class="sw"><i style="background:#3a2230"></i><b>Plum</b><span>#3A2230</span></div>
+          <div class="sw"><i style="background:#ecd3b5"></i><b>Gold</b><span>#ECD3B5</span></div>
+          <div class="sw"><i style="background:#d9c9ef"></i><b>Lavender</b><span>#D9C9EF</span></div>
+        </div>
+        <div class="type-row">
+          <div>
+            <span class="tk">Дисплей · Cormorant Garamond</span>
+            <div class="t1">Пион <em>2027</em></div>
+          </div>
+          <div>
+            <span class="tk">Текст · Manrope</span>
+            <div class="t2">Салон красоты, где заботятся о вас.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card p3-feats">
+        <h3>Приёмы</h3>
+        <ul class="dash">
+          <li><b>Арочные рамки</b> для hero и портретов мастеров</li>
+          <li><b>Вращающаяся печать</b> «Пион · салон красоты · 2027»</li>
+          <li><b>Лепестки и мягкие блобы</b> — лёгкость и воздух</li>
+          <li><b>Стекло и мягкие тени</b> — карточки-облака</li>
+          <li><b>Бегущие ленты</b> — розовая и золотая</li>
+          <li><b>Bento-сетка</b> — работы и преимущества</li>
+        </ul>
+      </div>
+    </div>
+    <div class="p3-thumbs">
+      <div><div class="shot"><img src="screens/services.jpg" alt="Услуги" /></div><div class="cap">Услуги · карточки-облака</div></div>
+      <div><div class="shot"><img src="screens/works.jpg" alt="Работы" /></div><div class="cap">Bento «Наши работы»</div></div>
+      <div><div class="shot"><img src="screens/masters.jpg" alt="Мастера" /></div><div class="cap">Мастера · арки</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>ПИОН · салон красоты под ключ</span><span>03 / 08</span></div>
+</section>
+
+<!-- 4. ЛЕНДИНГ -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand"><svg class="flower" viewBox="0 0 100 100"><g fill="#e79cb3"><circle cx="50" cy="30" r="17"/><circle cx="69" cy="43" r="17"/><circle cx="62" cy="66" r="17"/><circle cx="38" cy="66" r="17"/><circle cx="31" cy="43" r="17"/></g><circle cx="50" cy="51" r="13" fill="#fdfaf7"/></svg><span class="brand-name">Пион</span><span class="brand-sub">· кейс</span></div>
+    <span class="sec">03 · Лендинг</span>
+  </div>
+  <div class="content">
+    <h2>Лендинг, с которого <span class="it">не хочется уходить</span></h2>
+    <div class="p4-top">
+      <div class="shot p4-shot"><img src="screens/hero.jpg" alt="Hero лендинга" /></div>
+      <div class="p4-side">
+        <div class="k">Что на странице</div>
+        <ul class="dash">
+          <li><b>Hero</b> — «Влюбитесь в то, что видите в зеркале», арка, печать, лепестки</li>
+          <li><b>Бегущая лента</b> — услуги салона</li>
+          <li><b>Услуги</b> — 6 позиций с ценами, длительностью и записью</li>
+          <li><b>Работы</b> — bento-галерея: блонд, маникюр, кожа, макияж</li>
+          <li><b>Мастера</b> — 3 специалиста в арочных рамках</li>
+          <li><b>Контакты</b> — адрес, часы, фото салона, карта, VK и MAX</li>
+        </ul>
+      </div>
+    </div>
+    <div class="p4-thumbs">
+      <div><div class="shot"><img src="screens/services.jpg" alt="Услуги" /></div><div class="cap">Услуги и цены</div></div>
+      <div><div class="shot"><img src="screens/works.jpg" alt="Работы" /></div><div class="cap">Работы</div></div>
+      <div><div class="shot"><img src="screens/masters.jpg" alt="Мастера" /></div><div class="cap">Мастера</div></div>
+      <div><div class="shot"><img src="screens/reviews.jpg" alt="Отзывы" /></div><div class="cap">Отзывы</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>ПИОН · салон красоты под ключ</span><span>04 / 08</span></div>
+</section>
+
+<!-- 5. САМОЗАПИСЬ -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand"><svg class="flower" viewBox="0 0 100 100"><g fill="#e79cb3"><circle cx="50" cy="30" r="17"/><circle cx="69" cy="43" r="17"/><circle cx="62" cy="66" r="17"/><circle cx="38" cy="66" r="17"/><circle cx="31" cy="43" r="17"/></g><circle cx="50" cy="51" r="13" fill="#fdfaf7"/></svg><span class="brand-name">Пион</span><span class="brand-sub">· кейс</span></div>
+    <span class="sec">04 · Онлайн-самозапись</span>
+  </div>
+  <div class="content">
+    <h2>Запись за <span class="it">30 секунд</span> —<br>четыре шага без звонков</h2>
+    <div class="p5-top">
+      <div class="shot p5-shot"><img src="screens/booking-step3.jpg" alt="Шаг 3 — дата и время" /></div>
+      <div class="p5-side">
+        <div class="p5-steps">
+          <span class="st"><i>01</i> Услуга</span><span class="arr">→</span>
+          <span class="st"><i>02</i> Мастер</span><span class="arr">→</span>
+          <span class="st"><i>03</i> Время</span><span class="arr">→</span>
+          <span class="st"><i>04</i> Данные</span>
+        </div>
+        <div class="k">Как это работает</div>
+        <ul class="dash">
+          <li>Календарь на <b>14 дней</b>, слоты каждые <b>30 минут</b> с 10:00 до 21:00</li>
+          <li>Занятые окна скрываются с учётом <b>длительности</b> и занятости мастера</li>
+          <li>Режим <b>«Любой свободный»</b> — система сама подбирает мастера</li>
+          <li>Выходные мастеров, блокировки и санитарные дни видны в календаре</li>
+          <li>После записи — подтверждение и раздел <b>«Мои записи»</b> с отменой</li>
+        </ul>
+      </div>
+    </div>
+    <div class="p5-bottom">
+      <div class="shot p5-success"><img src="screens/booking-success.jpg" alt="Подтверждение записи" /></div>
+      <div class="p5-mid">
+        <div>
+          <div class="cap" style="margin-top:0">Подтверждение записи</div>
+          <p style="margin-top:1.6mm">Гостья сразу видит итог: услуга, мастер, дата, время и длительность.</p>
+        </div>
+        <div>
+          <div class="cap" style="margin-bottom:1.6mm">«Мои записи» на лендинге</div>
+          <div class="shot p5-mine"><img src="screens/booking-mine.jpg" alt="Мои записи" /></div>
+        </div>
+      </div>
+      <div class="p5-phone">
+        <div class="shot"><img src="screens/mobile-hero.jpg" alt="Лендинг на телефоне" /></div>
+        <div class="cap">Мобильно</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>ПИОН · салон красоты под ключ</span><span>05 / 08</span></div>
+</section>
+
+<!-- 6. АДМИНКА -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand"><svg class="flower" viewBox="0 0 100 100"><g fill="#e79cb3"><circle cx="50" cy="30" r="17"/><circle cx="69" cy="43" r="17"/><circle cx="62" cy="66" r="17"/><circle cx="38" cy="66" r="17"/><circle cx="31" cy="43" r="17"/></g><circle cx="50" cy="51" r="13" fill="#fdfaf7"/></svg><span class="brand-name">Пион</span><span class="brand-sub">· демо-админка</span></div>
+    <span class="sec">05 · Админка</span>
+  </div>
+  <div class="content">
+    <h2>Заявки, статусы и расписание —<br><span class="it">в одном окне</span></h2>
+    <div class="p6-row">
+      <div>
+        <div class="shot"><img src="screens/admin-today.jpg" alt="Дашборд «Сегодня»" /></div>
+        <div class="cap">Сегодня · дашборд и новые заявки</div>
+      </div>
+      <div>
+        <div class="shot"><img src="screens/admin-journal.jpg" alt="Журнал записей" /></div>
+        <div class="cap">Журнал · статусы и фильтры</div>
+      </div>
+    </div>
+    <div class="p6-feats">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>Дашборд</h3>
+        <p>Записей сегодня, выручка дня, загрузка в %, ближайшая запись.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Новые заявки</h3>
+        <p>Все новые записи с лендинга на любые даты — с быстрыми действиями и бейджем.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Журнал</h3>
+        <p>Статусы: Новая → Подтверждена → Выполнена / Отменена. Фильтры по дате, мастеру, статусу.</p>
+      </div>
+      <div class="card">
+        <div class="num">04</div>
+        <h3>Ручная запись</h3>
+        <p>Гостья позвонила или пришла без записи — администратор добавляет её сам.</p>
+      </div>
+    </div>
+    <p class="cap" style="margin-top:2.2mm">Админка — контрастная тёмно-сливовая тема с розовым золотом; на светлом лендинге нежное, в бэкофисе — рабочее</p>
+  </div>
+  <div class="footer"><span>ПИОН · салон красоты под ключ</span><span>06 / 08</span></div>
+</section>
+
+<!-- 7. РАСПИСАНИЕ -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand"><svg class="flower" viewBox="0 0 100 100"><g fill="#e79cb3"><circle cx="50" cy="30" r="17"/><circle cx="69" cy="43" r="17"/><circle cx="62" cy="66" r="17"/><circle cx="38" cy="66" r="17"/><circle cx="31" cy="43" r="17"/></g><circle cx="50" cy="51" r="13" fill="#fdfaf7"/></svg><span class="brand-name">Пион</span><span class="brand-sub">· гибкость</span></div>
+    <span class="sec">06 · Расписание и гибкость</span>
+  </div>
+  <div class="content">
+    <h2>Расписание под реальную жизнь —<br><span class="it">гибко и на лету</span></h2>
+    <div class="p7-row">
+      <div class="p7-left">
+        <div class="shot"><img src="screens/admin-masters-off.jpg" alt="Выходные мастеров" /></div>
+        <div class="shot"><img src="screens/admin-blocks.jpg" alt="Блокировки времени" /></div>
+        <div class="shot"><img src="screens/admin-sanitary.jpg" alt="Санитарные дни" /></div>
+      </div>
+      <div class="p7-right">
+        <div class="k">Возможности расписания</div>
+        <div class="p7-feat">
+          <div class="fi">01</div>
+          <div><h4>Выходные по мастерам</h4><p>У Алины, Дарьи и Софии свои дни недели — салон работает 7 дней в неделю.</p></div>
+        </div>
+        <div class="p7-feat">
+          <div class="fi">02</div>
+          <div><h4>Блокировки на период</h4><p>Обед, перерыв, отпуск: диапазон дат, время или «Весь день». Блокировку можно отредактировать в пару кликов.</p></div>
+        </div>
+        <div class="p7-feat">
+          <div class="fi">03</div>
+          <div><h4>Санитарные дни</h4><p>Полный выходной салона на конкретную дату — день сразу закрыт для записи.</p></div>
+        </div>
+        <div class="p7-feat">
+          <div class="fi">04</div>
+          <div><h4>Живая синхронизация</h4><p>Лендинг и админка в соседних вкладках обновляются автоматически: заявка появляется сразу, слоты пересчитываются без перезагрузки.</p></div>
+        </div>
+        <div class="p7-note">На лендинге недоступные дни помечаются <b>«ВЫХ»</b> и <b>«САН»</b>, не выбираются в календаре, а выбранный слот сбрасывается, если время только что заблокировали.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>ПИОН · салон красоты под ключ</span><span>07 / 08</span></div>
+</section>
+
+<!-- 8. ТЕХНОЛОГИИ -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand"><svg class="flower" viewBox="0 0 100 100"><g fill="#e79cb3"><circle cx="50" cy="30" r="17"/><circle cx="69" cy="43" r="17"/><circle cx="62" cy="66" r="17"/><circle cx="38" cy="66" r="17"/><circle cx="31" cy="43" r="17"/></g><circle cx="50" cy="51" r="13" fill="#fdfaf7"/></svg><span class="brand-name">Пион</span><span class="brand-sub">· итоги</span></div>
+    <span class="sec">07 · Технологии и итоги</span>
+  </div>
+  <div class="content">
+    <h2>Технологии, честные ограничения<br>и <span class="it">следующий шаг</span></h2>
+    <div class="p8-cols">
+      <div class="card">
+        <h3>Технологии</h3>
+        <div class="p8-stack">
+          <span class="chip">React 19</span><span class="chip">Vite 8</span><span class="chip">Tailwind CSS v4</span>
+          <span class="chip">Framer Motion</span><span class="chip">Lucide React</span>
+          <span class="chip">Cormorant Garamond</span><span class="chip">Manrope</span><span class="chip">Сборка в один HTML</span><span class="chip">localStorage</span>
+        </div>
+        <p style="margin-top:3.4mm">Лендинг и админка собираются в самодостаточные файлы <b style="color:var(--plum)">dist/index.html</b> и <b style="color:var(--plum)">dist/admin.html</b> — открываются двойным кликом или на любом статическом хостинге.</p>
+      </div>
+      <div class="card">
+        <h3>Что умеет</h3>
+        <ul class="dash">
+          <li>Нежный лендинг: hero с аркой и печатью, услуги, bento-работы, мастера, отзывы, контакты, VK / MAX</li>
+          <li>Самозапись за 4 шага: услуга → мастер → время → данные</li>
+          <li>Админка: дашборд, журнал заявок, статусы, ручная запись</li>
+          <li>Расписание: выходные мастеров, блокировки периодами, санитарные дни</li>
+          <li>Живая синхронизация между вкладками и сохранение записей</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Честно о демо</h3>
+        <p>Сейчас данные хранятся в браузере (localStorage) — это демо без сервера: админка видит записи того же браузера.</p>
+        <p style="margin-top:2.6mm"><b style="color:var(--rose-deep)">Следующий шаг:</b> API + база данных, уведомления в VK / MAX, личный кабинет гостьи, онлайн-оплата.</p>
+      </div>
+    </div>
+    <div class="p8-demo">
+      <svg class="flower" viewBox="0 0 100 100" aria-hidden="true"><g fill="#c26682"><circle cx="50" cy="30" r="17"/><circle cx="69" cy="43" r="17"/><circle cx="62" cy="66" r="17"/><circle cx="38" cy="66" r="17"/><circle cx="31" cy="43" r="17"/></g><circle cx="50" cy="51" r="13" fill="#fdfaf7"/></svg>
+      <div>
+        <div class="k">Демо-доступ</div>
+        <div class="big">admin / pion</div>
+      </div>
+      <div class="sep"></div>
+      <div class="txt" style="flex:1"><b style="color:var(--plum)">Открыть:</b> dist/index.html — лендинг, dist/admin.html — админка. Готов адаптировать под ваш бизнес: название, цены, мастера, реальные фото.</div>
+    </div>
+  </div>
+  <div class="footer"><span>ПИОН · салон красоты под ключ · портфолио-кейс</span><span>08 / 08</span></div>
+</section>
+
+</body>
+</html>
