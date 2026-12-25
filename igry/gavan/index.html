@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#081527">
+<link rel="icon" href="data:,">
+<title>Пиратская гавань — idle про флот и шторма</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bubbles" id="bubbles"></div>
+
+<header>
+  <div class="title">
+    <svg class="ticon" viewBox="0 0 24 24"><path d="M3 15h18l-2.5 5h-13z" fill="#7a4a22"/><rect x="11" y="3" width="1.6" height="12" fill="#5d3a1a"/><path d="M12.6 4h7l-7 4z" fill="#f2ead8"/><path d="M12.6 8l6 3.5-6 3z" fill="#e8e0cc"/><circle cx="16" cy="5.6" r="1.5" fill="#111"/></svg>
+    Пиратская гавань
+  </div>
+  <div class="stats">
+    <div class="pill">Золото<b id="pGold">0</b></div>
+    <div class="pill">В секунду<b id="pGps">0</b></div>
+    <div class="pill">Эпоха<b id="pEpoch">1</b></div>
+  </div>
+  <div class="controls">
+    <button class="btn icon" id="rulesBtn" aria-label="Правила"></button>
+    <button class="btn icon" id="soundBtn" aria-label="Звук"></button>
+    <button class="btn icon" id="menuBtn" aria-label="Меню"></button>
+  </div>
+</header>
+
+<main>
+  <section class="stage">
+    <div class="ship-zone" id="shipZone">
+      <svg id="shipSvg" viewBox="0 0 220 190">
+        <defs>
+          <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8a5a2b"/>
+            <stop offset="100%" stop-color="#4d2e12"/>
+          </linearGradient>
+        </defs>
+        <path d="M30 128 Q110 150 190 126 L178 158 Q110 176 44 156 Z" fill="url(#hull)" stroke="#3a2210" stroke-width="2.5"/>
+        <path d="M44 132 Q110 148 176 130" fill="none" stroke="#2a1a0e" stroke-width="2" opacity=".7"/>
+        <rect x="70" y="30" width="4" height="100" fill="#5d3a1a"/>
+        <rect x="140" y="44" width="4" height="86" fill="#5d3a1a"/>
+        <path d="M74 36 h34 v22 l-34 -6 z" fill="#f2ead8" stroke="#c9bda0" stroke-width="1"/>
+        <path d="M74 66 h30 v20 l-30 -5 z" fill="#f2ead8" stroke="#c9bda0" stroke-width="1"/>
+        <path d="M144 50 h26 v20 l-26 -5 z" fill="#f2ead8" stroke="#c9bda0" stroke-width="1"/>
+        <path d="M74 30 h12 v-12 l12 4 -12 4 v4" fill="#141414"/>
+        <circle cx="84" cy="20" r="2.6" fill="#fff"/>
+        <circle cx="88" cy="21.5" r="2.2" fill="#fff"/>
+        <path d="M12 168 Q30 160 48 168 T84 168 T120 168 T156 168 T192 168" fill="none" stroke="#2e6e8e" stroke-width="4" opacity=".55"/>
+        <path d="M20 180 Q40 172 60 180 T100 180 T140 180 T180 180" fill="none" stroke="#1d4e68" stroke-width="3.5" opacity=".5"/>
+      </svg>
+    </div>
+
+    <div class="raid-panel">
+      <button class="btn small raid" id="raidBtn">Рейд в Шторм</button>
+      <div class="track raid-track"><div class="fill raid-fill" id="raidFill"></div></div>
+      <div class="raid-status" id="raidStatus">Флот готов выходить в шторм</div>
+    </div>
+
+    <div class="epoch-panel">
+      <div class="epoch-row">
+        <div class="epoch-info" id="epochInfo">Эпоха №1 · до Сундука Дейви Джонса: 0%</div>
+        <div class="pill mini">Слава<b id="pStars">0</b></div>
+      </div>
+      <div class="track"><div class="fill" id="legendFill"></div></div>
+      <button class="btn small prestige" id="prestigeBtn" disabled>Зарыть клад</button>
+    </div>
+  </section>
+
+  <section class="shop">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-t="ships">Корабли</button>
+      <button class="tab" data-t="tavern">Таверна</button>
+      <button class="tab" data-t="chest">Сундук</button>
+      <button class="tab" data-t="ach">Награды</button>
+    </div>
+    <div class="shop-tools" id="shopTools" hidden>
+      <button class="btn small" id="buy1Btn">×1</button>
+      <button class="btn small" id="buy10Btn">×10</button>
+    </div>
+    <div class="shop-list" id="shopList"></div>
+  </section>
+
+  <div class="save-row"><div class="saved-at" id="savedAt"></div></div>
+</main>
+
+<div class="hint-text">Старая карта: «Клад получит тот, кто поднимет свой флаг над всеми морями».</div>
+
+<div class="overlay" id="overlay">
+  <div class="card" id="cardMenu">
+    <div class="card-title">Пиратская гавань</div>
+    <div class="card-sub" id="menuSub"></div>
+    <div class="card-actions" id="menuActions"></div>
+  </div>
+  <div class="card" id="cardInfo" hidden>
+    <div class="card-title" id="ciTitle"></div>
+    <div class="card-sub" id="ciSub"></div>
+    <div class="card-actions" id="ciActions"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="game.js"></script>
+</body>
+</html>

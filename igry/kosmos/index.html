@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e1e">
+<link rel="icon" href="data:,">
+<title>Звёздный рейд — космический тир</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="room">
+  <div class="tv">
+    <div class="screen-wrap">
+      <canvas id="cv" width="640" height="480"></canvas>
+      <div class="overlay" id="ovStart">
+        <div class="r-card">
+          <div class="r-title">ЗВЁЗДНЫЙ<br>РЕЙД</div>
+          <div class="r-sub">Вертикальный космический тир: волны астероидов, дронов и НЛО. Долетите до босса?</div>
+          <div class="r-rules">
+            <div><span class="sw" style="background:#e8f0f8"></span>Клавиатура: стрелки/WASD — полёт, ПРОБЕЛ — огонь (удерживайте)</div>
+            <div><span class="sw" style="background:#6ee87a"></span>Телефон: слева джойстик, справа кнопка ОГОНЬ; либо просто ведите пальцем — корабль повторит путь, огонь автоматом</div>
+            <div><span class="sw" style="background:#aebfd8"></span>Астероид 10 · Дрон 15 · НЛО 25 · Босс 200, каждая 5-я волна</div>
+            <div><span class="sw" style="background:#f0b020"></span>Капсулы: Д — двойной выстрел, Щ — щит на один удар</div>
+            <div><span class="sw" style="background:#d84a3a"></span>Три корабля. Столкновение или плазма — минус корабль</div>
+          </div>
+          <button class="r-btn" id="btnPlay">СТАРТ</button>
+          <div class="r-best">РЕКОРД: <b id="bestStart">0</b></div>
+        </div>
+      </div>
+      <div class="overlay" id="ovOver" hidden>
+        <div class="r-card">
+          <div class="r-title small">РЕЙД ОКОНЧЕН</div>
+          <div class="r-score" id="ovScore">000000</div>
+          <div class="r-newbest" id="ovNewBest" hidden>НОВЫЙ РЕКОРД!</div>
+          <div class="r-grid">
+            <div class="r-cell"><span>ВОЛНА</span><b id="ovWave">1</b></div>
+            <div class="r-cell"><span>РЕКОРД</span><b id="ovBest">0</b></div>
+          </div>
+          <div class="r-row">
+            <button class="r-btn" id="btnAgain">ЕЩЁ РЕЙД</button>
+            <button class="r-btn gray" id="btnOverMenu">В МЕНЮ</button>
+          </div>
+        </div>
+      </div>
+      <div class="overlay" id="ovPause" hidden>
+        <div class="r-card">
+          <div class="r-title small">ПАУЗА</div>
+          <div class="r-sub">Двигатели на холостом ходу.</div>
+          <div class="r-row">
+            <button class="r-btn" id="btnResume">ПРОДОЛЖИТЬ</button>
+            <button class="r-btn gray" id="btnPauseMenu">В МЕНЮ</button>
+          </div>
+        </div>
+      </div>
+      <div class="scanlines"></div>
+    </div>
+    <div class="tv-bottom">
+      <div class="knob-wrap">
+        <button class="knob" id="knobPause" aria-label="Пауза"><i></i></button>
+        <span>ПАУЗА</span>
+      </div>
+      <div class="brand">ЭЛЕКТРОНИКА<span class="led" id="led"></span></div>
+      <div class="knob-wrap">
+        <button class="knob" id="knobSound" aria-label="Звук"><i></i></button>
+        <span>ЗВУК</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e1e">
+<link rel="icon" href="data:,">
+<title>Собиратель яиц — ретро-ферма</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="room">
+  <div class="tv">
+    <div class="screen-wrap">
+      <canvas id="cv" width="640" height="480"></canvas>
+      <div class="overlay" id="ovStart">
+        <div class="r-card">
+          <div class="r-title">СОБИРАТЕЛЬ<br>ЯИЦ</div>
+          <div class="r-sub">Ретро-ферма: куры несут яйца, они катятся по лоткам двух этажей. Успейте подставить корзину.</div>
+          <div class="r-rules">
+            <div><span class="sw" style="background:#fdfaf2"></span>Каждое яйцо — 10 очков, серия без промахов даёт множитель до x3</div>
+            <div><span class="sw" style="background:#f0b020"></span>Золотое яйцо: +50 очков и +1 жизнь (максимум 3)</div>
+            <div><span class="sw" style="background:#d84a3a"></span>Разбитое яйцо — минус жизнь. Три промаха — смена окончена</div>
+            <div><span class="sw" style="background:#3a4368"></span>Стрелки или WASD, клавиши 1-4; на сенсорном экране коснитесь нужного места</div>
+          </div>
+          <button class="r-btn" id="btnPlay">НА СМЕНУ</button>
+          <div class="r-best">РЕКОРД: <b id="bestStart">0</b></div>
+        </div>
+      </div>
+      <div class="overlay" id="ovOver" hidden>
+        <div class="r-card">
+          <div class="r-title small">СМЕНА ОКОНЧЕНА</div>
+          <div class="r-score" id="ovScore">000000</div>
+          <div class="r-newbest" id="ovNewBest" hidden>НОВЫЙ РЕКОРД!</div>
+          <div class="r-grid">
+            <div class="r-cell"><span>ЯИЦ СОБРАНО</span><b id="ovEggs">0</b></div>
+            <div class="r-cell"><span>РЕКОРД</span><b id="ovBest">0</b></div>
+          </div>
+          <div class="r-row">
+            <button class="r-btn" id="btnAgain">ЕЩЁ СМЕНА</button>
+            <button class="r-btn gray" id="btnOverMenu">В МЕНЮ</button>
+          </div>
+        </div>
+      </div>
+      <div class="overlay" id="ovPause" hidden>
+        <div class="r-card">
+          <div class="r-title small">ПАУЗА</div>
+          <div class="r-sub">Куры подождут. Яйца тоже.</div>
+          <div class="r-row">
+            <button class="r-btn" id="btnResume">ПРОДОЛЖИТЬ</button>
+            <button class="r-btn gray" id="btnPauseMenu">В МЕНЮ</button>
+          </div>
+        </div>
+      </div>
+      <div class="scanlines"></div>
+    </div>
+    <div class="tv-bottom">
+      <div class="knob-wrap">
+        <button class="knob" id="knobPause" aria-label="Пауза"><i></i></button>
+        <span>ПАУЗА</span>
+      </div>
+      <div class="brand">ЭЛЕКТРОНИКА<span class="led" id="led"></span></div>
+      <div class="knob-wrap">
+        <button class="knob" id="knobSound" aria-label="Звук"><i></i></button>
+        <span>ЗВУК</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a1420">
+<link rel="icon" href="data:,">
+<title>Тамагочи — цифровой питомец</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bubbles" id="bubbles"></div>
+
+<header>
+  <div class="title">
+    <svg class="ticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5.6 5.6 0 0 0-8.8-4.5A5.6 5.6 0 0 0 3.2 8.6c0 5.6 8.8 11.4 8.8 11.4s8.8-5.8 8.8-11.4z"/></svg>
+    Тамагочи
+  </div>
+  <div class="stats">
+    <div class="pill">Возраст<b id="pillAge">—</b></div>
+    <div class="pill">Настроение<b id="pillMood">—</b></div>
+    <div class="pill">Стадия<b id="pillStage">—</b></div>
+  </div>
+  <div class="controls">
+    <button class="btn icon" id="rulesBtn" aria-label="Правила"></button>
+    <button class="btn icon" id="soundBtn" aria-label="Звук"></button>
+    <button class="btn icon" id="menuBtn" aria-label="Меню"></button>
+  </div>
+</header>
+
+<main>
+  <div class="pet-card">
+    <div class="pet-name" id="petName">...</div>
+    <div class="pet-scene" id="petScene">
+      <div class="bubble" id="bubble" hidden>Привет!</div>
+      <div class="pet-wrap" id="petWrap">
+        <svg id="petSvg" viewBox="0 0 220 220">
+          <g id="eggG">
+            <ellipse cx="110" cy="122" rx="50" ry="60" fill="#f6f2e8"/>
+            <ellipse cx="92" cy="98" rx="9" ry="11" fill="#e7dfcc"/>
+            <ellipse cx="128" cy="132" rx="7" ry="9" fill="#e7dfcc"/>
+            <ellipse cx="108" cy="158" rx="6" ry="7" fill="#e7dfcc"/>
+          </g>
+          <g id="petG" style="display:none">
+            <ellipse class="ear" cx="70" cy="60" rx="13" ry="21" transform="rotate(-22 70 60)"/>
+            <ellipse class="ear" cx="150" cy="60" rx="13" ry="21" transform="rotate(22 150 60)"/>
+            <ellipse id="body" cx="110" cy="126" rx="57" ry="51"/>
+            <ellipse id="belly" cx="110" cy="142" rx="35" ry="27" fill="#d9f4fa"/>
+            <ellipse cx="76" cy="173" rx="11" ry="6" fill="#4d9aad"/>
+            <ellipse cx="144" cy="173" rx="11" ry="6" fill="#4d9aad"/>
+            <g id="eyesOpen">
+              <circle cx="88" cy="106" r="7.2" fill="#20242b"/>
+              <circle cx="132" cy="106" r="7.2" fill="#20242b"/>
+              <circle cx="90.5" cy="103.4" r="2.3" fill="#fff"/>
+              <circle cx="134.5" cy="103.4" r="2.3" fill="#fff"/>
+            </g>
+            <g id="eyesClosed" style="display:none">
+              <path d="M81 107 q7 5.5 14 0" stroke="#20242b" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M125 107 q7 5.5 14 0" stroke="#20242b" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </g>
+            <ellipse id="cheekL" cx="74" cy="121" rx="7" ry="4.6" fill="#ff9b9b" opacity=".65"/>
+            <ellipse id="cheekR" cx="146" cy="121" rx="7" ry="4.6" fill="#ff9b9b" opacity=".65"/>
+            <path id="mouth" d="M94 132 Q110 144 126 132" stroke="#20242b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <polygon id="crest" points="110,50 99,72 121,72" fill="#ffd76a" style="display:none"/>
+          </g>
+        </svg>
+        <div class="poop-layer" id="poopLayer"></div>
+        <div class="zzz" id="zzz" hidden>Z&nbsp;z&nbsp;z</div>
+      </div>
+    </div>
+    <div class="bars" id="bars">
+      <div class="bar"><span>Сытость</span><div class="track"><div class="fill" id="fHunger"></div></div></div>
+      <div class="bar"><span>Энергия</span><div class="track"><div class="fill" id="fEnergy"></div></div></div>
+      <div class="bar"><span>Веселье</span><div class="track"><div class="fill" id="fFun"></div></div></div>
+      <div class="bar"><span>Чистота</span><div class="track"><div class="fill" id="fHyg"></div></div></div>
+    </div>
+    <div class="actions" id="actions">
+      <button class="btn small" id="feedBtn">Кормить</button>
+      <button class="btn small" id="playBtn">Играть</button>
+      <button class="btn small" id="washBtn">Мыть</button>
+      <button class="btn small" id="sleepBtn">Спать</button>
+      <button class="btn small warn" id="cleanBtn" hidden>Убрать</button>
+      <button class="btn small warn" id="healBtn" hidden>Лечить</button>
+    </div>
+  </div>
+
+  <div class="save-row">
+    <button class="btn small" id="saveFileBtn">Сохранить в файл</button>
+    <button class="btn small" id="loadFileBtn">Загрузить из файла</button>
+    <input type="file" id="fileInput" accept=".json,application/json" hidden>
+    <div class="saved-at" id="savedAt"></div>
+  </div>
+</main>
+
+<div class="hint-text">Питомец живёт в реальном времени: голоден, скучает, спит и иногда... делает свои дела.</div>
+
+<div class="overlay" id="overlay">
+  <div class="card" id="cardMenu">
+    <div class="card-title">Тамагочи</div>
+    <div class="card-sub" id="menuSub"></div>
+    <div class="card-actions" id="menuActions"></div>
+  </div>
+  <div class="card" id="cardInfo" hidden>
+    <div class="card-title" id="ciTitle"></div>
+    <div class="card-sub" id="ciSub"></div>
+    <div class="card-actions" id="ciActions"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="game.js"></script>
+</body>
+</html>

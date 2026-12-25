@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0e15">
+<title>Мини-игры — 15 штук · ВайбКод с Улыбкой</title>
+<meta name="description" content="15 мини-игр в браузере: Поле чудес, Наведи порядок, Бильярд, Морской бой, Словодел, Тамагочи, Снежки, Звёздный рейд и другие. Бесплатно, без установки.">
+<meta property="og:title" content="Мини-игры — 15 штук · ВайбКод с Улыбкой">
+<meta property="og:description" content="15 маленьких игр для паузы: логика, аркады, idle, антистресс и классика. Бесплатно и без установки.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://konstantin202404.github.io/vaibkod-public/igry/">
+<meta property="og:image" content="https://konstantin202404.github.io/vaibkod-public/igry/cover.png">
+<style>
+  :root {
+    --bg: #0b0e15;
+    --panel: #121722;
+    --line: #232c3d;
+    --text: #eef2f8;
+    --muted: #93a0b4;
+    --accent: #7fc3ea;
+    --accent2: #8b93ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(900px 460px at 90% -10%, rgba(139, 147, 255, .16), transparent 60%),
+      radial-gradient(700px 380px at -10% 110%, rgba(127, 195, 234, .10), transparent 55%),
+      var(--bg);
+    padding: 24px 16px 48px;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  .hero {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 22px;
+    padding: 26px 24px; box-shadow: 0 16px 44px rgba(0,0,0,.3);
+  }
+  .eyebrow { margin: 0 0 8px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+  h1 { margin: 0 0 10px; font-size: clamp(26px, 4.5vw, 38px); letter-spacing: -.4px; }
+  .sub { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.55; max-width: 760px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .pill { font-size: 12.5px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: #0f141e; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 18px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+    padding: 16px 16px 14px; display: flex; flex-direction: column;
+    box-shadow: 0 12px 32px rgba(0,0,0,.22);
+  }
+  .tag { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+    color: var(--accent); background: rgba(127, 195, 234, .09); border: 1px solid rgba(127, 195, 234, .2);
+    padding: 4px 9px; border-radius: 999px; margin-bottom: 10px; }
+  .tag.lime { color: #c7e86b; background: rgba(199, 232, 107, .08); border-color: rgba(199, 232, 107, .2); }
+  .tag.pink { color: #ff9fc0; background: rgba(255, 159, 192, .08); border-color: rgba(255, 159, 192, .2); }
+  .tag.gold { color: #ffcf7d; background: rgba(255, 207, 125, .08); border-color: rgba(255, 207, 125, .2); }
+  .card h2 { margin: 0 0 6px; font-size: 19px; letter-spacing: -.2px; }
+  .card p { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; line-height: 1.5; flex: 1; }
+  a.btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 16px;
+    border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14px; color: #0b1220;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+  }
+  a.btn:hover { filter: brightness(1.07); }
+  .note {
+    margin-top: 18px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line);
+    background: rgba(127, 195, 234, .07); color: var(--muted); font-size: 13.5px; line-height: 1.55;
+  }
+  .note b { color: var(--accent); }
+  .back { display: inline-block; margin-top: 18px; color: var(--muted); font-size: 13px; text-decoration: none; }
+  .back:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">ВайбКод с Улыбкой · мини-игры</p>
+    <h1>15 мини-игр для паузы</h1>
+    <p class="sub">Маленькие игры, в которые можно играть прямо в браузере — с телефона и компьютера, без установки и регистрации. Логика, аркады, idle, антистресс и классика. Заходите на пять минут и уходите с улыбкой.</p>
+    <div class="pills">
+      <span class="pill">Бесплатно</span>
+      <span class="pill">Без установки</span>
+      <span class="pill">На телефоне и ПК</span>
+      <span class="pill">Сделано на ВайбКоде</span>
+    </div>
+  </header>
+
+  <section class="grid">
+    <article class="card">
+      <span class="tag">Антистресс</span>
+      <h2>Тихий аквариум</h2>
+      <p>Кормите рыбок, чистите аквариум и наблюдайте за спокойной жизнью под водой. Забота, в которой не нужно спешить.</p>
+      <a class="btn" href="./akvarium/">Играть</a>
+    </article>
+
+    <article class="card">
+      <span class="tag">Аркада · Спорт</span>
+      <h2>Бильярд</h2>
+      <p>Оттяните кий, прицельтесь и забейте все 15 шаров за минимум ударов. Комбо за несколько шаров одним ударом.</p>
+      <a class="btn" href="./billiard/">Играть</a>
+    </article>
+
+    <article class="card">
+      <span class="tag gold">Idle</span>
+      <h2>Пиратская гавань</h2>
+      <p>Idle про флот и шторма: копите золото, нанимайте корабли, зарывайте клады и открывайте новые эпохи.</p>
+      <a class="btn" href="./gavan/">Играть</a>
+    </article>
+
+    <article class="card">
+      <span class="tag pink">Аркада · Тир</span>
+      <h2>Звёздный рейд</h2>
+      <p>Вертикальный космический тир: волны астероидов, дронов и НЛО. Долетите до босса — клавиатура или телефон.</p>
+      <a class="btn" href="./kosmos/">Играть</a>
+    </article>
+
+    <article class="card">
+      <span class="tag">Логика · Пазл</span>
+      <h2>Новогодние блоки</h2>
+      <p>Логический пазл: перетаскивайте фигуры на поле. Заполненные ряды и столбцы сгорают в салюте и приносят очки.</p>
+      <a class="btn" href="./newyear-puzzle/">Играть</a>
+    </article>
+
+    <article class="card">
+      <span class="tag gold">Викторина</span>
+      <h2>Новогоднее Поле чудес</h2>
+      <p>Крутите барабан, открывайте буквы и называйте фразы целиком. Три раунда, два соперника-бота и сова-ведущая.</p>
+      <a class="btn" href="./pole-chudes/">Играть</a>
+    </article>
+
+    <article class="card">
+      <span class="tag">Антистресс · Сортировка</span>
+      <h2>Наведи порядок</h2>
+      <p>Спокойная сортировка: вещи — на место, документы — в архив, мысли — на полочку. Уровни и мягкий звук клика.</p>
+      <a class="btn" href="./poryadok/">Играть</a>
+    </article>
+
+    <article class="card">
+      <span class="tag gold">Idle</span>
+      <h2>Пряничная фабрика</h2>
+      <p>Idle-тайкун: пеките пряники, улучшайте машины, открывайте магию и растите фабрику смену за сменой.</p>
+      <a class="btn" href="./pryaniki/">Играть</a>
+    </article>
+
+    <article class="card">
+      <span class="tag">Антистресс</span>
+      <h2>Пупс-антистресс</h2>
+      <p>Фиджет-песочница: плёнка, слайм и другие приятные штуки, которые так и хочется потрогать.</p>
+      <a class="btn" href="./pups/">Играть</a>
+    </article>
+
+    <article class="card">
+      <span class="tag pink">Классика</span>
+      <h2>Морской бой</h2>
+      <p>Классическая игра против компьютера: расставьте флот, выберите сложность и в бой. Попал — стреляешь ещё раз.</p>
+      <a class="btn" href="./sea-battle/">Играть</a>
+    </article>
+
+    <article class="card">
+      <span class="tag lime">Логика</span>
+      <h2>Сортировочный склад</h2>
+      <p>Логическая сортировка: разберите склад, расставляя коробки по нужным полкам, пока не закончилось время.</p>
+      <a class="btn" href="./sklad/">Играть</a>
+    </article>
+
+    <article class="card">
+      <span class="tag lime">Слова</span>
+      <h2>Словодел</h2>
+      <p>Угадайте слово за 6 попыток: цветные подсказки покажут, какие буквы на месте, а какие есть в слове.</p>
+      <a class="btn" href="./slovodel/">Играть</a>
+    </article>
+
+    <article class="card">
+      <span class="tag pink">Ретро-тир</span>
+      <h2>Снежки в цель</h2>
+      <p>Ретро-тир во дворе: 60 секунд — сбей как можно больше мишеней. Снеговик, подарок и ловушки-ледышки.</p>
+      <a class="btn" href="./snezhki/">Играть</a>
+    </article>
+
+    <article class="card">
+      <span class="tag">Забота · Питомец</span>
+      <h2>Тамагочи</h2>
+      <p>Цифровой питомец в реальном времени: кормите, играйте, мойте, лечите — и следите за настроением.</p>
+      <a class="btn" href="./tamagotchi/">Играть</a>
+    </article>
+
+    <article class="card">
+      <span class="tag pink">Ретро-аркада</span>
+      <h2>Собиратель яиц</h2>
+      <p>Ретро-ферма: куры несут яйца, они катятся по лоткам — успейте подставить корзину и поймать золотые.</p>
+      <a class="btn" href="./yaitsa/">Играть</a>
+    </article>
+  </section>
+
+  <div class="note">
+    <b>Как играть:</b> откройте ссылку на телефоне или компьютере — игра запустится в браузере. Ничего не нужно скачивать и регистрироваться. <b>Ещё:</b> в сообществе «ВайбКод с Улыбкой» есть мини-приложения-триалы для ЗОЖ и спокойствия — вес, давление, глюкоза, дыхание и другие.
+  </div>
+
+  <a class="back" href="../">← Живые сайты под ключ</a>
+</div>
+</body>
+</html>

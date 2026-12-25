@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#081826">
+<link rel="icon" href="data:,">
+<title>Морской бой — игра против компьютера</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bubbles" id="bubbles"></div>
+
+<header>
+  <div class="title">
+    <svg class="ticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><line x1="12" y1="7.2" x2="12" y2="21"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><path d="M7 19.3 5 21.5M17 19.3 19 21.5"/></svg>
+    Морской бой
+  </div>
+  <div class="stats">
+    <div class="pill">Выстрелы<b id="stShots">0</b></div>
+    <div class="pill">Точность<b id="stAcc">—</b></div>
+  </div>
+  <div class="controls">
+    <button class="btn icon" id="rulesBtn" aria-label="Правила"></button>
+    <button class="btn icon" id="soundBtn" aria-label="Звук"></button>
+    <button class="btn icon" id="menuBtn" aria-label="Меню"></button>
+  </div>
+</header>
+
+<div class="tabs" id="tabs">
+  <button class="tab active" id="tabE">Цели</button>
+  <button class="tab" id="tabP">Мой флот</button>
+</div>
+
+<main>
+  <section class="sec sec-enemy" id="secEnemy">
+    <div class="sec-title">Поле противника <span class="fleet" id="fleetE"></span></div>
+    <div class="board enemy" id="boardE"></div>
+  </section>
+  <section class="sec sec-player" id="secPlayer">
+    <div class="sec-title">Ваш флот <span class="fleet" id="fleetP"></span></div>
+    <div class="board player" id="boardP"></div>
+    <div class="dock" id="dock">
+      <div class="ships" id="dockShips"></div>
+      <div class="dock-btns">
+        <button class="btn small" id="rotateBtn">Повернуть</button>
+        <button class="btn small" id="autoBtn">Случайно</button>
+        <button class="btn small" id="clearBtn">Очистить</button>
+        <button class="btn primary small" id="fightBtn" disabled>В бой!</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="status" id="status">Выберите сложность</div>
+<div class="hint-text">Корабли не соприкасаются даже углами. Попал — стреляешь ещё раз.</div>
+
+<div class="overlay" id="overlay">
+  <div class="card" id="cardMenu">
+    <div class="card-title">Морской бой</div>
+    <div class="card-sub">Классический бой 10×10 против компьютера. Расставьте флот, найдите все 10 кораблей противника раньше, чем он найдёт ваши.</div>
+    <div class="diff-list">
+      <button class="diff" data-d="junior"><b>Юнга</b><span>Стреляет наугад — легко</span><i id="recJunior"></i></button>
+      <button class="diff" data-d="sailor"><b>Матрос</b><span>Добивает раненые корабли — средне</span><i id="recSailor"></i></button>
+      <button class="diff" data-d="admiral"><b>Адмирал</b><span>Просчитывает вероятности — сложно</span><i id="recAdmiral"></i></button>
+    </div>
+  </div>
+  <div class="card" id="cardInfo" hidden>
+    <div class="card-title" id="ciTitle"></div>
+    <div class="card-sub" id="ciSub"></div>
+    <div class="card-actions" id="ciActions"></div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

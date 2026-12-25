@@ -1,0 +1,68 @@
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+
+body{
+  --bg-a:#232833;--bg-b:#1a1e29;--bg-c:#12151d;
+  --ink:#f0e8dc;--ink-soft:#9aa2b6;
+  --surface:rgba(255,255,255,.06);--border:rgba(235,225,255,.14);
+  --accent:#e8c98a;
+  --btn-bg:rgba(240,230,255,.08);--btn-border:rgba(235,225,255,.28);--btn-ink:#f2ecff;
+  --card-a:rgba(44,48,62,.97);--card-b:rgba(28,31,42,.97);
+  --shadow:rgba(0,0,0,.5);
+  --toast-bg:rgba(34,37,48,.96);
+}
+
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:radial-gradient(1100px 700px at 50% -10%, var(--bg-a) 0%, var(--bg-b) 48%, var(--bg-c) 100%) fixed;
+  color:var(--ink);
+  min-height:100dvh;
+  display:flex;flex-direction:column;align-items:center;
+  gap:10px;
+  padding:14px 12px 12px;
+  overflow:hidden;
+  user-select:none;-webkit-user-select:none;
+}
+
+header{display:flex;align-items:center;justify-content:center;gap:14px;z-index:10;width:min(680px,96vw)}
+.title{font-weight:900;font-size:clamp(18px,4.4vw,25px);letter-spacing:.4px;display:flex;align-items:center;gap:9px;flex:1}
+.ticon{width:25px;height:25px;color:var(--accent);flex:none}
+.controls{display:flex;gap:8px}
+
+.btn{cursor:pointer;border:none;font-family:inherit;color:var(--btn-ink)}
+.btn.icon{width:40px;height:40px;border-radius:50%;background:var(--btn-bg);border:1px solid var(--btn-border);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.btn.icon:hover{transform:translateY(-1px)}
+.btn.icon svg{width:20px;height:20px}
+.btn.small{background:var(--btn-bg);border:1px solid var(--btn-border);padding:9px 18px;border-radius:999px;font-size:13.5px;font-weight:700;transition:transform .15s}
+.btn.small:hover{transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(180deg,#f7d489,#e0a75c);color:#4a3010;font-weight:800;font-size:16px;padding:12px 30px;border-radius:999px;box-shadow:0 6px 16px rgba(200,150,70,.3)}
+
+main{display:flex;flex-direction:column;align-items:center;gap:10px;z-index:10;width:min(520px,96vw);flex:1;min-height:0}
+
+.scene-wrap{
+  position:relative;flex:1;width:100%;min-height:300px;
+  border-radius:20px;
+  border:1px solid var(--border);
+  box-shadow:0 16px 40px var(--shadow), inset 0 0 0 1px rgba(255,255,255,.03);
+  overflow:hidden;
+  background:#191d27;
+}
+.scene-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
+
+.overlay{position:fixed;inset:0;background:rgba(8,10,14,.62);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50;opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay.show{opacity:1;pointer-events:auto}
+.card{width:min(460px,94vw);max-height:86dvh;overflow:auto;background:linear-gradient(180deg,var(--card-a),var(--card-b));border:1px solid var(--border);border-radius:20px;padding:24px 22px;box-shadow:0 24px 60px var(--shadow);transform:translateY(10px);transition:transform .3s}
+.overlay.show .card{transform:none}
+.card-title{font-size:22px;font-weight:900;letter-spacing:.3px;margin-bottom:10px;color:var(--accent)}
+.card-sub{font-size:13.5px;line-height:1.55;color:var(--ink-soft)}
+.card-sub b{color:var(--accent)}
+.card-stars{display:flex;gap:8px;justify-content:center;margin:12px 0 4px}
+.card-stars svg{width:34px;height:34px;opacity:.22}
+.card-stars svg.on{opacity:1;color:#f0b020;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}
+.card-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;justify-content:center}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);background:var(--toast-bg);color:#f2ead9;border:1px solid rgba(255,235,200,.2);border-radius:12px;padding:10px 18px;font-size:13.5px;font-weight:600;letter-spacing:.2px;box-shadow:0 10px 30px var(--shadow);opacity:0;pointer-events:none;transition:opacity .3s, transform .3s;z-index:60;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.rule-list b{color:var(--accent)}
+.rule-list b::before{content:"";display:block;height:10px}

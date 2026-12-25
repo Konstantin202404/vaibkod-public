@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#14171f">
+<link rel="icon" href="data:,">
+<title>Пупс-антистресс — фиджит-песочница</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="title">
+    <svg class="ticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 0 7 3 7 7 0 2-.6 3.4-1.6 4.6.9.7 1.6 1.8 1.6 3.4 0 .8-.7 1.5-1.5 1.5h-11c-.8 0-1.5-.7-1.5-1.5 0-1.6.7-2.7 1.6-3.4C5.6 13.4 5 12 5 10c0-4 3-7 7-7z"/><path d="M9.5 10.5h.01M14.5 10.5h.01"/><path d="M10 14c1.2 1 2.8 1 4 0"/></svg>
+    Пупс-антистресс
+  </div>
+  <div class="controls">
+    <button class="btn icon" id="soundBtn" aria-label="Звук"></button>
+  </div>
+</header>
+
+<main>
+  <div class="scene-wrap" id="sceneWrap">
+    <canvas id="cv"></canvas>
+    <div class="chips" id="chips"></div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-scene="film">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="7" cy="8" r="3.4"/><circle cx="15" cy="7" r="2.6"/><circle cx="10" cy="15" r="2.8"/><circle cx="17" cy="14" r="3.2"/><path d="M4 19.5c2-1.2 4-1.8 8-1.8s6 .6 8 1.8"/></svg>
+      Плёнка
+    </button>
+    <button class="tab" data-scene="slime">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 17c-2-2-2-6 0-8s6-2 8 0c1.5 1.5 4 1.5 5-.5"/><ellipse cx="10" cy="15" rx="6" ry="4.5"/></svg>
+      Слайм
+    </button>
+  </nav>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="card" id="cardMain">
+    <div class="card-title" id="cmTitle"></div>
+    <div class="card-sub" id="cmSub"></div>
+    <div class="card-grid" id="cmGrid"></div>
+    <div class="card-actions" id="cmActions"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="game.js"></script>
+</body>
+</html>
