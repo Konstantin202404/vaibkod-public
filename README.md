@@ -15,7 +15,8 @@
 - Дыши: https://konstantin202404.github.io/vaibkod-public/ds/
 - Поле чудес (мини-игра): https://konstantin202404.github.io/vaibkod-public/pole-chudes/
 - Наведи порядок (мини-игра): https://konstantin202404.github.io/vaibkod-public/navedi-poryadok/
-- Портфолио (сайты под ключ): https://konstantin202404.github.io/vaibkod-public/portfolio/
+- Сайты под ключ (живые демо лендингов): https://konstantin202404.github.io/vaibkod-public/sayty/
+- Портфолио кейсов: https://konstantin202404.github.io/vaibkod-public/sayty/portfolio/
 - QR: папка `qr/`
 - Слайды карусели для ВК: папка `carousel/`
 
@@ -44,8 +45,11 @@ vaibkod-public/
     dyshi-trial/
   pole-chudes/
   navedi-poryadok/
-  portfolio/
-    volna/ glyanets/ topor/ pion/
+  sayty/
+    index.html          ← живые демо лендингов (кнопки/запись/админка)
+    volna/ glyanets/ topor/ pion/   ← сами лендинги (dist)
+    portfolio/          ← кейсы с описанием, скринами и PDF
+  portfolio/            ← редирект на sayty/
   carousel/
   qr/
   w/ bp/ pn/ bm/ g/ rb/ ds/ all/

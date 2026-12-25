@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0e15">
+<title>Сайты под ключ — потыкайте вживую · ВайбКод с Улыбкой</title>
+<meta name="description" content="Живые демо четырёх сайтов под ключ: спа-пространство ВОЛНА, студия маникюра ГЛЯНЕЦ, барбершоп ТОПОР, салон красоты ПИОН. Онлайн-самозапись и админка — можно нажать всё самому.">
+<meta property="og:title" content="Сайты под ключ — 4 живых демо: ВОЛНА · ГЛЯНЕЦ · ТОПОР · ПИОН">
+<meta property="og:description" content="Откройте лендинг, запишитесь за 30 секунд и загляните в админку. Всё работает прямо в браузере.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://konstantin202404.github.io/vaibkod-public/sayty/">
+<meta property="og:image" content="https://konstantin202404.github.io/vaibkod-public/sayty/portfolio/volna/screens/hero.jpg">
+<style>
+  :root {
+    --bg: #0b0e15;
+    --panel: #121722;
+    --line: #232c3d;
+    --text: #eef2f8;
+    --muted: #93a0b4;
+    --accent: #7fc3ea;
+    --accent2: #8b93ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(900px 460px at 90% -10%, rgba(139, 147, 255, .16), transparent 60%),
+      radial-gradient(700px 380px at -10% 110%, rgba(127, 195, 234, .10), transparent 55%),
+      var(--bg);
+    padding: 24px 16px 48px;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  .hero {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 22px;
+    padding: 26px 24px; box-shadow: 0 16px 44px rgba(0,0,0,.3);
+  }
+  .eyebrow { margin: 0 0 8px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+  h1 { margin: 0 0 10px; font-size: clamp(26px, 4.5vw, 38px); letter-spacing: -.4px; }
+  .sub { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.55; max-width: 760px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .pill { font-size: 12.5px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: #0f141e; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-top: 18px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+    display: flex; flex-direction: column; box-shadow: 0 14px 40px rgba(0,0,0,.25);
+  }
+  .shot { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; background: #0f141e; border-bottom: 1px solid var(--line); }
+  .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+  .card h2 { margin: 0 0 4px; font-size: 19px; }
+  .card .tag { font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+  .card p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .creds { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+  .creds b { color: var(--text); background: #0f141e; border: 1px solid var(--line); border-radius: 8px; padding: 2px 7px; font-weight: 700; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+  a.btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 15px;
+    border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 13.5px; color: #0b1220;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+  }
+  a.btn.ghost { background: #0f141e; color: var(--text); border: 1px solid var(--line); font-weight: 600; }
+  a.btn:hover { filter: brightness(1.07); }
+  .how {
+    margin-top: 18px; padding: 18px 20px; border-radius: 18px; border: 1px solid var(--line);
+    background: var(--panel);
+  }
+  .how h2 { margin: 0 0 10px; font-size: 18px; }
+  .steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+  .steps b { color: var(--text); }
+  .note {
+    margin-top: 14px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line);
+    background: rgba(127, 195, 234, .07); color: var(--muted); font-size: 13.5px; line-height: 1.55;
+  }
+  .note b { color: var(--accent); }
+  .cta { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .back { color: var(--muted); font-size: 13.5px; text-decoration: none; }
+  .back:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">ВайбКод с Улыбкой · сайты под ключ</p>
+    <h1>Потыкайте вживую: 4 сайта под ключ</h1>
+    <p class="sub">Живые демо лендингов для сферы услуг: спа, маникюр, барбершоп и салон красоты. Откройте лендинг, нажмите «Записаться», пройдите самозапись за 30 секунд — и загляните в админку, где эта заявка уже ждёт. Всё работает прямо в браузере, без установки.</p>
+    <div class="pills">
+      <span class="pill">Онлайн-самозапись 24/7</span>
+      <span class="pill">Админка с расписанием</span>
+      <span class="pill">Демо admin / пароль внутри</span>
+      <span class="pill">Адаптив под телефон</span>
+      <span class="pill">Сделано на ВайбКоде</span>
+    </div>
+  </header>
+
+  <section class="grid">
+    <article class="card">
+      <img class="shot" src="./portfolio/volna/screens/hero.jpg" alt="ВОЛНА — спа-пространство" loading="lazy">
+      <div class="card-body">
+        <p class="tag">Спа-пространство</p>
+        <h2>ВОЛНА</h2>
+        <p>Liquid-эстетика 2027: тёмный океан, мятный аква, коралл и песок. 6 услуг, 3 мастера, самозапись в 4 шага, админка с санитарными днями.</p>
+        <p class="creds">Демо-админка: <b>admin</b> / <b>volna</b></p>
+        <div class="actions">
+          <a class="btn" href="./volna/">Открыть лендинг</a>
+          <a class="btn ghost" href="./volna/admin.html">Админка</a>
+          <a class="btn ghost" href="./portfolio/volna/">Кейс</a>
+          <a class="btn ghost" href="./portfolio/volna/volna-spa-case.pdf">PDF</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="shot" src="./portfolio/glyanets/screens/hero.jpg" alt="ГЛЯНЕЦ — студия маникюра" loading="lazy">
+      <div class="card-body">
+        <p class="tag">Студия маникюра</p>
+        <h2>ГЛЯНЕЦ</h2>
+        <p>Глянец, хром и acid-lime. Самозапись в 3 шага с календарём на 14 дней, живые слоты по 30 минут, админка мастера с блокировками.</p>
+        <p class="creds">Демо-админка: <b>admin</b> / <b>gloss</b></p>
+        <div class="actions">
+          <a class="btn" href="./glyanets/">Открыть лендинг</a>
+          <a class="btn ghost" href="./glyanets/admin.html">Админка</a>
+          <a class="btn ghost" href="./portfolio/glyanets/">Кейс</a>
+          <a class="btn ghost" href="./portfolio/glyanets/glyanets-manicure-case.pdf">PDF</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="shot" src="./portfolio/topor/screens/hero.jpg" alt="ТОПОР — барбершоп" loading="lazy">
+      <div class="card-body">
+        <p class="tag">Барбершоп</p>
+        <h2>ТОПОР</h2>
+        <p>Тёмный editorial-лендинг: плакатная типографика, услуги с ценами, портфолио работ. Самозапись в 4 шага и гибкое расписание барберов.</p>
+        <p class="creds">Демо-админка: <b>admin</b> / <b>topor</b></p>
+        <div class="actions">
+          <a class="btn" href="./topor/">Открыть лендинг</a>
+          <a class="btn ghost" href="./topor/admin.html">Админка</a>
+          <a class="btn ghost" href="./portfolio/topor/">Кейс</a>
+          <a class="btn ghost" href="./portfolio/topor/topor-barbershop-case.pdf">PDF</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="shot" src="./portfolio/pion/screens/hero.jpg" alt="ПИОН — салон красоты" loading="lazy">
+      <div class="card-body">
+        <p class="tag">Салон красоты</p>
+        <h2>ПИОН</h2>
+        <p>Нежная женственная эстетика: крем, blush-розовый и шампань-золото, сериф Cormorant и арочные рамки. Самозапись в 4 шага, 3 мастера, админка.</p>
+        <p class="creds">Демо-админка: <b>admin</b> / <b>pion</b></p>
+        <div class="actions">
+          <a class="btn" href="./pion/">Открыть лендинг</a>
+          <a class="btn ghost" href="./pion/admin.html">Админка</a>
+          <a class="btn ghost" href="./portfolio/pion/">Кейс</a>
+          <a class="btn ghost" href="./portfolio/pion/pion-beauty-case.pdf">PDF</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="how">
+    <h2>Как потыкать (2 минуты)</h2>
+    <ol class="steps">
+      <li><b>Откройте лендинг</b> и прокрутите до услуг: цены, мастера, работы, отзывы.</li>
+      <li><b>Нажмите «Записаться»</b> — выберите услугу, мастера, дату и время. Запись появится в разделе «Мои записи».</li>
+      <li><b>Откройте «Админка»</b> и войдите (логин и пароль — на карточке). Заявка уже ждёт на дашборде, её можно подтвердить, перенести или отменить.</li>
+      <li><b>Загляните в «Расписание»</b>: выходной, блокировка или санитарный день — и лендинг сразу перестанет показывать эти слоты.</li>
+    </ol>
+    <div class="note">
+      <b>Важно:</b> это демо — данные хранятся только в вашем браузере (localStorage). Открывайте лендинг и админку в одном браузере и в одном окне, тогда заявки будут видны друг другу. Сбросить демо можно в настройках админки или очисткой данных сайта.
+    </div>
+  </section>
+
+  <div class="cta">
+    <a class="btn" href="./portfolio/">Кейсы с описанием и скриншотами</a>
+    <span class="back">Нужен такой же сайт под свой бизнес? Напишите в сообщения сообщества <a class="back" href="https://vk.ru/club238639880" style="text-decoration:underline">«ВайбКод с Улыбкой»</a> слово «сайт».</span>
+  </div>
+</div>
+</body>
+</html>
