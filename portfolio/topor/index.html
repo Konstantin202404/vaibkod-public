@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<title>ТОПОР — барбершоп под ключ · портфолио-кейс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  :root {
+    --coal-950: #0a0a0b; --coal-900: #101012; --coal-850: #141416; --coal-800: #17171a;
+    --line: rgba(255,255,255,.1); --line-soft: rgba(255,255,255,.06);
+    --brass: #c9a227; --brass-300: #e6ca87; --bone: #f3f0e8; --muted: #938c7d; --dim: #69645a;
+  }
+  html, body { margin: 0; padding: 0; background: #0a0a0b; }
+  body { font-family: Inter, Arial, sans-serif; color: var(--bone); }
+  .page {
+    width: 297mm; height: 210mm; position: relative; overflow: hidden;
+    background: var(--coal-950); color: var(--bone);
+    padding: 11mm 13mm 9mm; display: flex; flex-direction: column;
+    page-break-after: always; break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .page::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(120% 90% at 100% 0%, rgba(201,162,39,.06), transparent 55%);
+  }
+
+  /* ---------- shared ---------- */
+  .topbar { position: relative; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4mm; }
+  .brand { display: flex; align-items: center; gap: 2.4mm; }
+  .mark { width: 7.5mm; height: 7.5mm; display: block; }
+  .brand-name { font-family: Oswald, sans-serif; font-weight: 600; font-size: 12pt; letter-spacing: .14em; text-transform: uppercase; }
+  .brand-sub { font-size: 6.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); margin-left: 1mm; }
+  .sec { font-size: 7pt; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--brass-300); }
+
+  h2 { font-family: Oswald, sans-serif; font-weight: 600; font-size: 20pt; line-height: 1.08; text-transform: uppercase; margin: 0 0 4.5mm; max-width: 235mm; letter-spacing: .01em; }
+  h2 .brass, .brass { color: var(--brass-300); }
+  p { margin: 0; font-size: 9.2pt; line-height: 1.5; color: #cfc9bb; }
+
+  .footer { position: relative; display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 3mm; font-size: 6.8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+  .content { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+  ul.dash { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2.4mm; }
+  ul.dash li { position: relative; padding-left: 5mm; font-size: 8.6pt; line-height: 1.42; color: #d8d3c7; }
+  ul.dash li::before { content: ""; position: absolute; left: 0; top: 1.55mm; width: 1.5mm; height: 1.5mm; background: var(--brass); transform: rotate(45deg); }
+  ul.dash li b { color: var(--bone); font-weight: 600; }
+
+  .shot { border-radius: 3.2mm; border: 1px solid var(--line); overflow: hidden; background: var(--coal-850); box-shadow: 0 5mm 14mm rgba(0,0,0,.45); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot.cover-fit { height: 100%; }
+  .shot.cover-fit img { height: 100%; object-fit: cover; object-position: top; }
+  .cap { margin-top: 1.8mm; font-size: 7pt; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+
+  .card { background: var(--coal-900); border: 1px solid var(--line); border-radius: 3.6mm; padding: 4.6mm 5mm; }
+  .num { font-family: Oswald, sans-serif; font-weight: 600; font-size: 16pt; color: var(--brass); line-height: 1; }
+  .card h3 { font-family: Oswald, sans-serif; font-weight: 600; font-size: 13pt; text-transform: uppercase; letter-spacing: .04em; margin: 2.4mm 0 1.6mm; }
+  .card p { font-size: 8.4pt; line-height: 1.45; color: #b9b2a4; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 2mm; }
+  .chip { display: inline-block; border: 1px solid var(--line); border-radius: 99mm; padding: 1.4mm 3.4mm; font-size: 7.6pt; font-weight: 500; letter-spacing: .04em; color: #d8d3c7; }
+  .chip.solid { background: var(--brass); border-color: var(--brass); color: var(--coal-950); font-weight: 600; }
+
+  /* ---------- cover ---------- */
+  .cover { padding: 13mm 0 0 14mm; flex-direction: row; }
+  .cover::before { right: -40mm; top: -50mm; left: auto; width: 230mm; height: 230mm; background: radial-gradient(circle, rgba(201,162,39,.22), rgba(201,162,39,.05) 45%, transparent 62%); }
+  .cover-left { position: relative; width: 113mm; display: flex; flex-direction: column; padding-bottom: 12mm; }
+  .cover-left .brand { margin-bottom: 16mm; }
+  .cover-left .brand-name { font-size: 15pt; }
+  .eyebrow { font-size: 7.6pt; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--brass-300); margin-bottom: 4mm; }
+  .cover h1 { font-family: Oswald, sans-serif; font-weight: 700; font-size: 50pt; line-height: .98; text-transform: uppercase; margin: 0 0 6mm; letter-spacing: .005em; }
+  .cover .lead { font-size: 10.5pt; line-height: 1.5; color: #cfc9bb; max-width: 100mm; margin-bottom: 7mm; }
+  .cover .chips { margin-bottom: auto; }
+  .cover-meta { display: flex; gap: 10mm; padding-top: 4mm; border-top: 1px solid var(--line); }
+  .cover-meta .k { display: block; font-size: 6.6pt; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); margin-bottom: 1mm; }
+  .cover-meta .v { font-family: Oswald, sans-serif; font-size: 11.5pt; font-weight: 500; color: var(--bone); letter-spacing: .03em; }
+  .cover-right { position: relative; flex: 1; padding: 16mm 12mm 12mm 6mm; display: flex; align-items: center; }
+  .cover-shot { width: 100%; transform: rotate(-1.4deg); border-radius: 4mm; }
+  .float-pill { position: absolute; left: 1mm; bottom: 26mm; background: var(--brass); color: var(--coal-950); font-weight: 700; font-size: 8pt; letter-spacing: .05em; padding: 2.2mm 4.2mm; border-radius: 99mm; box-shadow: 0 3mm 9mm rgba(0,0,0,.5); }
+
+  /* ---------- page 2 ---------- */
+  .p2-grid { display: flex; gap: 9mm; align-items: stretch; }
+  .p2-left { width: 82mm; flex-shrink: 0; }
+  .p2-left .k { font-size: 7pt; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--brass-300); margin-bottom: 2mm; }
+  .p2-left p { margin-bottom: 4mm; }
+  .p2-cards { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .metrics { margin-top: auto; display: flex; flex-wrap: wrap; gap: 2.4mm 0; border-top: 1px solid var(--line); padding-top: 4mm; font-family: Oswald, sans-serif; font-size: 11.5pt; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--bone); }
+  .metrics span { white-space: nowrap; }
+  .metrics span + span::before { content: "·"; color: var(--brass); margin: 0 3.4mm; }
+
+  /* ---------- page 3 landing ---------- */
+  .p3-top { display: flex; gap: 7mm; }
+  .p3-shot { width: 168mm; flex-shrink: 0; }
+  .p3-side { flex: 1; min-width: 0; }
+  .p3-side .k { font-size: 7pt; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--brass-300); margin-bottom: 2.4mm; }
+  .p3-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 4.5mm; }
+  .p3-thumbs .shot { height: 30mm; }
+  .p3-thumbs .shot img { height: 100%; object-fit: cover; object-position: top; }
+
+  /* ---------- page 4 booking ---------- */
+  .p4-top { display: flex; gap: 7mm; }
+  .p4-shot { width: 127mm; flex-shrink: 0; }
+  .p4-side { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .p4-side .k { font-size: 7pt; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--brass-300); margin-bottom: 2.4mm; }
+  .p4-steps { display: flex; align-items: center; gap: 1.6mm; margin-bottom: 4mm; flex-wrap: wrap; }
+  .p4-steps .st { display: inline-flex; align-items: center; gap: 1.4mm; border: 1px solid var(--line); border-radius: 99mm; padding: 1.2mm 2.8mm; font-size: 7.2pt; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--bone); }
+  .p4-steps .st i { font-style: normal; color: var(--brass-300); }
+  .p4-steps .arr { color: var(--dim); font-size: 9pt; }
+  .p4-bottom { display: flex; gap: 6mm; margin-top: 4.5mm; align-items: stretch; }
+  .p4-success { width: 88mm; flex-shrink: 0; }
+  .p4-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .p4-mine { width: 118mm; }
+  .p4-phone { width: 36mm; flex-shrink: 0; text-align: center; }
+  .p4-phone .shot { height: 68mm; margin: 0 auto; width: 30mm; border-radius: 4mm; }
+  .p4-phone .shot img { height: 100%; object-fit: cover; object-position: top; }
+
+  /* ---------- page 5 admin ---------- */
+  .p5-row { display: flex; gap: 5mm; }
+  .p5-row .shot { height: 90mm; flex: 1; min-width: 0; }
+  .p5-row .shot img { height: 100%; object-fit: cover; object-position: top; }
+  .p5-row .cap { display: flex; justify-content: space-between; }
+  .p5-feats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 4.5mm; }
+  .p5-feats .card { padding: 3.6mm 4mm; }
+  .p5-feats .card h3 { font-size: 10.5pt; margin: 1.6mm 0 1mm; }
+  .p5-feats .card p { font-size: 7.8pt; }
+
+  /* ---------- page 6 schedule ---------- */
+  .p6-row { display: flex; gap: 7mm; }
+  .p6-left { width: 122mm; flex-shrink: 0; display: flex; flex-direction: column; gap: 4mm; }
+  .p6-right { flex: 1; min-width: 0; }
+  .p6-right .k { font-size: 7pt; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--brass-300); margin-bottom: 2.6mm; }
+  .p6-feat { display: flex; gap: 3.4mm; padding: 2.8mm 0; border-bottom: 1px solid var(--line-soft); }
+  .p6-feat:first-of-type { border-top: 1px solid var(--line-soft); }
+  .p6-feat .fi { font-family: Oswald, sans-serif; font-weight: 600; font-size: 13pt; color: var(--brass); width: 9mm; flex-shrink: 0; line-height: 1.1; }
+  .p6-feat h4 { margin: 0 0 .8mm; font-size: 9.6pt; font-weight: 600; color: var(--bone); }
+  .p6-feat p { font-size: 8.1pt; line-height: 1.4; color: #b9b2a4; }
+  .p6-note { margin-top: 3.4mm; border: 1px solid rgba(201,162,39,.35); background: rgba(201,162,39,.07); border-radius: 3mm; padding: 3mm 3.6mm; font-size: 8.2pt; line-height: 1.45; color: #dcd6c8; }
+  .p6-note b { color: var(--brass-300); }
+
+  /* ---------- page 7 tech ---------- */
+  .p7-cols { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 5mm; }
+  .p7-cols .card { padding: 4.4mm 4.8mm; }
+  .p7-cols .card h3 { margin-top: 0; font-size: 12.5pt; }
+  .p7-cols ul.dash { gap: 1.9mm; }
+  .p7-cols ul.dash li { font-size: 8.1pt; padding-left: 4.4mm; }
+  .p7-stack { display: flex; flex-wrap: wrap; gap: 1.8mm; }
+  .p7-demo { margin-top: auto; display: flex; gap: 5mm; align-items: center; border: 1px solid rgba(201,162,39,.4); background: rgba(201,162,39,.08); border-radius: 3.6mm; padding: 4.4mm 5mm; }
+  .p7-demo .mark { width: 12mm; height: 12mm; }
+  .p7-demo .k { font-size: 6.8pt; letter-spacing: .2em; text-transform: uppercase; color: var(--brass-300); margin-bottom: 1mm; }
+  .p7-demo .big { font-family: Oswald, sans-serif; font-size: 15pt; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+  .p7-demo .txt { font-size: 8.4pt; line-height: 1.45; color: #d8d3c7; }
+  .p7-demo .sep { width: 1px; align-self: stretch; background: var(--line); }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. COVER ============ -->
+<section class="page cover">
+  <div class="cover-left">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#c9a227"/><g fill="#101012" transform="rotate(38 50 50)"><path d="M46 16h8v30h-8z"/><path d="M28 22c14-8 30-8 44 0v14c-6-5-13-7-22-7s-16 2-22 7z"/><path d="M47 46h6v38h-6z"/></g></svg>
+      <span class="brand-name">Топор</span>
+      <span class="brand-sub">· портфолио</span>
+    </div>
+    <div class="eyebrow">Веб-разработка · кейс · 2026</div>
+    <h1>Барбершоп<br><span class="brass">под ключ</span></h1>
+    <p class="lead">Тёмный editorial-лендинг с онлайн-самозаписью и админ-панелью: клиент бронирует сам, барбер управляет заявками и расписанием.</p>
+    <div class="chips">
+      <span class="chip solid">Лендинг</span>
+      <span class="chip">Онлайн-самозапись</span>
+      <span class="chip">Админка</span>
+    </div>
+    <div class="cover-meta">
+      <div><span class="k">Демо-доступ</span><span class="v">admin / topor</span></div>
+      <div><span class="k">Стек</span><span class="v">React 19 · Vite · Tailwind CSS</span></div>
+    </div>
+  </div>
+  <div class="cover-right">
+    <div class="shot cover-shot"><img src="screens/hero.jpg" alt="Лендинг барбершопа ТОПОР" /></div>
+    <div class="float-pill">● Онлайн-запись 24/7</div>
+  </div>
+</section>
+
+<!-- ============ 2. ЗАДАЧА И РЕШЕНИЕ ============ -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#c9a227"/><g fill="#101012" transform="rotate(38 50 50)"><path d="M46 16h8v30h-8z"/><path d="M28 22c14-8 30-8 44 0v14c-6-5-13-7-22-7s-16 2-22 7z"/><path d="M47 46h6v38h-6z"/></g></svg>
+      <span class="brand-name">Топор</span><span class="brand-sub">· кейс</span>
+    </div>
+    <span class="sec">01 · Задача и решение</span>
+  </div>
+  <div class="content">
+    <h2>Сайт, который записывает,<br>и админка, которая <span class="brass">всё держит</span></h2>
+    <div class="p2-grid">
+      <div class="p2-left">
+        <div class="k">Задача</div>
+        <p>Небольшому барбершопу нужны записи без телефонных звонков: клиент хочет выбрать услугу, мастера и время за минуту — с телефона. Барберу — видеть заявки, статусы и управлять расписанием.</p>
+        <ul class="dash">
+          <li><b>Клиенту</b> — записаться за 4 шага, без звонков и переписок</li>
+          <li><b>Барберу</b> — заявки со статусами, загрузка, свободные окна</li>
+          <li><b>Салону</b> — продающий сайт и меньше упущенных записей</li>
+        </ul>
+      </div>
+      <div class="p2-cards">
+        <div class="card">
+          <div class="num">01</div>
+          <h3>Лендинг</h3>
+          <p>Тёмный editorial-стиль: hero, услуги с ценами, мастера, портфолио работ, отзывы, контакты с картой и VK / MAX.</p>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h3>Самозапись</h3>
+          <p>Услуга → мастер → дата и время → контакты. Слоты по 30 минут считаются по длительности и занятости мастера.</p>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h3>Админка</h3>
+          <p>Дашборд, журнал заявок со статусами, ручная запись и гибкое расписание: выходные мастеров, блокировки, санитарные дни.</p>
+        </div>
+      </div>
+    </div>
+    <div class="metrics">
+      <span>6 услуг</span><span>3 мастера</span><span>4 шага записи</span><span>14 дней календаря</span><span>слоты по 30 минут</span><span>4 раздела админки</span>
+    </div>
+  </div>
+  <div class="footer"><span>ТОПОР · барбершоп под ключ</span><span>02 / 07</span></div>
+</section>
+
+<!-- ============ 3. ЛЕНДИНГ ============ -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#c9a227"/><g fill="#101012" transform="rotate(38 50 50)"><path d="M46 16h8v30h-8z"/><path d="M28 22c14-8 30-8 44 0v14c-6-5-13-7-22-7s-16 2-22 7z"/><path d="M47 46h6v38h-6z"/></g></svg>
+      <span class="brand-name">Топор</span><span class="brand-sub">· кейс</span>
+    </div>
+    <span class="sec">02 · Лендинг</span>
+  </div>
+  <div class="content">
+    <h2>Тёмный editorial-стиль,<br>который <span class="brass">продаёт услугу</span></h2>
+    <div class="p3-top">
+      <div class="shot p3-shot"><img src="screens/hero.jpg" alt="Hero лендинга" /></div>
+      <div class="p3-side">
+        <div class="k">Что на странице</div>
+        <ul class="dash">
+          <li><b>Hero</b> с крупной плакатной типографикой, статистикой и кнопкой записи</li>
+          <li><b>Услуги и цены</b> — 6 позиций с длительностью, кнопка «Записаться» в каждой</li>
+          <li><b>Мастера</b> — карточки с фото, специализациями и записью к конкретному барберу</li>
+          <li><b>Портфолио и отзывы</b> — галерея работ и мнения клиентов</li>
+          <li><b>Контакты</b> — адрес, часы, телефон, карта, соцсети VK и MAX</li>
+        </ul>
+      </div>
+    </div>
+    <div class="p3-thumbs">
+      <div>
+        <div class="shot"><img src="screens/services.jpg" alt="Услуги" /></div>
+        <div class="cap">Услуги и цены</div>
+      </div>
+      <div>
+        <div class="shot"><img src="screens/masters.jpg" alt="Мастера" /></div>
+        <div class="cap">Мастера</div>
+      </div>
+      <div>
+        <div class="shot"><img src="screens/works.jpg" alt="Работы" /></div>
+        <div class="cap">Портфолио работ</div>
+      </div>
+      <div>
+        <div class="shot"><img src="screens/reviews.jpg" alt="Отзывы" /></div>
+        <div class="cap">Отзывы</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>ТОПОР · барбершоп под ключ</span><span>03 / 07</span></div>
+</section>
+
+<!-- ============ 4. САМОЗАПИСЬ ============ -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#c9a227"/><g fill="#101012" transform="rotate(38 50 50)"><path d="M46 16h8v30h-8z"/><path d="M28 22c14-8 30-8 44 0v14c-6-5-13-7-22-7s-16 2-22 7z"/><path d="M47 46h6v38h-6z"/></g></svg>
+      <span class="brand-name">Топор</span><span class="brand-sub">· кейс</span>
+    </div>
+    <span class="sec">03 · Онлайн-самозапись</span>
+  </div>
+  <div class="content">
+    <h2>Клиент записывается сам —<br><span class="brass">за 4 шага</span></h2>
+    <div class="p4-top">
+      <div class="shot p4-shot"><img src="screens/booking-step3.jpg" alt="Шаг 3 — выбор даты и времени" /></div>
+      <div class="p4-side">
+        <div class="p4-steps">
+          <span class="st"><i>01</i> Услуга</span><span class="arr">→</span>
+          <span class="st"><i>02</i> Мастер</span><span class="arr">→</span>
+          <span class="st"><i>03</i> Время</span><span class="arr">→</span>
+          <span class="st"><i>04</i> Данные</span>
+        </div>
+        <div class="k">Как это работает</div>
+        <ul class="dash">
+          <li>Календарь на <b>14 дней</b>, слоты каждые <b>30 минут</b> с 10:00 до 21:00</li>
+          <li>Занятые окна скрываются с учётом <b>длительности услуги</b> и занятости мастера</li>
+          <li>Режим <b>«Любой свободный»</b> — система сама подбирает свободного барбера</li>
+          <li>Выходные мастеров, блокировки и санитарные дни сразу видны в календаре</li>
+          <li>После записи — карточка подтверждения и раздел <b>«Мои записи»</b> с отменой</li>
+        </ul>
+      </div>
+    </div>
+    <div class="p4-bottom">
+      <div class="shot p4-success"><img src="screens/booking-success.jpg" alt="Подтверждение записи" /></div>
+      <div class="p4-mid">
+        <div>
+          <div class="cap" style="margin-top:0">Подтверждение записи</div>
+          <p style="margin-top:1.6mm">Клиент сразу видит итог: услуга, мастер, дата, время и длительность.</p>
+        </div>
+        <div>
+          <div class="cap" style="margin-bottom:1.6mm">«Мои записи» на лендинге</div>
+          <div class="shot p4-mine"><img src="screens/booking-mine.jpg" alt="Мои записи" /></div>
+        </div>
+      </div>
+      <div class="p4-phone">
+        <div class="shot"><img src="screens/mobile-booking.jpg" alt="Самозапись на телефоне" /></div>
+        <div class="cap">Мобильно</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>ТОПОР · барбершоп под ключ</span><span>04 / 07</span></div>
+</section>
+
+<!-- ============ 5. АДМИНКА ============ -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#c9a227"/><g fill="#101012" transform="rotate(38 50 50)"><path d="M46 16h8v30h-8z"/><path d="M28 22c14-8 30-8 44 0v14c-6-5-13-7-22-7s-16 2-22 7z"/><path d="M47 46h6v38h-6z"/></g></svg>
+      <span class="brand-name">Топор</span><span class="brand-sub">· демо-админка</span>
+    </div>
+    <span class="sec">04 · Админка</span>
+  </div>
+  <div class="content">
+    <h2>Заявки, статусы и расписание —<br><span class="brass">в одном окне</span></h2>
+    <div class="p5-row">
+      <div>
+        <div class="shot"><img src="screens/admin-today.jpg" alt="Дашборд «Сегодня»" /></div>
+        <div class="cap"><span>Сегодня · дашборд и новые заявки</span></div>
+      </div>
+      <div>
+        <div class="shot"><img src="screens/admin-journal.jpg" alt="Журнал записей" /></div>
+        <div class="cap"><span>Журнал · статусы и фильтры</span></div>
+      </div>
+    </div>
+    <div class="p5-feats">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>Дашборд</h3>
+        <p>Записей сегодня, выручка дня, загрузка мастеров в %, ближайшая запись.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Новые заявки</h3>
+        <p>Все новые записи с лендинга — на любую дату, с быстрыми действиями и бейджем.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Журнал</h3>
+        <p>Статусы: Новая → Подтверждена → Выполнена / Отменена. Фильтры по дате, мастеру, статусу.</p>
+      </div>
+      <div class="card">
+        <div class="num">04</div>
+        <h3>Ручная запись</h3>
+        <p>Клиент позвонил или пришёл без записи — админ добавляет его сам, слоты те же.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>ТОПОР · барбершоп под ключ</span><span>05 / 07</span></div>
+</section>
+
+<!-- ============ 6. РАСПИСАНИЕ ============ -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#c9a227"/><g fill="#101012" transform="rotate(38 50 50)"><path d="M46 16h8v30h-8z"/><path d="M28 22c14-8 30-8 44 0v14c-6-5-13-7-22-7s-16 2-22 7z"/><path d="M47 46h6v38h-6z"/></g></svg>
+      <span class="brand-name">Топор</span><span class="brand-sub">· гибкость</span>
+    </div>
+    <span class="sec">05 · Расписание и гибкость</span>
+  </div>
+  <div class="content">
+    <h2>Расписание под реальную жизнь —<br><span class="brass">гибко и на лету</span></h2>
+    <div class="p6-row">
+      <div class="p6-left">
+        <div class="shot"><img src="screens/admin-masters-off.jpg" alt="Выходные по мастерам" /></div>
+        <div class="shot"><img src="screens/admin-blocks.jpg" alt="Блокировки времени" /></div>
+        <div class="shot"><img src="screens/admin-sanitary.jpg" alt="Санитарные дни" /></div>
+      </div>
+      <div class="p6-right">
+        <div class="k">Возможности расписания</div>
+        <div class="p6-feat">
+          <div class="fi">01</div>
+          <div><h4>Выходные по мастерам отдельно</h4><p>У каждого барбера свои дни недели. Барбершоп может работать все 7 дней, пока один мастер отдыхает.</p></div>
+        </div>
+        <div class="p6-feat">
+          <div class="fi">02</div>
+          <div><h4>Блокировки на период</h4><p>Обед, перерыв, отпуск: диапазон дат, время или «Весь день». Блокировку можно отредактировать в пару кликов.</p></div>
+        </div>
+        <div class="p6-feat">
+          <div class="fi">03</div>
+          <div><h4>Санитарные дни</h4><p>Полный выходной барбершопа на конкретную дату: день сразу закрыт для записи.</p></div>
+        </div>
+        <div class="p6-feat">
+          <div class="fi">04</div>
+          <div><h4>Живая синхронизация</h4><p>Лендинг и админка в соседних вкладках обновляются автоматически: заявка появляется сразу, слоты пересчитываются без перезагрузки.</p></div>
+        </div>
+        <div class="p6-note">На лендинге недоступные дни помечаются <b>«ВЫХ»</b> и <b>«САН»</b>, не выбираются в календаре, а выбранный слот сбрасывается, если время только что заблокировали.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>ТОПОР · барбершоп под ключ</span><span>06 / 07</span></div>
+</section>
+
+<!-- ============ 7. ТЕХНОЛОГИИ И ИТОГИ ============ -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#c9a227"/><g fill="#101012" transform="rotate(38 50 50)"><path d="M46 16h8v30h-8z"/><path d="M28 22c14-8 30-8 44 0v14c-6-5-13-7-22-7s-16 2-22 7z"/><path d="M47 46h6v38h-6z"/></g></svg>
+      <span class="brand-name">Топор</span><span class="brand-sub">· итоги</span>
+    </div>
+    <span class="sec">06 · Технологии и итоги</span>
+  </div>
+  <div class="content">
+    <h2>Технологии, честные ограничения<br>и <span class="brass">следующий шаг</span></h2>
+    <div class="p7-cols">
+      <div class="card">
+        <h3>Технологии</h3>
+        <div class="p7-stack">
+          <span class="chip">React 19</span><span class="chip">Vite 8</span><span class="chip">Tailwind CSS v4</span>
+          <span class="chip">Framer Motion</span><span class="chip">Lucide React</span>
+          <span class="chip">Сборка в один HTML</span><span class="chip">localStorage</span>
+        </div>
+        <p style="margin-top:3.6mm">Лендинг и админка собираются в самодостаточные файлы <b style="color:var(--bone)">dist/index.html</b> и <b style="color:var(--bone)">dist/admin.html</b> — открываются двойным кликом или на любом статическом хостинге.</p>
+      </div>
+      <div class="card">
+        <h3>Что умеет</h3>
+        <ul class="dash">
+          <li>Лендинг: услуги, мастера, работы, отзывы, контакты, карта, VK / MAX</li>
+          <li>Самозапись за 4 шага с календарём на 14 дней и живыми слотами</li>
+          <li>Админка: дашборд, журнал заявок, статусы, ручная запись</li>
+          <li>Расписание: выходные мастеров, блокировки периодами, санитарные дни</li>
+          <li>Живая синхронизация между вкладками и сохранение записей</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Честно о демо</h3>
+        <p>Сейчас данные хранятся в браузере (localStorage) — это демо без сервера: админ видит записи с того же браузера.</p>
+        <p style="margin-top:2.6mm"><b style="color:var(--brass-300)">Следующий шаг:</b> API + база данных, уведомления в VK / MAX, личный кабинет клиента, онлайн-оплата и интеграция с картой.</p>
+      </div>
+    </div>
+    <div class="p7-demo">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#c9a227"/><g fill="#101012" transform="rotate(38 50 50)"><path d="M46 16h8v30h-8z"/><path d="M28 22c14-8 30-8 44 0v14c-6-5-13-7-22-7s-16 2-22 7z"/><path d="M47 46h6v38h-6z"/></g></svg>
+      <div>
+        <div class="k">Демо-доступ</div>
+        <div class="big">admin / topor</div>
+      </div>
+      <div class="sep"></div>
+      <div class="txt" style="flex:1"><b style="color:var(--bone)">Открыть:</b> dist/index.html — лендинг, dist/admin.html — админка. Готов адаптировать под ваш бизнес: название, цены, мастера, реальные фото.</div>
+    </div>
+  </div>
+  <div class="footer"><span>ТОПОР · барбершоп под ключ · портфолио-кейс</span><span>07 / 07</span></div>
+</section>
+
+</body>
+</html>

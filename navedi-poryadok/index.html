@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efe9dd">
+<title>Наведи порядок — разложи хаос по коробкам</title>
+<meta name="description" content="Мини-игра для когнитивной разрядки: разложи вещи, папки и мысли по коробкам. Порядок снаружи — тише внутри.">
+<style>
+  :root {
+    --bg: #efe9dd;
+    --paper: #faf7f0;
+    --card: #fffdf8;
+    --ink: #2b2a26;
+    --muted: #7d786c;
+    --line: #dcd3c2;
+    --things: #e9b46a;
+    --things-bg: #f7ead6;
+    --folders: #8fae7e;
+    --folders-bg: #e8f0df;
+    --thoughts: #a89bd6;
+    --thoughts-bg: #ede8f7;
+    --shadow: 0 10px 30px rgba(70, 58, 34, .14);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(700px 420px at 90% -10%, rgba(233, 180, 106, .22), transparent 60%),
+      radial-gradient(600px 380px at -10% 110%, rgba(168, 155, 214, .18), transparent 55%),
+      var(--bg);
+    min-height: 100vh;
+  }
+  .app {
+    max-width: 560px; margin: 0 auto;
+    padding: 14px 12px 22px;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+  }
+
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+  .brandmark {
+    width: 38px; height: 38px; border-radius: 12px; flex: none;
+    background: linear-gradient(135deg, var(--things), var(--thoughts));
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow);
+  }
+  .brandmark svg { width: 22px; height: 22px; }
+  .brand h1 { margin: 0; font-size: 18px; letter-spacing: .1px; }
+  .brand p { margin: 1px 0 0; font-size: 12px; color: var(--muted); }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--card); cursor: pointer; flex: none;
+    display: flex; align-items: center; justify-content: center; color: var(--muted);
+    transition: border-color .15s, color .15s;
+  }
+  .icon-btn:hover { border-color: var(--thoughts); color: var(--ink); }
+  .icon-btn svg { width: 20px; height: 20px; }
+
+  .bar {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+    font-size: 13px; color: var(--muted);
+  }
+  .bar b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .prog { flex: 1; height: 8px; border-radius: 99px; background: rgba(43, 42, 38, .09); overflow: hidden; }
+  .prog i { display: block; height: 100%; width: 0; border-radius: 99px;
+    background: linear-gradient(90deg, var(--things), var(--folders), var(--thoughts));
+    transition: width .35s cubic-bezier(.3, .7, .3, 1); }
+
+  /* ---------- поле хаоса ---------- */
+  .board {
+    position: relative;
+    flex: 1;
+    min-height: 380px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background:
+      repeating-linear-gradient(0deg, transparent 0 27px, rgba(120, 104, 72, .05) 27px 28px),
+      var(--paper);
+    box-shadow: inset 0 2px 12px rgba(70, 58, 34, .06);
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+  .board-tag {
+    position: absolute; left: 12px; top: 10px;
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #b0a892;
+  }
+
+  .item {
+    position: absolute;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    border: none; padding: 0; margin: 0;
+    width: 74px; height: 74px;
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 6px 16px rgba(70, 58, 34, .16);
+    cursor: grab;
+    touch-action: none;
+    color: var(--ink);
+    font: 600 10.5px/1.15 "Segoe UI", Arial, sans-serif;
+    text-align: center;
+    transition: transform .28s cubic-bezier(.3, 1.4, .5, 1), box-shadow .15s, opacity .2s;
+    transform: rotate(var(--rot, 0deg));
+    will-change: transform;
+  }
+  .item svg { width: 32px; height: 32px; pointer-events: none; }
+  .item .lbl { pointer-events: none; padding: 0 4px; }
+  .item.dragging {
+    cursor: grabbing;
+    z-index: 30;
+    transition: none;
+    box-shadow: 0 16px 34px rgba(70, 58, 34, .28);
+    transform: scale(1.08) rotate(0deg);
+  }
+  .item.selected {
+    z-index: 20;
+    transform: scale(1.1) rotate(0deg);
+    box-shadow: 0 0 0 3px var(--thoughts), 0 12px 26px rgba(70, 58, 34, .24);
+  }
+  .item.placed { opacity: 0; transform: scale(.35) rotate(0deg); pointer-events: none; }
+  .item.wrong { animation: wob .38s ease; }
+  @keyframes wob {
+    0%, 100% { transform: rotate(var(--rot, 0deg)); }
+    25% { transform: rotate(calc(var(--rot, 0deg) - 7deg)); }
+    60% { transform: rotate(calc(var(--rot, 0deg) + 6deg)); }
+  }
+  .item.thought { width: 92px; height: 58px; border-radius: 18px; }
+  .item.thought .cloud { font-size: 10.5px; font-weight: 600; line-height: 1.2; padding: 0 8px; }
+  .item.thought .lbl { display: none; }
+
+  /* ---------- коробки ---------- */
+  .boxes {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin-top: 12px;
+  }
+  .box {
+    position: relative;
+    border: 2px dashed transparent;
+    border-radius: 18px;
+    padding: 10px 8px 8px;
+    cursor: pointer;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    font-family: inherit; color: inherit;
+    transition: border-color .15s, transform .15s, background .15s;
+  }
+  .box .box-ic { width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 13px; }
+  .box .box-ic svg { width: 34px; height: 34px; }
+  .box[data-cat="things"] .box-ic { background: var(--things-bg); }
+  .box[data-cat="folders"] .box-ic { background: var(--folders-bg); }
+  .box[data-cat="thoughts"] .box-ic { background: var(--thoughts-bg); }
+  .box-name { font-weight: 800; font-size: 14px; }
+  .box-sub { font-size: 10.5px; color: var(--muted); margin-top: -3px; }
+  .box-count {
+    position: absolute; top: 8px; right: 10px;
+    font-size: 11px; font-weight: 700; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .box-slots { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; min-height: 22px; }
+  .box-slots span {
+    width: 22px; height: 22px; border-radius: 7px; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #fff;
+    animation: pop .3s cubic-bezier(.3, 1.6, .5, 1);
+  }
+  .box[data-cat="things"] .box-slots span { background: var(--things); }
+  .box[data-cat="folders"] .box-slots span { background: var(--folders); }
+  .box[data-cat="thoughts"] .box-slots span { background: var(--thoughts); }
+  .box[data-cat="thoughts"] .box-slots span { font-size: 9px; }
+  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+  .box.over { border-color: var(--line); transform: translateY(-2px); }
+  .box.over.good { border-color: var(--folders); background: #f6faf1; }
+  .box.over.bad { border-color: #d99a8c; background: #fbf1ee; }
+  .box.shake { animation: bshake .38s ease; }
+  @keyframes bshake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-3px); }
+  }
+  .box.done { border-color: var(--folders); }
+
+  .hint {
+    text-align: center; font-size: 12px; color: var(--muted); margin: 10px 0 0; line-height: 1.45;
+  }
+
+  /* ---------- финиш ---------- */
+  .finish {
+    position: fixed; inset: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: rgba(38, 34, 26, .45);
+    backdrop-filter: blur(4px);
+  }
+  .finish[hidden] { display: none; }
+  .finish-card {
+    max-width: 420px; width: 100%;
+    background: var(--card);
+    border-radius: 24px; padding: 26px 22px;
+    box-shadow: 0 30px 70px rgba(30, 24, 12, .35);
+    text-align: center;
+    animation: rise .4s cubic-bezier(.2, 1.3, .4, 1);
+  }
+  @keyframes rise { from { transform: translateY(20px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+  .finish-card .f-mark {
+    width: 74px; height: 74px; margin: 0 auto 14px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, #efe6d3 70%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 26px rgba(70, 58, 34, .18);
+  }
+  .finish-card .f-mark svg { width: 42px; height: 42px; }
+  .finish-card h2 { margin: 0 0 8px; font-size: 22px; }
+  .finish-card p { margin: 0 0 10px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .finish-card .f-stats {
+    display: inline-block; margin: 4px 0 16px; padding: 8px 16px; border-radius: 99px;
+    background: var(--bg); font-size: 13px; font-weight: 600;
+  }
+  .f-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  button.btn {
+    min-height: 46px; padding: 0 20px; border-radius: 14px; border: none; cursor: pointer;
+    font: 700 15px "Segoe UI", Arial, sans-serif; color: #fff;
+    background: linear-gradient(135deg, var(--things), #d98f4e);
+    transition: transform .06s, filter .15s;
+  }
+  button.btn:hover { filter: brightness(1.05); }
+  button.btn:active { transform: scale(.98); }
+  .silent .voice-note { display: none; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <div class="brand">
+      <div class="brandmark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 8l8-4 8 4v8l-8 4-8-4z" stroke="#2b2a26" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 8l8 4 8-4M12 12v8" stroke="#2b2a26" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h1>Наведи порядок</h1>
+        <p>разложи хаос по коробкам</p>
+      </div>
+    </div>
+    <button type="button" class="icon-btn" id="btn-sound" aria-label="Звук" title="Звук">
+      <svg id="ic-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <svg id="ic-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+    </button>
+    <button type="button" class="icon-btn" id="btn-restart" aria-label="Начать заново" title="Перемешать заново">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
+    </button>
+  </header>
+
+  <div class="bar">
+    <span>Порядок</span>
+    <div class="prog"><i id="prog-fill"></i></div>
+    <b id="prog-text">0 / 12</b>
+  </div>
+
+  <div class="board" id="board">
+    <span class="board-tag">хаос</span>
+  </div>
+
+  <div class="boxes" id="boxes">
+    <button type="button" class="box" data-cat="things" aria-label="Коробка: Вещи">
+      <span class="box-count" data-count></span>
+      <span class="box-ic">
+        <svg viewBox="0 0 40 40" fill="none"><rect x="6" y="16" width="28" height="18" rx="4" fill="#e9b46a"/><path d="M6 20h28" stroke="#c98d3f" stroke-width="2"/><path d="M14 16V12a6 6 0 0 1 12 0v4" stroke="#c98d3f" stroke-width="2.4" fill="none"/></svg>
+      </span>
+      <span class="box-name">Вещи</span>
+      <span class="box-sub">на своё место</span>
+      <span class="box-slots" data-slots></span>
+    </button>
+    <button type="button" class="box" data-cat="folders" aria-label="Коробка: Папки">
+      <span class="box-count" data-count></span>
+      <span class="box-ic">
+        <svg viewBox="0 0 40 40" fill="none"><path d="M5 12a3 3 0 0 1 3-3h8l4 4h12a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V12z" fill="#8fae7e"/><path d="M5 17h30" stroke="#6f9060" stroke-width="2"/></svg>
+      </span>
+      <span class="box-name">Папки</span>
+      <span class="box-sub">в архив</span>
+      <span class="box-slots" data-slots></span>
+    </button>
+    <button type="button" class="box" data-cat="thoughts" aria-label="Коробка: Мысли">
+      <span class="box-count" data-count></span>
+      <span class="box-ic">
+        <svg viewBox="0 0 40 40" fill="none"><path d="M11 27a7 7 0 0 1-1-13.9A8.5 8.5 0 0 1 26.5 11a7.5 7.5 0 0 1 4.3 14.2c.5 1.8-.4 3.8-2.3 3.8H14a3 3 0 0 1-3-2z" fill="#a89bd6"/><path d="M14 31h12" stroke="#8677c0" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="box-name">Мысли</span>
+      <span class="box-sub">на полочку</span>
+      <span class="box-slots" data-slots></span>
+    </button>
+  </div>
+
+  <p class="hint" id="hint">Перетащи предмет в нужную коробку — или нажми на него, затем на коробку.</p>
+</div>
+
+<div class="finish" id="finish" hidden>
+  <div class="finish-card">
+    <div class="f-mark">
+      <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17" stroke="#8fae7e" stroke-width="3"/><path d="M16 24.5l5.5 5.5L32.5 19" stroke="#8fae7e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2>Порядок наведён</h2>
+    <p>Хаос снаружи — тише внутри. Ты разложил всё по местам: вещи, папки и мысли больше не спорят друг с другом.</p>
+    <p style="font-size:12.5px">Внешний порядок помогает ощущению внутреннего контроля — даже в маленькой системе. Заметь, как стало легче дышать.</p>
+    <div class="f-stats" id="f-stats"></div>
+    <div class="f-actions">
+      <button type="button" class="btn" id="btn-again">Ещё раз</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+"use strict";
+
+var STORE = "order-game-v1";
+var soundOn = true;
+try { var saved = localStorage.getItem(STORE); if (saved) soundOn = JSON.parse(saved).sound !== false; } catch (e) {}
+
+/* ---------------- заготовки предметов ---------------- */
+var S = '<svg viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-linejoin="round">';
+var ITEMS = [
+  { id: "keys", cat: "things", label: "Ключи", svg: S + '<circle cx="13" cy="23" r="6" stroke="#b9893f" stroke-width="2.4"/><path d="M18 19l14-8M27 14.5l4 3M30 12l3 3" stroke="#b9893f" stroke-width="2.4"/></svg>' },
+  { id: "mug", cat: "things", label: "Чашка", svg: S + '<path d="M10 14h15v10a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5V14z" fill="#f0d7b0"/><path d="M25 16h3a3.5 3.5 0 0 1 0 7h-3" stroke="#b9893f" stroke-width="2.2"/><path d="M14 7c1 1.6 2 1.6 3 0" stroke="#b9893f" stroke-width="2"/></svg>' },
+  { id: "phones", cat: "things", label: "Наушники", svg: S + '<path d="M9 23v-3a11 11 0 0 1 22 0v3" stroke="#7c6a4e" stroke-width="2.6"/><rect x="6" y="22" width="7" height="11" rx="3" fill="#e9b46a"/><rect x="27" y="22" width="7" height="11" rx="3" fill="#e9b46a"/></svg>' },
+  { id: "thermos", cat: "things", label: "Термос", svg: S + '<rect x="13" y="10" width="14" height="23" rx="4" fill="#d6b684"/><rect x="15" y="6" width="10" height="5" rx="2" fill="#e9b46a"/><path d="M13 18h14" stroke="#b9893f" stroke-width="2"/></svg>' },
+  { id: "f-home", cat: "folders", label: "«Дом»", svg: S + '<path d="M6 13a3 3 0 0 1 3-3h8l4 4h10a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V13z" fill="#a9c298"/><path d="M6 18h28" stroke="#7d9c6b" stroke-width="2"/></svg>' },
+  { id: "f-work", cat: "folders", label: "«Работа»", svg: S + '<path d="M6 13a3 3 0 0 1 3-3h8l4 4h10a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V13z" fill="#b7c9a4"/><path d="M6 18h28" stroke="#8aa277" stroke-width="2"/><path d="M14 26h12" stroke="#7d9c6b" stroke-width="2"/></svg>' },
+  { id: "receipt", cat: "folders", label: "Чек", svg: S + '<path d="M12 6h16v27l-3-2.5-2.5 2.5-2.5-2.5L17.5 33l-2.5-2.5L12 33V6z" fill="#f3ecdd" stroke="#b3a88f" stroke-width="2"/><path d="M16 13h8M16 18h8M16 23h5" stroke="#b3a88f" stroke-width="2"/></svg>' },
+  { id: "notes", cat: "folders", label: "Заметки", svg: S + '<rect x="10" y="7" width="20" height="26" rx="3" fill="#f3ecdd" stroke="#b3a88f" stroke-width="2"/><path d="M15 14h10M15 19h10M15 24h6" stroke="#b3a88f" stroke-width="2"/></svg>' },
+  { id: "t1", cat: "thoughts", cloud: "а вдруг не успею" },
+  { id: "t2", cat: "thoughts", cloud: "что обо мне подумают" },
+  { id: "t3", cat: "thoughts", cloud: "забыл перезвонить" },
+  { id: "t4", cat: "thoughts", cloud: "достаточно ли я хорош" }
+];
+
+/* ---------------- звук: органичный клик ---------------- */
+var actx = null, master = null, noiseBuf = null;
+function ensureAudio() {
+  if (actx) return true;
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return false;
+  try {
+    actx = new AC();
+    master = actx.createGain();
+    master.gain.value = soundOn ? 0.85 : 0;
+    master.connect(actx.destination);
+    var len = Math.floor(actx.sampleRate * 0.06);
+    noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
+    var data = noiseBuf.getChannelData(0);
+    for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  } catch (e) { actx = null; return false; }
+  return true;
+}
+function refreshVolume() { if (master) master.gain.setTargetAtTime(soundOn ? 0.85 : 0, actx.currentTime, 0.02); }
+
+var CLICK_BASE = { things: 210, folders: 185, thoughts: 260 };
+function organicClick(cat) {
+  if (!soundOn || !ensureAudio()) return;
+  var t = actx.currentTime;
+  var base = CLICK_BASE[cat] || 200;
+  // мягкий «толчок» — деревянный/бумажный ток
+  var o = actx.createOscillator();
+  o.type = "sine";
+  o.frequency.setValueAtTime(base * 1.7, t);
+  o.frequency.exponentialRampToValueAtTime(base, t + 0.045);
+  var g = actx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.32, t + 0.005);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+  o.connect(g); g.connect(master);
+  o.start(t); o.stop(t + 0.13);
+  // короткий «тик» шума через полосовой фильтр — воздушность
+  var src = actx.createBufferSource();
+  src.buffer = noiseBuf;
+  var bp = actx.createBiquadFilter();
+  bp.type = "bandpass"; bp.frequency.value = 1900; bp.Q.value = 1.1;
+  var ng = actx.createGain();
+  ng.gain.setValueAtTime(0.16, t);
+  ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.035);
+  src.connect(bp); bp.connect(ng); ng.connect(master);
+  src.start(t);
+}
+function wrongTock() {
+  if (!soundOn || !ensureAudio()) return;
+  var t = actx.currentTime;
+  var o = actx.createOscillator();
+  o.type = "sine";
+  o.frequency.setValueAtTime(120, t);
+  o.frequency.exponentialRampToValueAtTime(95, t + 0.09);
+  var g = actx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.18, t + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+  o.connect(g); g.connect(master);
+  o.start(t); o.stop(t + 0.15);
+}
+function finishChime() {
+  if (!soundOn || !ensureAudio()) return;
+  var t = actx.currentTime;
+  [392, 494, 587, 784].forEach(function (f, i) {
+    var o = actx.createOscillator();
+    o.type = "sine"; o.frequency.value = f;
+    var g = actx.createGain();
+    var st = t + i * 0.11;
+    g.gain.setValueAtTime(0.0001, st);
+    g.gain.exponentialRampToValueAtTime(0.10, st + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, st + 0.9);
+    o.connect(g); g.connect(master);
+    o.start(st); o.stop(st + 1);
+  });
+}
+
+/* ---------------- состояние ---------------- */
+var board = document.getElementById("board");
+var progFill = document.getElementById("prog-fill");
+var progText = document.getElementById("prog-text");
+var hint = document.getElementById("hint");
+var finishEl = document.getElementById("finish");
+var boxes = Array.prototype.slice.call(document.querySelectorAll(".box"));
+var total = ITEMS.length;
+var placed = 0;
+var selected = null;
+var dragging = null;
+
+/* слоты для «хаоса»: 12 позиций (% от поля) */
+var SLOTS = [
+  [6, 8], [37, 5], [68, 9],
+  [8, 33], [38, 30], [69, 34],
+  [7, 60], [38, 58], [68, 62],
+  [20, 82], [52, 84], [80, 83]
+];
+
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function buildBoard() {
+  board.querySelectorAll(".item").forEach(function (n) { n.remove(); });
+  boxes.forEach(function (b) {
+    b.querySelector("[data-slots]").innerHTML = "";
+    b.querySelector("[data-count]").textContent = "";
+    b.classList.remove("done", "over", "good", "bad");
+  });
+  placed = 0; selected = null; dragging = null;
+  updateProgress();
+  finishEl.hidden = true;
+
+  var order = shuffle(ITEMS.map(function (_, i) { return i; }));
+  var slotOrder = shuffle(SLOTS);
+  var boardW = board.clientWidth, boardH = board.clientHeight;
+
+  order.forEach(function (idx, n) {
+    var it = ITEMS[idx];
+    var slot = slotOrder[n];
+    var el = document.createElement("button");
+    el.type = "button";
+    el.className = "item" + (it.cat === "thoughts" ? " thought" : "");
+    el.dataset.id = it.id;
+    el.dataset.cat = it.cat;
+    el.setAttribute("aria-label", it.cat === "thoughts" ? "Мысль: " + it.cloud : it.label + " — перетащить в коробку");
+    if (it.cat === "thoughts") el.innerHTML = '<span class="cloud">' + it.cloud + "</span>";
+    else el.innerHTML = it.svg + '<span class="lbl">' + it.label + "</span>";
+    var rot = (Math.random() * 20 - 10).toFixed(1) + "deg";
+    el.style.setProperty("--rot", rot);
+    // координаты: центр слота, с лёгким разбросом, чтобы влезало в поле
+    var w = el.offsetWidth || (it.cat === "thoughts" ? 92 : 74);
+    var h = el.offsetHeight || (it.cat === "thoughts" ? 58 : 74);
+    var jx = (Math.random() * 10 - 5) / 100 * boardW;
+    var jy = (Math.random() * 8 - 4) / 100 * boardH;
+    var x = (slot[0] / 100) * boardW + jx;
+    var y = (slot[1] / 100) * boardH + jy;
+    x = Math.max(4, Math.min(boardW - w - 4, x));
+    y = Math.max(4, Math.min(boardH - h - 4, y));
+    el.style.left = Math.round(x) + "px";
+    el.style.top = Math.round(y) + "px";
+    el.dataset.homeL = el.style.left;
+    el.dataset.homeT = el.style.top;
+    bindItem(el);
+    board.appendChild(el);
+  });
+}
+
+function updateProgress() {
+  progText.textContent = placed + " / " + total;
+  progFill.style.width = (placed / total * 100).toFixed(1) + "%";
+  boxes.forEach(function (b) {
+    var cat = b.dataset.cat;
+    var cnt = 0;
+    for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].cat === cat) cnt++;
+    var doneCnt = b.querySelectorAll("[data-slots] span").length;
+    b.querySelector("[data-count]").textContent = doneCnt + "/" + cnt;
+    b.classList.toggle("done", doneCnt === cnt);
+  });
+}
+
+/* ---------------- перетаскивание и выбор ---------------- */
+function bindItem(el) {
+  var startX = 0, startY = 0, origL = 0, origT = 0, moved = false, pid = null;
+
+  el.addEventListener("pointerdown", function (e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    e.preventDefault();
+    ensureAudio();
+    pid = e.pointerId;
+    try { el.setPointerCapture(pid); } catch (err) {}
+    startX = e.clientX; startY = e.clientY;
+    origL = parseFloat(el.style.left); origT = parseFloat(el.style.top);
+    moved = false;
+    dragging = el;
+    el.classList.add("dragging");
+    if (selected && selected !== el) selected.classList.remove("selected");
+    selected = null;
+    highlightBoxes(false);
+  });
+
+  el.addEventListener("pointermove", function (e) {
+    if (dragging !== el) return;
+    var dx = e.clientX - startX, dy = e.clientY - startY;
+    if (!moved && Math.hypot(dx, dy) > 6) moved = true;
+    if (!moved) return;
+    el.style.left = Math.round(origL + dx) + "px";
+    el.style.top = Math.round(origT + dy) + "px";
+    var b = boxUnder(e.clientX, e.clientY);
+    highlightBoxes(true, b, el.dataset.cat);
+  });
+
+  function endDrag(e) {
+    if (dragging !== el) return;
+    dragging = null;
+    el.classList.remove("dragging");
+    highlightBoxes(false);
+    try { el.releasePointerCapture(pid); } catch (err) {}
+    if (moved) {
+      var b = boxUnder(e.clientX, e.clientY);
+      if (b) tryPlace(el, b);
+      else snapBack(el);
+    } else {
+      // это был клик — выбираем предмет
+      if (selected === el) { selected = null; el.classList.remove("selected"); }
+      else {
+        if (selected) selected.classList.remove("selected");
+        selected = el; el.classList.add("selected");
+      }
+    }
+  }
+  el.addEventListener("pointerup", endDrag);
+  el.addEventListener("pointercancel", function () {
+    if (dragging === el) { dragging = null; el.classList.remove("dragging"); highlightBoxes(false); snapBack(el); }
+  });
+
+  el.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      if (selected === el) { selected = null; el.classList.remove("selected"); }
+      else { if (selected) selected.classList.remove("selected"); selected = el; el.classList.add("selected"); }
+    }
+  });
+}
+
+function boxUnder(x, y) {
+  for (var i = 0; i < boxes.length; i++) {
+    var r = boxes[i].getBoundingClientRect();
+    if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return boxes[i];
+  }
+  return null;
+}
+function highlightBoxes(on, box, cat) {
+  boxes.forEach(function (b) {
+    b.classList.remove("over", "good", "bad");
+    if (on && box === b) {
+      b.classList.add("over");
+      b.classList.add(cat && b.dataset.cat === cat ? "good" : "bad");
+    }
+  });
+}
+function snapBack(el) {
+  el.classList.add("wrong");
+  wrongTock();
+  setTimeout(function () {
+    el.style.left = el.dataset.homeL;
+    el.style.top = el.dataset.homeT;
+    el.classList.remove("wrong");
+  }, 140);
+}
+
+function tryPlace(el, box) {
+  if (el.dataset.cat === box.dataset.cat) {
+    // верно!
+    var it = ITEMS.filter(function (x) { return x.id === el.dataset.id; })[0];
+    var chip = document.createElement("span");
+    chip.textContent = it && it.cat === "thoughts" ? "…" : (it && it.label ? it.label.slice(0, 2).toUpperCase() : "✓");
+    if (it && it.cat === "thoughts") chip.textContent = "мысль";
+    box.querySelector("[data-slots]").appendChild(chip);
+    el.classList.add("placed");
+    organicClick(el.dataset.cat);
+    placed++;
+    setTimeout(function () { el.remove(); }, 260);
+    if (selected === el) selected = null;
+    updateProgress();
+    if (placed >= total) {
+      setTimeout(function () {
+        finishChime();
+        var stats = document.getElementById("f-stats");
+        stats.textContent = "вещи — 4 · папки — 4 · мысли — 4";
+        finishEl.hidden = false;
+      }, 420);
+    }
+  } else {
+    box.classList.add("shake");
+    setTimeout(function () { box.classList.remove("shake"); }, 420);
+    wrongTock();
+    snapBack(el);
+  }
+}
+
+/* коробки: клик по коробке кладёт выбранный предмет; клавиатура тоже работает */
+boxes.forEach(function (b) {
+  b.addEventListener("click", function () {
+    if (selected) {
+      var el = selected;
+      if (el.dataset.cat === b.dataset.cat) tryPlace(el, b);
+      else tryPlace(el, b);
+    }
+  });
+  b.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && selected) {
+      e.preventDefault();
+      tryPlace(selected, b);
+    }
+  });
+});
+
+/* ---------------- звук: тумблер ---------------- */
+var btnSound = document.getElementById("btn-sound");
+function syncSound() {
+  document.getElementById("ic-sound-on").style.display = soundOn ? "" : "none";
+  document.getElementById("ic-sound-off").style.display = soundOn ? "none" : "";
+  document.body.classList.toggle("silent", !soundOn);
+  refreshVolume();
+}
+btnSound.addEventListener("click", function () {
+  soundOn = !soundOn;
+  try { localStorage.setItem(STORE, JSON.stringify({ sound: soundOn })); } catch (e) {}
+  ensureAudio();
+  syncSound();
+});
+
+/* ---------------- запуск ---------------- */
+document.getElementById("btn-restart").addEventListener("click", buildBoard);
+document.getElementById("btn-again").addEventListener("click", function () {
+  finishEl.hidden = true;
+  buildBoard();
+});
+window.addEventListener("resize", function () {
+  // пересобрать сетку, если предметы ещё не разложены — чтобы не вылезали
+  if (placed === 0) buildBoard();
+});
+
+syncSound();
+buildBoard();
+
+window.ORDER_DEBUG = {
+  get state() {
+    return { placed: placed, total: total, selected: selected ? selected.dataset.id : null, finished: !finishEl.hidden, dragged: !!dragging };
+  }
+};
+})();
+</script>
+</body>
+</html>

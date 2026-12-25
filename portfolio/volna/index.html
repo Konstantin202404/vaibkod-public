@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<title>ВОЛНА — спа-пространство под ключ · портфолио-кейс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  :root {
+    --ink: #03141b; --sea: #06212b; --sea-850: #082834;
+    --line: rgba(255,255,255,.1); --line-soft: rgba(255,255,255,.06);
+    --mint: #3ce6c4; --mint-300: #b9fff0; --coral: #ff8a66; --sand: #f3dfb6;
+    --bone: #f2fbf7; --muted: #86b2a9; --dim: #5c8a83;
+  }
+  html, body { margin: 0; padding: 0; background: #03141b; }
+  body { font-family: Manrope, Arial, sans-serif; color: var(--bone); }
+  .page {
+    width: 297mm; height: 210mm; position: relative; overflow: hidden;
+    background: var(--ink); color: var(--bone);
+    padding: 11mm 13mm 9mm; display: flex; flex-direction: column;
+    page-break-after: always; break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .page::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(80% 70% at 100% 0%, rgba(60,230,196,.09), transparent 60%),
+      radial-gradient(70% 70% at 0% 100%, rgba(243,223,182,.08), transparent 60%),
+      radial-gradient(50% 50% at 85% 100%, rgba(255,138,102,.07), transparent 60%);
+  }
+
+  .topbar { position: relative; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4mm; }
+  .brand { display: flex; align-items: center; gap: 2.4mm; }
+  .dot { width: 7.5mm; height: 7.5mm; border-radius: 50%; background: var(--mint); position: relative; box-shadow: 0 0 4mm rgba(60,230,196,.5); flex-shrink: 0; }
+  .dot::before { content: ""; position: absolute; left: 1.4mm; top: 0.9mm; width: 3.2mm; height: 2.2mm; border-radius: 50%; background: rgba(255,255,255,.8); filter: blur(.3mm); }
+  .dot::after { content: ""; position: absolute; left: 2.3mm; top: 3.5mm; width: 2.8mm; height: 1.6mm; border-radius: 50%; background: var(--sea); }
+  .brand-name { font-family: Unbounded, sans-serif; font-weight: 700; font-size: 10.5pt; letter-spacing: .02em; }
+  .brand-sub { font-size: 6.4pt; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+  .sec { font-size: 6.8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--mint); }
+
+  h2 { font-family: Unbounded, sans-serif; font-weight: 700; font-size: 16pt; line-height: 1.16; text-transform: uppercase; margin: 0 0 4.5mm; }
+  .chrome { background: linear-gradient(105deg,#f6fffb 0%,#9fd8cb 20%,#ffffff 38%,#6fb8ab 56%,#e9fff9 74%,#8fcfc2 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .mint { color: var(--mint); } .coral { color: var(--coral); }
+  p { margin: 0; font-size: 8.9pt; line-height: 1.5; color: #c4e2d9; }
+
+  .footer { position: relative; display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 3mm; font-size: 6.6pt; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+  .content { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+  ul.dash { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2.3mm; }
+  ul.dash li { position: relative; padding-left: 5mm; font-size: 8.5pt; line-height: 1.42; color: #d0ebe3; }
+  ul.dash li::before { content: ""; position: absolute; left: 0; top: 1.55mm; width: 1.5mm; height: 1.5mm; background: var(--mint); transform: rotate(45deg); }
+  ul.dash li b { color: var(--bone); font-weight: 700; }
+
+  .shot { border-radius: 3mm; border: 1px solid var(--line); overflow: hidden; background: var(--sea-850); box-shadow: 0 5mm 14mm rgba(0,0,0,.45); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .cap { margin-top: 1.8mm; font-size: 6.6pt; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+
+  .card { background: var(--sea); border: 1px solid var(--line); border-radius: 3.6mm; padding: 4.4mm 4.8mm; }
+  .num { font-family: Unbounded, sans-serif; font-weight: 800; font-size: 12pt; color: var(--mint); line-height: 1; }
+  .card h3 { font-family: Unbounded, sans-serif; font-weight: 700; font-size: 10pt; text-transform: uppercase; letter-spacing: .01em; margin: 2mm 0 1.3mm; }
+  .card p { font-size: 8.2pt; line-height: 1.45; color: #a9cec4; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 2mm; }
+  .chip { display: inline-block; border: 1px solid var(--line); border-radius: 99mm; padding: 1.3mm 3.2mm; font-size: 7.4pt; font-weight: 600; color: #d8f0e8; }
+  .chip.solid { background: var(--mint); border-color: var(--mint); color: var(--ink); font-weight: 700; }
+  .chip.coral { background: var(--coral); border-color: var(--coral); color: var(--ink); font-weight: 700; }
+
+  /* cover */
+  .cover { padding: 13mm 0 0 14mm; flex-direction: row; }
+  .cover::before {
+    background:
+      radial-gradient(60% 70% at 95% 10%, rgba(60,230,196,.22), transparent 60%),
+      radial-gradient(55% 60% at 70% 95%, rgba(255,138,102,.18), transparent 62%),
+      radial-gradient(55% 60% at 20% 10%, rgba(243,223,182,.16), transparent 60%);
+  }
+  .cover-left { position: relative; width: 116mm; display: flex; flex-direction: column; padding-bottom: 12mm; }
+  .cover-left .brand { margin-bottom: 14mm; }
+  .cover-left .brand-name { font-size: 13pt; }
+  .eyebrow { font-size: 7.2pt; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--mint); margin-bottom: 4mm; }
+  .cover h1 { font-family: Unbounded, sans-serif; font-weight: 800; font-size: 25pt; line-height: 1.05; text-transform: uppercase; margin: 0 0 5.5mm; }
+  .cover .lead { font-size: 10pt; line-height: 1.5; color: #c4e2d9; max-width: 102mm; margin-bottom: 6mm; }
+  .cover .chips { margin-bottom: auto; }
+  .cover-meta { display: flex; gap: 9mm; padding-top: 4mm; border-top: 1px solid var(--line); }
+  .cover-meta .k { display: block; font-size: 6.4pt; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); margin-bottom: 1mm; }
+  .cover-meta .v { font-family: Unbounded, sans-serif; font-size: 9.5pt; font-weight: 600; color: var(--bone); }
+  .cover-right { position: relative; flex: 1; padding: 15mm 12mm 12mm 7mm; display: flex; align-items: center; }
+  .cover-frame { width: 100%; padding: 0.8mm; border-radius: 4.8mm; background: linear-gradient(135deg, var(--mint), var(--sand) 50%, var(--coral)); transform: rotate(-1.6deg); box-shadow: 0 8mm 24mm rgba(0,0,0,.55); }
+  .cover-frame .shot { border-radius: 4.2mm; border: none; }
+  .float-pill { position: absolute; z-index: 2; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 7.2pt; padding: 2mm 4mm; border-radius: 99mm; box-shadow: 0 3mm 9mm rgba(0,0,0,.5); }
+  .float-pill.mint { background: var(--mint); color: var(--ink); left: 0; top: 26mm; transform: rotate(-6deg); }
+  .float-pill.coral { background: var(--coral); color: var(--ink); right: 16mm; bottom: 22mm; transform: rotate(5deg); }
+
+  /* page 2 */
+  .p2-grid { display: flex; gap: 9mm; align-items: stretch; }
+  .p2-left { width: 82mm; flex-shrink: 0; }
+  .p2-left .k { font-size: 6.8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--mint); margin-bottom: 2mm; }
+  .p2-left p { margin-bottom: 4mm; }
+  .p2-cards { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .metrics { margin-top: auto; display: flex; flex-wrap: wrap; gap: 2.4mm 0; border-top: 1px solid var(--line); padding-top: 4mm; font-family: Unbounded, sans-serif; font-size: 9.2pt; font-weight: 600; text-transform: uppercase; color: var(--bone); }
+  .metrics span { white-space: nowrap; }
+  .metrics span + span::before { content: "✦"; color: var(--mint); margin: 0 3mm; }
+
+  /* page 3 design */
+  .p3-top { display: flex; gap: 5mm; }
+  .p3-palette { width: 154mm; flex-shrink: 0; }
+  .p3-palette h3 { font-family: Unbounded, sans-serif; font-weight: 700; font-size: 9pt; text-transform: uppercase; margin: 0 0 2.4mm; }
+  .swatches { display: flex; gap: 2.2mm; }
+  .sw { flex: 1; min-width: 0; }
+  .sw i { display: block; height: 12mm; border-radius: 2.6mm; border: 1px solid rgba(255,255,255,.15); }
+  .sw b { display: block; margin-top: 1.2mm; font-size: 6.4pt; font-weight: 700; color: var(--bone); }
+  .sw span { display: block; font-size: 5.8pt; color: var(--dim); }
+  .type-row { display: flex; gap: 6mm; margin-top: 3.6mm; align-items: center; }
+  .type-row .t1 { font-family: Unbounded, sans-serif; font-weight: 800; font-size: 14pt; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+  .type-row .t2 { font-size: 8pt; line-height: 1.4; color: #c4e2d9; }
+  .type-row .tk { font-size: 6.2pt; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); display: block; margin-bottom: 1mm; }
+  .p3-feats { flex: 1; min-width: 0; }
+  .p3-feats h3 { font-family: Unbounded, sans-serif; font-weight: 700; font-size: 9pt; text-transform: uppercase; margin: 0 0 2.4mm; }
+  .p3-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 4mm; }
+  .p3-thumbs .shot { height: 43mm; }
+  .p3-thumbs .shot img { height: 100%; object-fit: cover; object-position: top; }
+
+  /* page 4 landing */
+  .p4-top { display: flex; gap: 7mm; }
+  .p4-shot { width: 150mm; flex-shrink: 0; }
+  .p4-side { flex: 1; min-width: 0; }
+  .p4-side .k { font-size: 6.8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--mint); margin-bottom: 2.4mm; }
+  .p4-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 4mm; }
+  .p4-thumbs .shot { height: 31mm; }
+  .p4-thumbs .shot img { height: 100%; object-fit: cover; object-position: top; }
+
+  /* page 5 booking */
+  .p5-top { display: flex; gap: 7mm; }
+  .p5-shot { width: 127mm; flex-shrink: 0; }
+  .p5-side { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .p5-side .k { font-size: 6.8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--mint); margin-bottom: 2.4mm; }
+  .p5-steps { display: flex; align-items: center; gap: 1.4mm; margin-bottom: 4mm; flex-wrap: wrap; }
+  .p5-steps .st { display: inline-flex; align-items: center; gap: 1.4mm; border: 1px solid var(--line); border-radius: 99mm; padding: 1.2mm 2.6mm; font-family: Unbounded, sans-serif; font-size: 6.2pt; font-weight: 600; text-transform: uppercase; color: var(--bone); }
+  .p5-steps .st i { font-style: normal; color: var(--mint); }
+  .p5-steps .arr { color: var(--dim); font-size: 8pt; }
+  .p5-bottom { display: flex; gap: 6mm; margin-top: 4.5mm; align-items: stretch; }
+  .p5-success { width: 88mm; flex-shrink: 0; }
+  .p5-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .p5-mine { width: 116mm; }
+  .p5-phone { width: 36mm; flex-shrink: 0; text-align: center; }
+  .p5-phone .shot { height: 70mm; width: 34mm; margin: 0 auto; border-radius: 4mm; }
+  .p5-phone .shot img { height: 100%; object-fit: cover; object-position: top; }
+
+  /* page 6 admin */
+  .p6-row { display: flex; gap: 5mm; }
+  .p6-row .shot { height: 88mm; flex: 1; min-width: 0; }
+  .p6-row .shot img { height: 100%; object-fit: cover; object-position: top; }
+  .p6-feats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 4.5mm; }
+  .p6-feats .card { padding: 3.6mm 4mm; }
+  .p6-feats .card h3 { font-size: 8.6pt; margin: 1.6mm 0 1mm; }
+  .p6-feats .card p { font-size: 7.6pt; }
+
+  /* page 7 schedule */
+  .p7-row { display: flex; gap: 7mm; }
+  .p7-left { width: 124mm; flex-shrink: 0; display: flex; flex-direction: column; gap: 4mm; }
+  .p7-right { flex: 1; min-width: 0; }
+  .p7-right .k { font-size: 6.8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--mint); margin-bottom: 2.6mm; }
+  .p7-feat { display: flex; gap: 3.4mm; padding: 2.6mm 0; border-bottom: 1px solid var(--line-soft); }
+  .p7-feat:first-of-type { border-top: 1px solid var(--line-soft); }
+  .p7-feat .fi { font-family: Unbounded, sans-serif; font-weight: 800; font-size: 10pt; color: var(--mint); width: 8mm; flex-shrink: 0; line-height: 1.15; }
+  .p7-feat h4 { margin: 0 0 .8mm; font-size: 9.4pt; font-weight: 700; color: var(--bone); }
+  .p7-feat p { font-size: 8pt; line-height: 1.4; color: #a9cec4; }
+  .p7-note { margin-top: 3.2mm; border: 1px solid rgba(60,230,196,.35); background: rgba(60,230,196,.07); border-radius: 3mm; padding: 2.8mm 3.4mm; font-size: 8pt; line-height: 1.45; color: #d8f0e8; }
+  .p7-note b { color: var(--mint); }
+
+  /* page 8 tech */
+  .p8-cols { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 5mm; }
+  .p8-cols .card { padding: 4.4mm 4.8mm; }
+  .p8-cols .card h3 { margin-top: 0; font-size: 10pt; }
+  .p8-cols ul.dash { gap: 1.9mm; }
+  .p8-cols ul.dash li { font-size: 8pt; padding-left: 4.4mm; }
+  .p8-stack { display: flex; flex-wrap: wrap; gap: 1.8mm; }
+  .p8-demo { margin-top: auto; display: flex; gap: 5mm; align-items: center; border: 1px solid rgba(60,230,196,.4); background: rgba(60,230,196,.08); border-radius: 3.6mm; padding: 4.2mm 5mm; }
+  .p8-demo .dot { width: 12mm; height: 12mm; }
+  .p8-demo .k { font-size: 6.6pt; letter-spacing: .2em; text-transform: uppercase; color: var(--mint); margin-bottom: 1mm; }
+  .p8-demo .big { font-family: Unbounded, sans-serif; font-size: 13pt; font-weight: 700; text-transform: uppercase; }
+  .p8-demo .txt { font-size: 8.2pt; line-height: 1.45; color: #d8f0e8; }
+  .p8-demo .sep { width: 1px; align-self: stretch; background: var(--line); }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="page cover">
+  <div class="cover-left">
+    <div class="brand">
+      <span class="dot"></span>
+      <span class="brand-name">ВОЛНА</span>
+      <span class="brand-sub">· портфолио</span>
+    </div>
+    <div class="eyebrow">Дизайн + разработка · 2027</div>
+    <h1>Спа-пространство<br><span class="chrome">под ключ</span></h1>
+    <p class="lead">Креативный лендинг в эстетике liquid 2027: тёмный океан, мятный аква, коралл и песок. Онлайн-самозапись с выбором мастера и админка.</p>
+    <div class="chips">
+      <span class="chip solid">Лендинг</span>
+      <span class="chip">Онлайн-самозапись</span>
+      <span class="chip">Админка</span>
+      <span class="chip coral">Эстетика 2027</span>
+    </div>
+    <div class="cover-meta">
+      <div><span class="k">Демо-доступ</span><span class="v">admin / volna</span></div>
+      <div><span class="k">Стек</span><span class="v">React 19 · Vite · Tailwind</span></div>
+    </div>
+  </div>
+  <div class="cover-right">
+    <div class="float-pill mint">★ 4.9 · 1200+ гостей</div>
+    <div class="cover-frame">
+      <div class="shot"><img src="screens/hero.jpg" alt="Лендинг спа-пространства ВОЛНА" /></div>
+    </div>
+    <div class="float-pill coral">SPA · 2027</div>
+  </div>
+</section>
+
+<!-- 2. ЗАДАЧА -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span><span class="brand-name">ВОЛНА</span><span class="brand-sub">· кейс</span></div>
+    <span class="sec">01 · Задача и решение</span>
+  </div>
+  <div class="content">
+    <h2>Спокойно снаружи —<br><span class="mint">умно</span> внутри</h2>
+    <div class="p2-grid">
+      <div class="p2-left">
+        <div class="k">Задача</div>
+        <p>Спа-пространству нужна страница-атмосфера, которая привлекает внимание и превращает его в записи. Гостю — записаться за полминуты с телефона, без звонков. Мастерам — видеть заявки и расписание.</p>
+        <ul class="dash">
+          <li><b>Гостю</b> — выбрать ритуал, мастера и время за 30 секунд</li>
+          <li><b>Мастерам</b> — заявки, статусы и своё расписание</li>
+          <li><b>Студии</b> — запоминающийся образ и меньше пропущенных записей</li>
+        </ul>
+      </div>
+      <div class="p2-cards">
+        <div class="card">
+          <div class="num">01</div>
+          <h3>Лендинг</h3>
+          <p>Эстетика 2027: chrome-текст, aurora-блобы, пузыри, бегущие ленты, bento-галерея, glass-карточки, стикеры.</p>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h3>Самозапись</h3>
+          <p>4 шага: услуга → мастер → время → контакты. Календарь на 14 дней и живые слоты с учётом длительности и занятости.</p>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h3>Админка</h3>
+          <p>Дашборд, журнал заявок со статусами, ручная запись, расписание: выходные мастеров, блокировки, санитарные дни.</p>
+        </div>
+      </div>
+    </div>
+    <div class="metrics">
+      <span>6 услуг</span><span>4 шага записи</span><span>3 мастера</span><span>14 дней календаря</span><span>слоты по 30 минут</span><span>4 раздела админки</span>
+    </div>
+  </div>
+  <div class="footer"><span>ВОЛНА · спа-пространство под ключ</span><span>02 / 08</span></div>
+</section>
+
+<!-- 3. ДИЗАЙН 2027 -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span><span class="brand-name">ВОЛНА</span><span class="brand-sub">· дизайн-концепт</span></div>
+    <span class="sec">02 · Эстетика 2027</span>
+  </div>
+  <div class="content">
+    <h2>Тёмный океан, мята и <span class="chrome">тёплый коралл</span></h2>
+    <div class="p3-top">
+      <div class="card p3-palette">
+        <h3>Палитра</h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#03141b"></i><b>Ink</b><span>#03141B</span></div>
+          <div class="sw"><i style="background:#103e50"></i><b>Deep</b><span>#103E50</span></div>
+          <div class="sw"><i style="background:#3ce6c4"></i><b>Mint</b><span>#3CE6C4</span></div>
+          <div class="sw"><i style="background:#ff8a66"></i><b>Coral</b><span>#FF8A66</span></div>
+          <div class="sw"><i style="background:#f3dfb6"></i><b>Sand</b><span>#F3DFB6</span></div>
+          <div class="sw"><i style="background:linear-gradient(105deg,#f6fffb,#9fd8cb 30%,#fff 50%,#6fb8ab 72%,#e9fff9)"></i><b>Chrome</b><span>градиент</span></div>
+        </div>
+        <div class="type-row">
+          <div>
+            <span class="tk">Дисплей · Unbounded</span>
+            <div class="t1">ВОЛНА <span class="chrome">2027</span></div>
+          </div>
+          <div>
+            <span class="tk">Текст · Manrope</span>
+            <div class="t2">Спа-пространство, где время замедляется.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card p3-feats">
+        <h3>Приёмы</h3>
+        <ul class="dash">
+          <li><b>Chrome-текст</b> — «жемчужный металл» на заголовках</li>
+          <li><b>Aurora-блобы</b> — мята, коралл, песок</li>
+          <li><b>Пузыри и spotlight</b> — парят в hero, свет за курсором</li>
+          <li><b>Бегущие ленты</b> — наклонённые marquee-полосы</li>
+          <li><b>Bento-сетка</b> — «Атмосфера» и преимущества</li>
+          <li><b>Glass-карточки и стикеры</b> — стекло, тёплые бейджи</li>
+        </ul>
+      </div>
+    </div>
+    <div class="p3-thumbs">
+      <div><div class="shot"><img src="screens/services.jpg" alt="Услуги" /></div><div class="cap">Услуги · glass-карточки</div></div>
+      <div><div class="shot"><img src="screens/works.jpg" alt="Атмосфера" /></div><div class="cap">Bento «Атмосфера»</div></div>
+      <div><div class="shot"><img src="screens/masters.jpg" alt="Мастера" /></div><div class="cap">Команда мастеров</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>ВОЛНА · спа-пространство под ключ</span><span>03 / 08</span></div>
+</section>
+
+<!-- 4. ЛЕНДИНГ -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span><span class="brand-name">ВОЛНА</span><span class="brand-sub">· кейс</span></div>
+    <span class="sec">03 · Лендинг</span>
+  </div>
+  <div class="content">
+    <h2>Лендинг, который <span class="chrome">выдыхает</span> вместе с гостем</h2>
+    <div class="p4-top">
+      <div class="shot p4-shot"><img src="screens/hero.jpg" alt="Hero лендинга" /></div>
+      <div class="p4-side">
+        <div class="k">Что на странице</div>
+        <ul class="dash">
+          <li><b>Hero</b> — «Выдохни — ты дома», aurora, пузыри, стикеры и spotlight</li>
+          <li><b>Бегущая лента</b> — услуги и настроение студии</li>
+          <li><b>Услуги</b> — 6 позиций с ценами, длительностью и записью</li>
+          <li><b>Ритуалы</b> — bento-галерея: хот-стоуны, хаммам, обёртывания, уход</li>
+          <li><b>Мастера</b> — 3 специалиста, запись к конкретному или «любому»</li>
+          <li><b>Контакты</b> — адрес, часы, фото пространства, карта, VK и MAX</li>
+        </ul>
+      </div>
+    </div>
+    <div class="p4-thumbs">
+      <div><div class="shot"><img src="screens/services.jpg" alt="Услуги" /></div><div class="cap">Услуги и цены</div></div>
+      <div><div class="shot"><img src="screens/works.jpg" alt="Ритуалы" /></div><div class="cap">Атмосфера</div></div>
+      <div><div class="shot"><img src="screens/masters.jpg" alt="Мастера" /></div><div class="cap">Мастера</div></div>
+      <div><div class="shot"><img src="screens/reviews.jpg" alt="Отзывы" /></div><div class="cap">Отзывы</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>ВОЛНА · спа-пространство под ключ</span><span>04 / 08</span></div>
+</section>
+
+<!-- 5. САМОЗАПИСЬ -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span><span class="brand-name">ВОЛНА</span><span class="brand-sub">· кейс</span></div>
+    <span class="sec">04 · Онлайн-самозапись</span>
+  </div>
+  <div class="content">
+    <h2>Запись за <span class="mint">30 секунд</span> —<br>четыре шага без звонков</h2>
+    <div class="p5-top">
+      <div class="shot p5-shot"><img src="screens/booking-step3.jpg" alt="Шаг 3 — дата и время" /></div>
+      <div class="p5-side">
+        <div class="p5-steps">
+          <span class="st"><i>01</i> Услуга</span><span class="arr">→</span>
+          <span class="st"><i>02</i> Мастер</span><span class="arr">→</span>
+          <span class="st"><i>03</i> Время</span><span class="arr">→</span>
+          <span class="st"><i>04</i> Данные</span>
+        </div>
+        <div class="k">Как это работает</div>
+        <ul class="dash">
+          <li>Календарь на <b>14 дней</b>, слоты каждые <b>30 минут</b> с 10:00 до 21:00</li>
+          <li>Занятые окна скрываются с учётом <b>длительности</b> и занятости мастера</li>
+          <li>Режим <b>«Любой свободный»</b> — система сама подбирает мастера</li>
+          <li>Выходные мастеров, блокировки и санитарные дни видны в календаре</li>
+          <li>После записи — подтверждение и раздел <b>«Мои записи»</b> с отменой</li>
+        </ul>
+      </div>
+    </div>
+    <div class="p5-bottom">
+      <div class="shot p5-success"><img src="screens/booking-success.jpg" alt="Подтверждение записи" /></div>
+      <div class="p5-mid">
+        <div>
+          <div class="cap" style="margin-top:0">Подтверждение записи</div>
+          <p style="margin-top:1.6mm">Гость сразу видит итог: услуга, мастер, дата, время и длительность.</p>
+        </div>
+        <div>
+          <div class="cap" style="margin-bottom:1.6mm">«Мои записи» на лендинге</div>
+          <div class="shot p5-mine"><img src="screens/booking-mine.jpg" alt="Мои записи" /></div>
+        </div>
+      </div>
+      <div class="p5-phone">
+        <div class="shot"><img src="screens/mobile-hero.jpg" alt="Лендинг на телефоне" /></div>
+        <div class="cap">Мобильно</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>ВОЛНА · спа-пространство под ключ</span><span>05 / 08</span></div>
+</section>
+
+<!-- 6. АДМИНКА -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span><span class="brand-name">ВОЛНА</span><span class="brand-sub">· демо-админка</span></div>
+    <span class="sec">05 · Админка</span>
+  </div>
+  <div class="content">
+    <h2>Заявки, статусы и расписание —<br><span class="chrome">в одном окне</span></h2>
+    <div class="p6-row">
+      <div>
+        <div class="shot"><img src="screens/admin-today.jpg" alt="Дашборд «Сегодня»" /></div>
+        <div class="cap">Сегодня · дашборд и новые заявки</div>
+      </div>
+      <div>
+        <div class="shot"><img src="screens/admin-journal.jpg" alt="Журнал записей" /></div>
+        <div class="cap">Журнал · статусы и фильтры</div>
+      </div>
+    </div>
+    <div class="p6-feats">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>Дашборд</h3>
+        <p>Записей сегодня, выручка дня, загрузка в %, ближайшая запись.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>Новые заявки</h3>
+        <p>Все новые записи с лендинга на любые даты — с быстрыми действиями и бейджем.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>Журнал</h3>
+        <p>Статусы: Новая → Подтверждена → Выполнена / Отменена. Фильтры по дате, мастеру, статусу.</p>
+      </div>
+      <div class="card">
+        <div class="num">04</div>
+        <h3>Ручная запись</h3>
+        <p>Гость позвонил или пришёл без записи — администратор добавляет его сам, слоты те же.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>ВОЛНА · спа-пространство под ключ</span><span>06 / 08</span></div>
+</section>
+
+<!-- 7. РАСПИСАНИЕ -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span><span class="brand-name">ВОЛНА</span><span class="brand-sub">· гибкость</span></div>
+    <span class="sec">06 · Расписание и гибкость</span>
+  </div>
+  <div class="content">
+    <h2>Расписание под реальную жизнь —<br><span class="mint">гибко и на лету</span></h2>
+    <div class="p7-row">
+      <div class="p7-left">
+        <div class="shot"><img src="screens/admin-masters-off.jpg" alt="Выходные мастеров" /></div>
+        <div class="shot"><img src="screens/admin-blocks.jpg" alt="Блокировки времени" /></div>
+        <div class="shot"><img src="screens/admin-sanitary.jpg" alt="Санитарные дни" /></div>
+      </div>
+      <div class="p7-right">
+        <div class="k">Возможности расписания</div>
+        <div class="p7-feat">
+          <div class="fi">01</div>
+          <div><h4>Выходные по мастерам</h4><p>У каждого специалиста свои дни недели — пространство работает 7 дней в неделю.</p></div>
+        </div>
+        <div class="p7-feat">
+          <div class="fi">02</div>
+          <div><h4>Блокировки на период</h4><p>Обед, перерыв, отпуск: диапазон дат, время или «Весь день». Блокировку можно отредактировать в пару кликов.</p></div>
+        </div>
+        <div class="p7-feat">
+          <div class="fi">03</div>
+          <div><h4>Санитарные дни</h4><p>Полный выходной пространства на конкретную дату — день сразу закрыт для записи.</p></div>
+        </div>
+        <div class="p7-feat">
+          <div class="fi">04</div>
+          <div><h4>Живая синхронизация</h4><p>Лендинг и админка в соседних вкладках обновляются автоматически: заявка появляется сразу, слоты пересчитываются без перезагрузки.</p></div>
+        </div>
+        <div class="p7-note">На лендинге недоступные дни помечаются <b>«ВЫХ»</b> и <b>«САН»</b>, не выбираются в календаре, а выбранный слот сбрасывается, если время только что заблокировали.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>ВОЛНА · спа-пространство под ключ</span><span>07 / 08</span></div>
+</section>
+
+<!-- 8. ТЕХНОЛОГИИ -->
+<section class="page">
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span><span class="brand-name">ВОЛНА</span><span class="brand-sub">· итоги</span></div>
+    <span class="sec">07 · Технологии и итоги</span>
+  </div>
+  <div class="content">
+    <h2>Технологии, честные ограничения<br>и <span class="chrome">следующий шаг</span></h2>
+    <div class="p8-cols">
+      <div class="card">
+        <h3>Технологии</h3>
+        <div class="p8-stack">
+          <span class="chip">React 19</span><span class="chip">Vite 8</span><span class="chip">Tailwind CSS v4</span>
+          <span class="chip">Framer Motion</span><span class="chip">Lucide React</span>
+          <span class="chip">Unbounded + Manrope</span><span class="chip">Сборка в один HTML</span><span class="chip">localStorage</span>
+        </div>
+        <p style="margin-top:3.4mm">Лендинг и админка собираются в самодостаточные файлы <b style="color:var(--bone)">dist/index.html</b> и <b style="color:var(--bone)">dist/admin.html</b> — открываются двойным кликом или на любом статическом хостинге.</p>
+      </div>
+      <div class="card">
+        <h3>Что умеет</h3>
+        <ul class="dash">
+          <li>Креативный лендинг: hero с пузырями, услуги, bento-ритуалы, мастера, отзывы, контакты, VK / MAX</li>
+          <li>Самозапись за 4 шага: услуга → мастер → время → данные</li>
+          <li>Админка: дашборд, журнал заявок, статусы, ручная запись</li>
+          <li>Расписание: выходные мастеров, блокировки периодами, санитарные дни</li>
+          <li>Живая синхронизация между вкладками и сохранение записей</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Честно о демо</h3>
+        <p>Сейчас данные хранятся в браузере (localStorage) — это демо без сервера: админка видит записи того же браузера.</p>
+        <p style="margin-top:2.6mm"><b style="color:var(--mint)">Следующий шаг:</b> API + база данных, уведомления в VK / MAX, личный кабинет гостя, онлайн-оплата.</p>
+      </div>
+    </div>
+    <div class="p8-demo">
+      <span class="dot"></span>
+      <div>
+        <div class="k">Демо-доступ</div>
+        <div class="big">admin / volna</div>
+      </div>
+      <div class="sep"></div>
+      <div class="txt" style="flex:1"><b style="color:var(--bone)">Открыть:</b> dist/index.html — лендинг, dist/admin.html — админка. Готов адаптировать под ваш бизнес: название, цены, мастера, реальные фото.</div>
+    </div>
+  </div>
+  <div class="footer"><span>ВОЛНА · спа-пространство под ключ · портфолио-кейс</span><span>08 / 08</span></div>
+</section>
+
+</body>
+</html>
