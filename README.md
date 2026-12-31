@@ -13,10 +13,11 @@
 - Глюкоза: https://konstantin202404.github.io/vaibkod-public/g/
 - Дыхание: https://konstantin202404.github.io/vaibkod-public/rb/
 - Дыши: https://konstantin202404.github.io/vaibkod-public/ds/
-- Мини-игры (13 штук): https://konstantin202404.github.io/vaibkod-public/igry/
+- Мини-игры (14 штук): https://konstantin202404.github.io/vaibkod-public/igry/
   - Поле чудес: https://konstantin202404.github.io/vaibkod-public/igry/pole-chudes/
   - Наведи порядок: https://konstantin202404.github.io/vaibkod-public/igry/poryadok/
   - Тихий аквариум: https://konstantin202404.github.io/vaibkod-public/igry/akvarium/
+  - Морской бой: Перископ: https://konstantin202404.github.io/vaibkod-public/igry/periscope/
   - и ещё 10 игр в папке `igry/`
 - Наведи порядок (отдельная мини-игра): https://konstantin202404.github.io/vaibkod-public/navedi-poryadok/
 - Сайты под ключ (живые демо лендингов): https://konstantin202404.github.io/vaibkod-public/sayty/
@@ -48,8 +49,8 @@ vaibkod-public/
     resonance-trial/
     dyshi-trial/
   igry/
-    index.html          ← каталог 13 мини-игр
-    akvarium/ billiard/ kosmos/ newyear-puzzle/ pole-chudes/ poryadok/
+    index.html          ← каталог 14 мини-игр
+    akvarium/ billiard/ kosmos/ newyear-puzzle/ periscope/ pole-chudes/ poryadok/
     pups/ sea-battle/ sklad/ slovodel/ snezhki/ tamagotchi/ yaitsa/
                         ← сами игры (index.html + game.js + style.css)
   pole-chudes/          ← редирект на igry/pole-chudes/

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🌊 Морской бой: Перископ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #070f1e;
+  --bg2: #10233f;
+  --gold: #ffd166;
+  --red: #ff5d73;
+  --green: #7bf1a8;
+  --ice: #bfe3ff;
+  --cyan: #62d8ff;
+  --text: #eef4ff;
+  --muted: #9db4d6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1100px 600px at 15% -10%, rgba(255, 209, 102, .10), transparent 60%),
+    radial-gradient(900px 500px at 90% 10%, rgba(127, 191, 255, .12), transparent 60%),
+    radial-gradient(700px 700px at 50% 110%, rgba(123, 241, 168, .07), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  background-attachment: fixed;
+  line-height: 1.5;
+  overflow-x: clip;
+  overscroll-behavior: none;
+}
+.wrap { max-width: 940px; margin: 0 auto; padding: 16px 14px 38px; }
+
+.head { text-align: center; margin-bottom: 12px; }
+.head h1 {
+  font: 900 clamp(20px, 5.4vw, 32px)/1.15 'Unbounded', sans-serif;
+  color: var(--ice);
+  text-shadow: 0 0 26px rgba(98, 216, 255, .35);
+}
+.head p { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+
+.hud { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.chip {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(10, 22, 44, .6);
+  font-size: 12px; color: var(--muted);
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+}
+.chip b { color: var(--gold); font-size: 14px; font-variant-numeric: tabular-nums; }
+.chip.sm b { color: var(--ice); }
+
+.panel { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin-bottom: 10px; }
+.ammo {
+  flex: 1 1 240px;
+  background: rgba(10, 22, 44, .65);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 14px; padding: 8px 12px 10px;
+  backdrop-filter: blur(4px);
+}
+.ammo-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 7px;
+}
+.ammo-head b { color: var(--gold); font-size: 13px; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.pips { display: flex; gap: 4px; height: 16px; }
+.pip {
+  flex: 1; border-radius: 4px;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .10);
+  transition: background .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.pip.on {
+  background: linear-gradient(180deg, #9af7c2, #35cfa0);
+  border-color: rgba(123, 241, 168, .6);
+  box-shadow: 0 0 10px rgba(123, 241, 168, .45);
+}
+.ammo.low .pip.on {
+  background: linear-gradient(180deg, #ffb0c0, #ff5d73);
+  border-color: rgba(255, 93, 115, .6);
+  box-shadow: 0 0 10px rgba(255, 93, 115, .5);
+}
+.ctrl-buttons { display: flex; gap: 8px; align-items: stretch; margin-left: auto; }
+.fire-btn {
+  height: 46px; padding: 0 18px; border-radius: 14px; border: 0;
+  background: linear-gradient(135deg, var(--gold), #f4a24a);
+  color: #18203a; font: 700 13.5px 'Inter', sans-serif;
+  cursor: pointer; box-shadow: 0 10px 24px rgba(255, 209, 102, .3);
+  display: flex; align-items: center; gap: 7px;
+  transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+  -webkit-tap-highlight-color: transparent; white-space: nowrap;
+}
+.fire-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(255, 209, 102, .4); }
+.fire-btn:active:not(:disabled) { transform: translateY(0) scale(.97); }
+.fire-btn:disabled { opacity: .42; cursor: default; box-shadow: none; }
+.ctl-btn {
+  height: 46px; padding: 0 15px; border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: #0f2342; color: var(--text);
+  font: 600 12.5px 'Inter', sans-serif; cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+  transition: border-color .15s ease, color .15s ease, opacity .15s ease;
+  -webkit-tap-highlight-color: transparent; white-space: nowrap;
+}
+.ctl-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+.ctl-btn:disabled { opacity: .4; cursor: default; }
+
+.stage {
+  position: relative; border-radius: 18px; overflow: hidden;
+  border: 1px solid rgba(150, 215, 255, .28);
+  background: #050b18;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .04);
+}
+canvas {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 10;
+  touch-action: none; cursor: crosshair;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.overlay {
+  position: fixed; inset: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: center;
+  padding: 18px 14px;
+  background: rgba(3, 8, 18, .74);
+  backdrop-filter: blur(7px);
+}
+.overlay.hidden { display: none !important; }
+.hidden { display: none !important; }
+.o-card {
+  width: min(460px, 100%); max-height: 93vh; overflow-y: auto;
+  background: rgba(10, 22, 44, .95);
+  border: 1px solid rgba(150, 215, 255, .26);
+  border-radius: 22px; padding: 24px 20px 22px;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .65), 0 0 60px rgba(98, 216, 255, .08);
+}
+.o-emoji { font-size: 48px; line-height: 1; margin-bottom: 10px; }
+.o-card h2 { font: 700 clamp(19px, 5.2vw, 24px)/1.25 'Unbounded', sans-serif; color: var(--ice); }
+.o-card p { max-width: 380px; color: var(--muted); font-size: 13px; margin: 10px 0 16px; }
+.o-stats {
+  font: 600 13.5px 'Inter', sans-serif; color: var(--muted);
+  margin-bottom: 6px;
+}
+.o-stats b { color: var(--gold); }
+.o-record { font: 700 13.5px 'Inter', sans-serif; color: var(--gold); margin-bottom: 16px; }
+
+.diffs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px; }
+.diff-btn {
+  padding: 9px 15px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: #0f2342; color: var(--muted);
+  font: 600 12px 'Inter', sans-serif; cursor: pointer;
+  transition: .15s ease; -webkit-tap-highlight-color: transparent;
+}
+.diff-btn:hover { border-color: var(--gold); color: var(--gold); }
+.diff-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(255, 209, 102, .14); }
+
+.btn {
+  border: 0; border-radius: 14px; padding: 13px 28px;
+  background: linear-gradient(135deg, var(--gold), #f4a24a);
+  color: #18203a; font: 700 14px 'Inter', sans-serif;
+  cursor: pointer; box-shadow: 0 12px 28px rgba(255, 209, 102, .28);
+  transition: .15s ease; -webkit-tap-highlight-color: transparent;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(255, 209, 102, .38); }
+.btn:active { transform: translateY(0); }
+.btn.ghost {
+  margin-top: 10px; padding: 11px 22px;
+  background: transparent; color: var(--text);
+  border: 1px solid rgba(255, 255, 255, .25); box-shadow: none; font-size: 13px;
+}
+.btn.ghost:hover { border-color: var(--gold); color: var(--gold); box-shadow: none; }
+
+.tips {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px;
+  margin-top: 13px; color: var(--muted); font-size: 11.5px; text-align: center;
+}
+.tips b { color: var(--ice); }
+
+.career {
+  margin-bottom: 10px;
+  background: rgba(10, 22, 44, .6);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 14px; padding: 8px 12px 9px;
+  backdrop-filter: blur(4px);
+}
+.career-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+.career-top b { color: var(--ice); font-size: 12.5px; }
+.tok b { color: var(--gold); font-size: 13px; font-variant-numeric: tabular-nums; }
+.rank-bar { height: 7px; margin-top: 6px; border-radius: 5px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.rank-fill { height: 100%; width: 0%; border-radius: 5px; background: linear-gradient(90deg, var(--cyan), var(--gold)); transition: width .35s ease; }
+.rank-next { margin-top: 4px; font-size: 10.5px; color: var(--muted); }
+
+.o-card p.o-rewards-note { margin: 0; }
+.o-rewards {
+  width: 100%; max-width: 380px; margin: 0 0 14px; padding: 10px 12px;
+  border-radius: 12px; background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 209, 102, .28);
+  font-size: 12px; color: var(--muted);
+  display: flex; flex-direction: column; gap: 5px; text-align: left;
+  line-height: 1.4;
+}
+.o-rewards b { color: var(--gold); }
+.o-rewards .rw-medal { color: var(--gold); font-weight: 600; }
+.o-rewards .rw-rank { color: var(--green); font-weight: 700; }
+.o-rewards .rw-muted { font-size: 11.5px; }
+
+#cabinOverlay { z-index: 45; }
+.cabin-card { width: min(620px, 100%); align-items: stretch; text-align: left; position: relative; padding-top: 20px; }
+.cabin-card h2 { text-align: center; margin-bottom: 8px; }
+.cabin-close {
+  position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .2); background: #0f2342; color: var(--muted);
+  cursor: pointer; font-size: 14px; line-height: 1;
+}
+.cabin-close:hover { color: var(--gold); border-color: var(--gold); }
+.cabin-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.cabin-stats b { color: var(--gold); }
+.tabs { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+.tab {
+  padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18);
+  background: #0f2342; color: var(--muted); font: 600 11.5px 'Inter', sans-serif;
+  cursor: pointer; transition: .15s; -webkit-tap-highlight-color: transparent;
+}
+.tab:hover { border-color: var(--gold); color: var(--gold); }
+.tab.active { border-color: var(--gold); color: var(--gold); background: rgba(255, 209, 102, .14); }
+.tab-body { max-height: 46vh; overflow-y: auto; padding-right: 4px; }
+.cabin-sec { margin-bottom: 14px; }
+.cabin-sec h3 {
+  font: 700 13px 'Unbounded', sans-serif; color: var(--ice); margin-bottom: 8px;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+.cabin-sec h3 small { font: 500 10.5px 'Inter', sans-serif; color: var(--muted); }
+.rank-list { display: grid; gap: 4px; margin-bottom: 12px; }
+.rank-row {
+  display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted);
+  padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, .04); border: 1px solid transparent;
+}
+.rank-row.done { color: var(--ice); }
+.rank-row.cur { border-color: rgba(255, 209, 102, .55); background: rgba(255, 209, 102, .08); color: var(--gold); }
+.rank-row span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.medal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; }
+.medal { border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04); border-radius: 12px; padding: 9px 10px; opacity: .55; }
+.medal.got { opacity: 1; border-color: rgba(255, 209, 102, .5); background: rgba(255, 209, 102, .07); }
+.medal-ico { font-size: 20px; line-height: 1; margin-bottom: 4px; }
+.medal-name { font: 700 11.5px 'Inter', sans-serif; color: var(--text); margin-bottom: 2px; }
+.medal.got .medal-name { color: var(--gold); }
+.medal-desc { font-size: 10px; color: var(--muted); line-height: 1.35; }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.shop-item { border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04); border-radius: 12px; padding: 9px 10px; display: flex; flex-direction: column; gap: 4px; }
+.shop-item.owned { border-color: rgba(123, 241, 168, .4); }
+.shop-item.eq { border-color: var(--gold); background: rgba(255, 209, 102, .08); }
+.si-name { font: 700 12px 'Inter', sans-serif; color: var(--text); }
+.si-desc { font-size: 10px; color: var(--muted); line-height: 1.35; flex: 1; }
+.si-foot { margin-top: 4px; }
+.tag { display: inline-block; font: 600 10px 'Inter', sans-serif; color: var(--green); border: 1px solid rgba(123, 241, 168, .4); border-radius: 999px; padding: 3px 9px; }
+.mini-btn {
+  border: 1px solid rgba(255, 255, 255, .2); background: #12294a; color: var(--ice);
+  border-radius: 9px; padding: 6px 11px; font: 600 11px 'Inter', sans-serif; cursor: pointer; transition: .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.mini-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+.mini-btn.buy { background: linear-gradient(135deg, var(--gold), #f4a24a); color: #18203a; border: 0; font-weight: 700; }
+.mini-btn:disabled { opacity: .45; cursor: default; }
+.bundle-btn { width: 100%; margin-top: 8px; }
+.chest-box { border: 1px dashed rgba(255, 209, 102, .45); border-radius: 12px; padding: 10px 12px; background: rgba(255, 209, 102, .05); display: flex; flex-direction: column; gap: 5px; }
+.chest-msg { font: 600 11.5px 'Inter', sans-serif; color: var(--gold); }
+.vitrine { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.vit-item { border: 1px solid rgba(255, 209, 102, .4); background: rgba(255, 209, 102, .08); border-radius: 10px; padding: 5px 9px; font-size: 10.5px; color: var(--gold); }
+.cabin-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; }
+.btn.small { padding: 8px 14px; font-size: 11.5px; margin: 0 !important; }
+
+@media (max-width: 520px) {
+  .ctrl-buttons { margin-left: 0; width: 100%; }
+  .fire-btn { flex: 1; justify-content: center; }
+  .ctl-btn { padding: 0 12px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <h1>🌊 Морской бой: Перископ</h1>
+    <p>Перископ подводной лодки · охота на движущиеся цели</p>
+  </header>
+
+  <div class="hud">
+    <div class="chip">⭐ Очки: <b id="score">0</b></div>
+    <div class="chip">🎯 Выстрелов: <b id="shots">0</b></div>
+    <div class="chip">💥 Потоплено: <b id="hits">0</b></div>
+    <div class="chip sm">🏆 Рекорд: <b id="best">0</b></div>
+  </div>
+
+  <div class="career">
+    <div class="career-top">
+      <span>🎖 <b id="rankName">Матрос-перископист</b></span>
+      <span class="tok">🪙 <b id="tokens">0</b></span>
+    </div>
+    <div class="rank-bar"><div class="rank-fill" id="rankFill"></div></div>
+    <div class="rank-next" id="rankNext">До «Старшина»: 400 очков</div>
+  </div>
+
+  <div class="panel">
+    <div class="ammo" id="ammoBox">
+      <div class="ammo-head"><span>Торпеды</span><span><b id="ammoText">12 / 12</b></span></div>
+      <div class="pips" id="pips"></div>
+    </div>
+    <div class="ctrl-buttons">
+      <button class="fire-btn" id="fireBtn" type="button" title="Торпеда (Пробел / ЛКМ)">🔥 Торпеда</button>
+      <button class="ctl-btn" id="soundBtn" type="button" title="Звук">🔊</button>
+      <button class="ctl-btn" id="pauseBtn" type="button" title="Пауза (P / Esc)">⏸ Пауза</button>
+      <button class="ctl-btn" id="stopBtn" type="button" title="Завершить бой">■ Стоп</button>
+    </div>
+  </div>
+
+  <section class="stage" id="stage">
+    <canvas id="game" aria-label="Вид из перископа подводной лодки"></canvas>
+  </section>
+
+  <div class="tips">
+    <span><b>Мышь / палец</b> — навести прицел, <b>ЛКМ</b> — торпеда</span>
+    <span><b>← ↑ ↓ → / WASD</b> — прицел, <b>Пробел</b> — огонь</span>
+    <span><b>P / Esc</b> — пауза</span>
+    <span><b>🔊</b> — звук вкл/выкл</span>
+    <span>На телефоне удобнее в альбомной ориентации</span>
+  </div>
+</main>
+
+<!-- Старт -->
+<div class="overlay" id="startOverlay">
+  <div class="o-card">
+    <div class="o-emoji">🔭</div>
+    <h2>Морской бой: Перископ</h2>
+    <p>Ты — оператор перископа подводной лодки. Веди прицел за движущимися кораблями и выпускай торпеды наперехват. Торпеда идёт некоторое время — цель успеет уйти, поэтому бери упреждение!</p>
+    <div class="diffs" id="diffs">
+      <button type="button" class="diff-btn active" data-diff="easy">Лёгкий</button>
+      <button type="button" class="diff-btn" data-diff="medium">Средний</button>
+      <button type="button" class="diff-btn" data-diff="hard">Сложный</button>
+    </div>
+    <button class="btn" id="startBtn" type="button">Начать бой 🎯</button>
+    <button class="btn ghost" id="startCabinBtn" type="button">🎖 Каюта капитана</button>
+  </div>
+</div>
+
+<!-- Пауза -->
+<div class="overlay hidden" id="pauseOverlay">
+  <div class="o-card">
+    <div class="o-emoji">⏸️</div>
+    <h2>Пауза</h2>
+    <p>Лодка замерла на глубине. Продолжим, когда будешь готов!</p>
+    <button class="btn" id="resumeBtn" type="button">Продолжить ▶️</button>
+    <button class="btn ghost" id="pauseStopBtn" type="button">Прервать бой ⏹</button>
+  </div>
+</div>
+
+<!-- Итоги -->
+<div class="overlay hidden" id="overOverlay">
+  <div class="o-card">
+    <div class="o-emoji" id="overEmoji">🌊</div>
+    <h2 id="overTitle">Боезапас исчерпан</h2>
+    <p class="o-stats" id="overStats">Очки: 0 · Выстрелов: 0 · Потоплено: 0</p>
+    <div class="o-record" id="overRecord">Рекорд: 0</div>
+    <div class="o-rewards" id="rewardBlock"></div>
+    <button class="btn" id="againBtn" type="button">Новый бой 🔁</button>
+    <button class="btn ghost" id="cabinBtn" type="button">🎖 Каюта капитана</button>
+    <button class="btn ghost" id="menuBtn" type="button">В меню</button>
+  </div>
+</div>
+
+<!-- Каюта капитана -->
+<div class="overlay hidden" id="cabinOverlay">
+  <div class="o-card cabin-card">
+    <button class="cabin-close" id="cabinCloseBtn" type="button" aria-label="Закрыть">✕</button>
+    <h2>🎖 Каюта капитана</h2>
+    <div class="cabin-stats" id="cabinStats"></div>
+    <div class="tabs">
+      <button class="tab active" type="button" data-tab="ranks">Звания и медали</button>
+      <button class="tab" type="button" data-tab="shop">Коллекция</button>
+      <button class="tab" type="button" data-tab="records">Рекорды</button>
+    </div>
+    <div class="tab-body" id="tabRanks"></div>
+    <div class="tab-body hidden" id="tabShop"></div>
+    <div class="tab-body hidden" id="tabRecords"></div>
+    <div class="cabin-foot">
+      <button class="btn ghost small" id="resetBtn" type="button">Сбросить прогресс</button>
+      <button class="btn small" id="cabinDoneBtn" type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
